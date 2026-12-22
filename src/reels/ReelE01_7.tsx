@@ -73,11 +73,13 @@ const Changed: React.FC<Ctx> = ({frame, fps, t, b, brand}) => {
   ];
   const k1 = sp(frame, c.numbersFirst - 0.3, {damping: 16, stiffness: 130, mass: 0.9}, fps);
   const k2 = sp(frame, c.teamFirst - 0.3, {damping: 16, stiffness: 130, mass: 0.9}, fps);
-  const chip = sp(frame, c.shorter - 0.4, FAST, fps);
+  const chip = sp(frame, b.scenes.changed + 0.1, FAST, fps);
+  // Holds on 14 until "أقصر", so the drop to 9 is seen.
+  const slides = rollTo(t, c.shorter - 0.1, c.shorter + 0.5, 14, 9);
   return (
     <>
       <div style={at(540, 650, {opacity: clamp01(chip * 2), transform: `translate(-50%,-50%) scale(${0.7 + 0.3 * chip})`})}>
-        <Figure n={rollTo(t, c.shorter - 0.3, c.shorter + 0.3, 14, 9)} label="سلايدات" size={120} color={brand.accent} brand={brand} />
+        <Figure n={slides} label={slides > 10 ? 'سلايد' : 'سلايدات'} size={120} color={brand.accent} brand={brand} />
       </div>
       {cards.map((label, i) => {
         const slot = lerp(lerp(orders[0][i], orders[1][i], k1), orders[2][i], k2);
