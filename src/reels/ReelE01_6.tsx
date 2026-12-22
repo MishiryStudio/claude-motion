@@ -130,6 +130,12 @@ const Compare: React.FC<Ctx> = ({frame, fps, t, b, brand}) => {
   const path = 'M 585 810 C 520 920, 560 1100, 495 1210';
   return (
     <>
+      {/* Under the rail, so the line never covers the "2". */}
+      {t >= c.link ? (
+        <svg width={1080} height={1920} style={{position: 'absolute', inset: 0}}>
+          <path d={path} fill="none" stroke={brand.accent} strokeWidth={7} strokeDasharray="1000" strokeDashoffset={1000 * (1 - link)} strokeLinecap="round" />
+        </svg>
+      ) : null}
       <Rail frame={frame} fps={fps} at0={b.scenes.compare - 1} brand={brand} />
       <div style={at(790, 660, {opacity: clamp01(aHead * 2), fontFamily: LATIN, fontWeight: 900, fontSize: 64, color: ORANGE})}>Airbnb</div>
       <div style={at(290, 660, {opacity: clamp01(bHead * 2), fontFamily: LATIN, fontWeight: 900, fontSize: 64, color: RED})}>Bluejay</div>
@@ -156,11 +162,6 @@ const Compare: React.FC<Ctx> = ({frame, fps, t, b, brand}) => {
           </div>
         );
       })}
-      {t >= c.link ? (
-        <svg width={1080} height={1920} style={{position: 'absolute', inset: 0}}>
-          <path d={path} fill="none" stroke={brand.accent} strokeWidth={7} strokeDasharray="1000" strokeDashoffset={1000 * (1 - link)} strokeLinecap="round" />
-        </svg>
-      ) : null}
       {t >= c.chip ? (
         <div style={at(540, 1340, {transform: `translate(-50%,-50%) scale(${chip})`})}>
           <Chip text="1 ← 3 · أول اختلاف جوهري" color={brand.accent} brand={brand} size={42} />

@@ -27,7 +27,7 @@ def score(mix, tl):
     c = tl["changed"]
     for i in range(5):
         mix.put(s["changed"] + 0.1 + i * 0.06, K.click(1500 + 100 * i, 0.03), 0.04)
-    K.roll(mix, c["shorter"] - 0.3, 0.6, land_note=K.D_MINOR[2])
+    K.roll(mix, c["shorter"] - 0.1, 0.6, land_note=K.D_MINOR[2])
     mix.put(c["numbersFirst"] - 0.3, K.whoosh(0.6, 500, 2600, peak=0.6), 0.12, pan=0.5)
     mix.put(c["numbersFirst"] + 0.2, K.blip(K.D_MINOR[4], 0.35), 0.08)
     mix.put(c["teamFirst"] - 0.3, K.whoosh(0.6, 500, 2600, peak=0.6), 0.12, pan=0.5)

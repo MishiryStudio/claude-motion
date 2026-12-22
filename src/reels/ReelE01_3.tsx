@@ -205,7 +205,7 @@ const Airbnb: React.FC<Ctx> = ({frame, fps, t, b, brand}) => {
   const sc = prog(t, a.score - 0.3, a.score + 0.2, easeInOut);
   return (
     <>
-      <div style={{position: 'absolute', inset: 0, opacity: clamp01(panel * 2), transform: `translateY(${-210 * sc}px) scale(${lerp(0.92, 0.7, sc) + 0.08 * panel})`}}>
+      <div style={{position: 'absolute', inset: 0, opacity: clamp01(panel * 2), transform: `translateY(${-135 * sc}px) scale(${lerp(0.92, 0.7, sc) + 0.08 * panel})`}}>
         <Matrix frame={frame} fps={fps} t={t} axes={a.axes} dots={a.dots} corner={a.corner} brand={brand} />
       </div>
       {t >= a.score - 0.2 ? (
@@ -310,7 +310,8 @@ const Fix: React.FC<Ctx> = ({frame, fps, t, b, brand}) => {
   const f = b.fix;
   const slide = sp(frame, f.slide, FAST, fps);
   const mid = sp(frame, f.mid, SNAP, fps);
-  const v = rollTo(t, f.count, f.plus + 0.2, 66, 69);
+  // 66.4 + (3−1)/5 × 8 (the competitors weight) = 69.6.
+  const v = (rollTo(t, f.count, f.plus + 0.2, 664, 696) / 10).toFixed(1);
   const plus = sp(frame, f.plus, {damping: 9, stiffness: 200, mass: 0.7}, fps);
   return (
     <>
@@ -325,14 +326,14 @@ const Fix: React.FC<Ctx> = ({frame, fps, t, b, brand}) => {
           <div style={at(540, 1060, {fontFamily: LATIN, fontWeight: 800, fontSize: 42, color: brand.muted})}>Bluejay</div>
           <div style={at(540, 1200, {display: 'flex', alignItems: 'center', gap: 34, direction: 'ltr'})}>
             <div style={{position: 'relative', opacity: 0.6}}>
-              <Num value={66} size={120} color={RED} />
+              <Num value="66.4" size={120} color={RED} />
               <div style={{position: 'absolute', left: -6, right: -6, top: '50%', height: 10, borderRadius: 5, background: brand.text, transform: `scaleX(${prog(t, f.plus, f.plus + 0.3, easeOut)})`, transformOrigin: 'left center'}} />
             </div>
             <svg width="90" height="50" viewBox="0 0 90 50"><path d="M4 25 H76 M58 8 L80 25 L58 42" stroke={brand.muted} strokeWidth={7} fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>
             <div style={{position: 'relative'}}>
-              <Num value={v} size={220} color={t >= f.plus ? brand.accent : brand.text} />
+              <Num value={v} size={200} color={t >= f.plus ? brand.accent : brand.text} />
               <div style={{position: 'absolute', right: -40, top: -70, transform: `scale(${plus}) rotate(${(1 - plus) * -30}deg)`, opacity: clamp01(plus * 2)}}>
-                <Num value="+3" size={96} color={brand.accent} style={{textShadow: `0 0 40px ${rgba(brand.accent, 0.6)}`}} />
+                <Num value="+3.2" size={96} color={brand.accent} style={{textShadow: `0 0 40px ${rgba(brand.accent, 0.6)}`}} />
               </div>
             </div>
           </div>

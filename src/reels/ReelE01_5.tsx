@@ -100,7 +100,7 @@ const Use: React.FC<Ctx> = ({frame, fps, t, b, brand}) => {
         const f = fly(frame, fps, it.at0, FAST);
         const side = i % 2 ? 1 : -1;
         return (
-          <div key={it.text} dir="rtl" style={at(540 + side * 900 * (1 - f.k), it.y, {filter: blur(mblur(f.v, 900)), display: 'flex', alignItems: 'center', gap: 22, padding: '24px 40px', borderRadius: 28, background: PANEL, border: '2px solid rgba(255,255,255,0.1)', width: 820, boxSizing: 'border-box'})}>
+          <div key={it.text} dir="rtl" style={at(540 + side * 1400 * (1 - f.k), it.y, {filter: blur(mblur(f.v, 1400)), display: 'flex', alignItems: 'center', gap: 22, padding: '24px 40px', borderRadius: 28, background: PANEL, border: '2px solid rgba(255,255,255,0.1)', width: 820, boxSizing: 'border-box'})}>
             <div style={{width: 64, height: 64, borderRadius: 32, background: rgba(brand.accent, 0.18), border: `3px solid ${brand.accent}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: LATIN, fontWeight: 900, fontSize: 30, color: brand.accent}}>{i + 1}</div>
             <div style={{fontFamily: AR, fontWeight: 900, fontSize: 50, color: brand.text}}>{it.text}</div>
           </div>
@@ -209,7 +209,7 @@ const Round: React.FC<Ctx> = ({frame, fps, t, b, brand}) => {
             <line x1={650 + 120 * four} y1={target - 60 * four} x2={920} y2={target} stroke={RED} strokeWidth={7} strokeDasharray="18 12" opacity={1 - 0.5 * four} />
           </>
         ) : (
-          <line x1={160} y1={target} x2={920} y2={target} stroke={RED} strokeWidth={7} strokeDasharray="18 12" opacity={prog(t, r.asked - 0.2, r.asked + 0.2, easeOut)} />
+          <line x1={160} y1={target} x2={650} y2={target} stroke={RED} strokeWidth={7} strokeDasharray="18 12" opacity={prog(t, r.asked - 0.2, r.asked + 0.2, easeOut)} />
         )}
       </svg>
       <div style={at(250, target - 40, {fontFamily: AR, fontWeight: 900, fontSize: 40, color: RED, opacity: prog(t, r.asked, r.asked + 0.3, easeOut)})}>المطلوب</div>

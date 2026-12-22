@@ -95,9 +95,9 @@ const Race: React.FC<Ctx> = ({frame, fps, t, b, brand}) => {
         const k = prog(t, row.start, r.wins + 0.3, easeOut);
         return (
           <React.Fragment key={row.label}>
-            <div style={at(930, row.y, {fontFamily: LATIN, fontWeight: 900, fontSize: 60, color: row.color})}>{row.label}</div>
-            <div style={{position: 'absolute', right: 230, top: row.y - 45, height: 90, width: 760, borderRadius: 24, background: 'rgba(255,255,255,0.06)'}} />
-            <div style={{position: 'absolute', right: 230, top: row.y - 45, height: 90, width: 760 * (row.v / 5) * k, borderRadius: 24, background: row.color, boxShadow: `0 0 40px ${rgba(row.color, 0.4)}`}} />
+            <div style={at(945, row.y, {fontFamily: LATIN, fontWeight: 900, fontSize: 60, color: row.color})}>{row.label}</div>
+            <div style={{position: 'absolute', right: 250, top: row.y - 45, height: 90, width: 740, borderRadius: 24, background: 'rgba(255,255,255,0.06)'}} />
+            <div style={{position: 'absolute', right: 250, top: row.y - 45, height: 90, width: 740 * (row.v / 5) * k, borderRadius: 24, background: row.color, boxShadow: `0 0 40px ${rgba(row.color, 0.4)}`}} />
           </React.Fragment>
         );
       })}
@@ -324,7 +324,7 @@ const Question: React.FC<Ctx> = ({frame, fps, t, b, brand}) => {
         </svg>
       ) : null}
       {t >= q.fifth ? (
-        <div style={at(170, 840, {opacity: line})}>
+        <div style={at(170, 890, {opacity: line})}>
           <Chip text="بعد الخامسة" color={RED} brand={brand} size={30} />
         </div>
       ) : null}
@@ -339,7 +339,7 @@ const Question: React.FC<Ctx> = ({frame, fps, t, b, brand}) => {
         <div style={at(540, 1220, {transform: `translate(-50%,-50%) rotate(${lerp(-40, 0, which)}deg) scale(${which})`, fontFamily: AR, fontWeight: 900, fontSize: 200, color: brand.accent})}>؟</div>
       ) : null}
       {t >= q.move ? (
-        <div style={at(540, 1240, {transform: `translate(-50%,-50%) scale(${sp(frame, q.move + 0.4, SNAP, fps)})`, fontFamily: AR, fontWeight: 900, fontSize: 150, color: brand.accent, textShadow: `0 16px 60px ${rgba(brand.accent, 0.45)}`})}>
+        <div dir="rtl" style={at(540, 1240, {transform: `translate(-50%,-50%) scale(${sp(frame, q.move + 0.15, SNAP, fps)})`, fontFamily: AR, fontWeight: 900, fontSize: 150, color: brand.accent, textShadow: `0 16px 60px ${rgba(brand.accent, 0.45)}`})}>
           قدّمه!
         </div>
       ) : null}
