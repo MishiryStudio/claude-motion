@@ -9,6 +9,7 @@ import sys
 
 FPS, WPS, IDENT, GAP, TAIL = 30, 2.12, 1.5, 0.28, 2.2
 IDS = {
+    "1": "hook ankara law accounts honor piastre money factory contrast ask",
     "2": "hook cairo baron week raymonde crowd km days licence now",
     "3": "hook sarajevo bomb survived lost paper turn shot war whatif egypt",
     "4": "hook throne promise corps sinai corvee villages revolt women partial name",

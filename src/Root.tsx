@@ -10,6 +10,7 @@ import {R05, StepFour} from './tarboush/r05/StepFour';
 import {HomeStudio, R07} from './tarboush/r07/HomeStudio';
 import {R08, Refused} from './tarboush/r08/Refused';
 import {R09, TwoMoustaches} from './tarboush/r09/TwoMoustaches';
+import {OneTarboosh, R01} from './tarboush/r01/OneTarboosh';
 import {CanvasArmy, R10} from './tarboush/r10/CanvasArmy';
 
 export const Root: React.FC = () => (
@@ -83,6 +84,14 @@ export const Root: React.FC = () => (
       component={CanvasArmy}
       durationInFrames={Math.round(R10.duration * R10.fps)}
       fps={R10.fps}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="TarboushR01"
+      component={OneTarboosh}
+      durationInFrames={Math.round(R01.duration * R01.fps)}
+      fps={R01.fps}
       width={1080}
       height={1920}
     />
