@@ -15,6 +15,8 @@ IDS = {
     "5": "hook regs kit stop years abolished macready parliament free ask",
     "7": "home fame producer silent retry directors premiere days early ask",
     "8": "reject vienna hidden again poor copy buyer name victims names choice",
+    "9": "week cities banned satire dictator dual laugh regret limits",
+    "10": "canvas desert armies lorry dummy pipe trick zero bells graves",
 }
 scripts = json.load(open("tarboush/scripts.json"))
 for reel in sys.argv[1:]:
