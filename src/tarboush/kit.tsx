@@ -13,7 +13,7 @@ export const SF = {display: 'Lalezar, sans-serif', text: '"El Messiri", sans-ser
 
 export type Line = {id: string; start: number; end: number; text: string};
 
-export const useSeasonFonts = () => {
+export const useSeasonFonts = (extra?: string) => {
   const [handle] = useState(() => delayRender('season fonts'));
   useEffect(() => {
     Promise.all([
@@ -21,8 +21,9 @@ export const useSeasonFonts = () => {
       document.fonts.load('400 80px Lalezar', 'Era'),
       document.fonts.load('600 40px "El Messiri"', 'زمن'),
       document.fonts.load('600 40px "El Messiri"', 'Era'),
+      ...(extra ? ['زمن 1919', 'Era'].map((x) => document.fonts.load(extra, x)) : []),
     ]).then(() => continueRender(handle));
-  }, [handle]);
+  }, [handle, extra]);
 };
 
 /** Light film grain, on twos, from pre-rendered tiles. */
@@ -48,7 +49,7 @@ export const Tarboosh: React.FC<{swing?: number; dark: string}> = ({swing = 0, d
   </g>
 );
 
-const WORDS_PER_CARD = 5;
+const WORDS_PER_CARD = 5, MAX_CHARS = 36;
 
 /** Spoken line, word by word. Times are spread by word length inside the line. */
 export const Captions: React.FC<{t: number; lines: Line[]; y: number; plate: string; ink: string; hot?: string; border?: string}> = ({
@@ -69,8 +70,9 @@ export const Captions: React.FC<{t: number; lines: Line[]; y: number; plate: str
   const starts = words.reduce<number[]>((acc, _, i) => {
     const len = i - acc[acc.length - 1];
     const stop = i > 0 && /[.،؟!:]$/.test(words[i - 1]);
-    const orphan = i === words.length - 1;
-    return i > 0 && !orphan && (len >= WORDS_PER_CARD || (stop && len >= 2)) ? [...acc, i] : acc;
+    const chars = words.slice(acc[acc.length - 1], i + 1).join(' ').length;
+    const orphan = i === words.length - 1 && chars <= MAX_CHARS;
+    return i > 0 && !orphan && (len >= WORDS_PER_CARD || chars > MAX_CHARS || (stop && len >= 2)) ? [...acc, i] : acc;
   }, [0]);
   const card = starts.reduce((k, s, i) => (now >= s ? i : k), 0);
   const from = starts[card], until = starts[card + 1] ?? words.length;
@@ -102,8 +104,8 @@ export const Captions: React.FC<{t: number; lines: Line[]; y: number; plate: str
 /** Fusha title with its English term. */
 export const Title: React.FC<{
   t: number; a: number; b: number; ar: string; en: string; y: number;
-  color: string; shade: string; enColor: string; size?: number; font?: string;
-}> = ({t, a, b, ar, en, y, color, shade, enColor, size = 112, font = SF.display}) => {
+  color: string; shade: string; enColor: string; size?: number; font?: string; weight?: number; gap?: number;
+}> = ({t, a, b, ar, en, y, color, shade, enColor, size = 112, font = SF.display, weight = font === SF.display ? 400 : 700, gap = 20}) => {
   if (t < a || t > b) return null;
   const k = prog(t, a, a + 0.7, easeOut);
   const k2 = prog(t, a + 0.18, a + 0.85, easeOut);
@@ -112,7 +114,7 @@ export const Title: React.FC<{
     <div style={{position: 'absolute', left: 70, right: 70, top: y, textAlign: 'center', opacity: 1 - out}}>
       <div
         style={{
-          direction: 'rtl', fontFamily: font, fontWeight: font === SF.display ? 400 : 700, fontSize: size, lineHeight: 1.16, color,
+          direction: 'rtl', whiteSpace: 'nowrap', fontFamily: font, fontWeight: weight, fontSize: size, lineHeight: 1.16, color,
           textShadow: shade === 'none' ? undefined : `6px 7px 0 ${shade}`, clipPath: `inset(-20% 0 ${(1 - k) * 120 - 20}% 0)`,
           transform: `translateY(${(1 - k) * 50 - out * 40}px)`,
         }}
@@ -121,7 +123,7 @@ export const Title: React.FC<{
       </div>
       <div
         style={{
-          fontFamily: font, fontWeight: font === SF.display ? 400 : 700, fontSize: 48, letterSpacing: 2, color: enColor, marginTop: 20,
+          fontFamily: font, fontWeight: weight, fontSize: 48, letterSpacing: 2, color: enColor, marginTop: gap,
           opacity: clamp01(k2 * 1.4), transform: `translateY(${(1 - k2) * 24 - out * 40}px)`,
         }}
       >

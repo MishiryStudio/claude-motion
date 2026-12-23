@@ -5,6 +5,8 @@ import {EffortVideo} from './EffortVideo';
 import {FPS, H, TL, W} from './lib';
 import {FlightBeforeLicence, R02} from './tarboush/r02/FlightBeforeLicence';
 import {R03, WrongTurn} from './tarboush/r03/WrongTurn';
+import {NotTheirWar, R04} from './tarboush/r04/NotTheirWar';
+import {R05, StepFour} from './tarboush/r05/StepFour';
 
 export const Root: React.FC = () => (
   <>
@@ -29,6 +31,22 @@ export const Root: React.FC = () => (
       component={WrongTurn}
       durationInFrames={Math.round(R03.duration * R03.fps)}
       fps={R03.fps}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="TarboushR04"
+      component={NotTheirWar}
+      durationInFrames={Math.round(R04.duration * R04.fps)}
+      fps={R04.fps}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="TarboushR05"
+      component={StepFour}
+      durationInFrames={Math.round(R05.duration * R05.fps)}
+      fps={R05.fps}
       width={1080}
       height={1920}
     />

@@ -11,6 +11,8 @@ FPS, WPS, IDENT, GAP, TAIL = 30, 2.12, 1.5, 0.28, 2.2
 IDS = {
     "2": "hook cairo baron week raymonde crowd km days licence now",
     "3": "hook sarajevo bomb survived lost paper turn shot war whatif egypt",
+    "4": "hook throne promise corps sinai corvee villages revolt women partial name",
+    "5": "hook regs kit stop years abolished macready parliament free ask",
 }
 scripts = json.load(open("tarboush/scripts.json"))
 for reel in sys.argv[1:]:

@@ -35,8 +35,9 @@ const ring = (x: number, y: number, r: number, seed = 1, turns = 1.12): Pt[] =>
   });
 
 /** One chalk stroke, drawn on by k. */
-const Ch: React.FC<{d: string; k?: number; w?: number; c?: string; o?: number; dash?: string}> = ({d, k = 1, w = 8, c = K.white, o = 1, dash}) =>
-  k <= 0.002 ? null : (
+const Ch: React.FC<{d: string; k?: number; w?: number; c?: string; o?: number; dash?: string}> = ({d, k: k0 = 1, w = 8, c = K.white, o = 1, dash}) => {
+  const k = clamp01(k0);
+  return k <= 0.002 ? null : (
     <g fill="none" stroke={c} strokeLinecap="round" strokeLinejoin="round" opacity={o}>
       {dash ? (
         <>
@@ -53,6 +54,7 @@ const Ch: React.FC<{d: string; k?: number; w?: number; c?: string; o?: number; d
       )}
     </g>
   );
+};
 
 const Head: React.FC<{x: number; y: number; r: number; k: number; c: string; s?: number}> = ({x, y, r, k, c, s = 46}) => (
   <g transform={`translate(${x} ${y}) rotate(${r})`}><Ch d={hand([[s, -s], [0, 0], [s, s]], 2, 4)} k={k} c={c} w={13} /></g>
@@ -196,9 +198,9 @@ const Survived: React.FC<{t: number}> = ({t}) => {
     <g opacity={t >= L.survived.start - 0.15 && t < L.lost.start ? 1 : 0}>
       <clipPath id="left"><rect x={-300} y={0} width={wx + 300} height={H} /></clipPath>
       <g clipPath="url(#left)">
-        <g transform="translate(540 1200) scale(2.6)"><Car x={0} y={0} n={2} star /></g>
         <Ch d={hand([[300, 860], [470, 1030], [830, 560]], 5, 3)} k={tick} w={46} />
-        <Burst x={540} y={1200} k={prog(t, L.survived.start, at('survived', 0.25), easeOut)} r={330} c={K.yellow} n={18} />
+        <Burst x={540} y={1150} k={prog(t, L.survived.start, at('survived', 0.25), easeOut)} r={235} c={K.yellow} n={18} />
+        <g transform="translate(540 1150) scale(2.6)"><Car x={0} y={0} n={2} star /></g>
       </g>
       {wipe > 0 && wipe < 1 && (
         <g transform={`translate(${wx} ${860 + Math.sin(wipe * 26) * 150}) rotate(${Math.sin(wipe * 26) * 8})`}>
@@ -215,6 +217,7 @@ const Officer: React.FC<{x: number; k: number; c: string; driver?: boolean}> = (
     <Ch d={hand(driver ? [[-96, -40], [-70, -112], [70, -112], [96, -40], [-96, -40]] : [[-80, -52], [-70, -140], [70, -140], [80, -52], [-110, -46]], 3, 2)} k={clamp01(k * 2 - 0.4)} c={c} />
     <Ch d={hand([[-150, 220], [-120, 120], [0, 92], [120, 120], [150, 220]], 3, 3)} k={clamp01(k * 2 - 0.6)} c={c} />
     {[-30, 30].map((e) => <circle key={e} cx={e} cy={-8} r={8} fill={c} opacity={band(k, 0.4, 0.6)} />)}
+    {driver && [-34, 34].map((e) => <Ch key={e} d={hand(ring(e, -8, 27, 6), 1, 4)} k={clamp01(k * 2 - 0.9)} c={K.yellow} w={8} />)}
     <Ch d={driver ? 'M-26 44 Q0 26 26 44' : 'M-40 34 Q-20 18 0 32 Q20 18 40 34'} k={clamp01(k * 2 - 0.8)} c={c} w={7} />
   </g>
 );
@@ -261,7 +264,7 @@ const Turn: React.FC<{t: number}> = ({t}) => {
   return (
     <Cam s={lerp(1.02, 2.5, z)} x={lerp(540, 420, z)} y={lerp(960, 960, z)} o={band(t, L.turn.start - 0.15, L.turn.start) * band(t, L.shot.start, L.shot.start - 0.2)}>
       <g opacity={1 - freeze * 0.45}><StreetPlan k={1} t={freeze > 0 ? at('turn', 0.5) : t} /></g>
-      <Car x={ax} y={ay} r={ar} n={1} /><Car x={bx} y={by} r={br} n={2} star />
+      <g opacity={1 - z}><Car x={ax} y={ay} r={ar} n={1} /></g><Car x={bx} y={by} r={br} n={2} star />
       <circle cx={482} cy={968} r={15} fill={K.white} opacity={band(t, at('turn', 0.5), at('turn', 0.54))} />
       <Ch d={hand(ring(482, 968, 44, 8, 1.2), 1, 6)} k={c} c={K.red} w={9} />
     </Cam>
@@ -273,7 +276,7 @@ const Shot: React.FC<{t: number}> = ({t}) => {
   const half = (s: number) => {
     const yy = 860 + 1500 * u * u - 160 * u;
     return (
-      <g transform={`translate(${540 + s * (0 + u * 190)} ${yy}) rotate(${-14 + s * u * 150})`}>
+      <g transform={`translate(${540 + s * (0 + u * 190)} ${yy}) rotate(${-14 + s * u * 150}) scale(1.75)`}>
         <path d={s > 0 ? 'M0 -26 L16 -8 L4 8 L14 26 H220 V-26Z' : 'M0 -26 L16 -8 L4 8 L14 26 H-220 V-26Z'} fill={K.white} />
         <path d={s > 0 ? 'M12 10 L14 26 H220 V10Z' : 'M8 10 L14 26 H-220 V10Z'} fill="#BDBBB0" />
       </g>
@@ -284,7 +287,7 @@ const Shot: React.FC<{t: number}> = ({t}) => {
       {half(-1)}{half(1)}
       {u > 0 && Array.from({length: 46}, (_, i) => {
         const a = rand(i) * Math.PI * 2, v = 60 + rand(i + 70) * 330, f = Math.min(u, 2.4);
-        return <circle key={i} cx={540 + Math.cos(a) * v * (1 - Math.exp(-f * 3))} cy={860 + Math.sin(a) * v * (1 - Math.exp(-f * 3)) + f * f * 45} r={2 + rand(i + 9) * 7} fill={K.white} opacity={clamp01(1 - f / 2.4) * 0.8} />;
+        return <circle key={i} cx={540 + Math.cos(a) * v * (1 - Math.exp(-f * 3))} cy={860 + Math.sin(a) * v * (1 - Math.exp(-f * 3)) + f * f * 45} r={3 + rand(i + 9) * 11} fill={K.white} opacity={clamp01(1 - f / 2.4) * 0.8} />;
       })}
       <Word x={540} y={900} size={96} k={names}>فرانز فرديناند</Word>
       <Word x={540} y={1050} size={96} k={prog(t, at('shot', 0.74), at('shot', 0.9), easeOut)}>صوفي</Word>
@@ -341,7 +344,7 @@ const Egypt: React.FC<{t: number}> = ({t}) => {
       {[0, 1, 2, 3].map((i) => <Ch key={i} d={hand(Array.from({length: 9}, (_, j): Pt => [130 + i * 150 + j * 26, 640 + (i % 2) * 110 + Math.sin(j * 1.2 + t * 1.5) * 8]), 1, i)} k={coast} c={K.blue} w={6} o={0.7} />)}
       <Ch d={hand([[560, 1420], [590, 1300], [545, 1180], [560, 1070]], 4, 5)} k={nile} c={K.blue} w={13} />
       {[[480, 935], [640, 938]].map((p, i) => <Ch key={i} d={hand([[560, 1070], p as Pt], 4, 7 + i)} k={prog(nile, 0.6, 1)} c={K.blue} w={10} />)}
-      {[[770, 1290, 150], [905, 1300, 105]].map(([x, y, s], i) => (
+      {[[745, 1300, 118], [962, 1304, 88]].map(([x, y, s], i) => (
         <g key={i}><Ch d={hand([[x - s, y], [x, y - s * 1.25], [x + s, y], [x - s, y]], 3, i + 2)} k={clamp01(pyr * 1.4 - i * 0.3)} /><Ch d={hand([[x, y - s * 1.25], [x + s * 0.35, y]], 2, i + 5)} k={clamp01(pyr * 1.4 - i * 0.3)} w={5} o={0.6} /></g>
       ))}
       <Ch d="M300 470 Q240 760 470 1010" k={arrow} c={K.red} w={26} /><Head x={480} y={1022} r={228} k={band(arrow, 0.93, 1)} c={K.red} s={58} />
@@ -357,7 +360,7 @@ const TITLES: T[] = [
   ['bomb', 'المحاولة الأولى', 'First Attempt', 0.04, 1, 136],
   ['survived', 'نجا', 'He Survived', 0.4, 0.98, 170],
   ['lost', 'لم يُترجم أحد', 'Lost in Translation', 0.3, 1, 136],
-  ['paper', 'على الورق فقط', 'Only on Paper', 0.06, 1, 136],
+  ['paper', 'الخطة لم تصل', 'The Plan Never Arrived', 0.06, 1, 136],
   ['turn', 'جافريلو برينسيب، 19 عامًا', 'Gavrilo Princip', 0.62, 1, 100],
   ['shot', 'الاغتيال', 'The Assassination', 0.3, 0.98, 150],
   ['war', '28 يوليو 1914', 'One Month to War', 0.26, 1, 136],
