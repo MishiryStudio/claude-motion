@@ -2,7 +2,7 @@ import React from 'react';
 import {AbsoluteFill, staticFile, useCurrentFrame} from 'remotion';
 import tl from '../../../tarboush/r02.json';
 import {band, clamp01, easeIn, easeInOut, easeOut, lerp, prog, rand, sp} from '../../lib';
-import {Captions, SF, SeasonGrain, Tarboosh, Title, useSeasonFonts} from '../kit';
+import {Captions, Ident, SF, SeasonGrain, Title, useSeasonFonts} from '../kit';
 import {Baron, Biplane, Metro, Monoplane, OldBlock, P, Raymonde, Spectator, Tower} from './art';
 
 export const R02 = tl;
@@ -376,27 +376,6 @@ const HookFront: React.FC<{f: number; t: number}> = ({f, t}) => {
   );
 };
 
-const Ident: React.FC<{f: number; t: number}> = ({f, t}) => {
-  const {start, end} = tl.ident;
-  const k = prog(t, start - 0.35, start + 0.1, easeInOut) - prog(t, end - 0.15, end + 0.3, easeInOut);
-  if (k <= 0) return null;
-  const pop = sp(f, start - 0.05, {damping: 10, stiffness: 190, mass: 0.7}, FPS);
-  const txt = prog(t, start + 0.15, start + 0.6, easeOut), out = prog(t, end - 0.2, end, easeIn);
-  return (
-    <AbsoluteFill style={{clipPath: `circle(${k * 1180}px at 540px 880px)`, background: P.red}}>
-      <svg viewBox={`0 0 ${W} ${H}`}>
-        {Array.from({length: 20}, (_, i) => <path key={i} d="M0 0 L-90 -1500 L90 -1500Z" fill="#9C1B19" transform={`translate(540 880) rotate(${i * 18 + t * 10})`} />)}
-        <circle cx={540} cy={800} r={300 * pop} fill={P.sun} />
-        <g transform={place(540, 800, 1.35 * pop * (1 - out), (1 - pop) * -20)}><Tarboosh swing={Math.sin((t - start) * 7) * 16 * Math.exp(-(t - start) * 1.1)} dark={P.ink} /></g>
-      </svg>
-      <div style={{position: 'absolute', left: 0, right: 0, top: 1130, textAlign: 'center', fontFamily: SF.display, opacity: 1 - out, transform: `translateY(${(1 - txt) * 60}px)`, clipPath: `inset(-20% 0 ${(1 - txt) * 100 - 20}% 0)`}}>
-        <div style={{fontSize: 170, lineHeight: 1.1, color: P.cream, textShadow: `7px 8px 0 ${P.ink}`}}>زمن الطربوش</div>
-        <div style={{fontSize: 60, letterSpacing: 3, color: P.sun}}>The Tarboosh Era</div>
-      </div>
-    </AbsoluteFill>
-  );
-};
-
 type T = [string, string, string, number, number, number?];
 const TITLES: T[] = [
   ['hook', 'الطيرانُ قبل الرخصة', 'Before the Licence', -1, 1.02, 118],
@@ -448,7 +427,7 @@ export const FlightBeforeLicence: React.FC = () => {
           <div style={{fontSize: 44, color: P.sun}}>@mishirytv</div>
         </div>
       )}
-      <Ident f={f} t={t} />
+      <Ident f={f} t={t} ident={tl.ident} fps={FPS} />
       <SeasonGrain frame={f} />
     </AbsoluteFill>
   );

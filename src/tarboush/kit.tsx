@@ -1,6 +1,6 @@
 import React, {useEffect, useState} from 'react';
 import {AbsoluteFill, Img, continueRender, delayRender, staticFile} from 'remotion';
-import {clamp01, easeIn, easeOut, prog} from '../lib';
+import {clamp01, easeIn, easeInOut, easeOut, prog, sp} from '../lib';
 import '@fontsource/lalezar/arabic-400.css';
 import '@fontsource/lalezar/latin-400.css';
 import '@fontsource/el-messiri/arabic-600.css';
@@ -8,6 +8,7 @@ import '@fontsource/el-messiri/latin-600.css';
 
 /** Season-wide pieces: the one constant colour, fonts, grain, ident and captions. */
 export const RED = '#B3231F';
+const GOLD = '#F2A541', CREAM = '#F8ECCF', INK = '#3B2420';
 export const SF = {display: 'Lalezar, sans-serif', text: '"El Messiri", sans-serif'};
 
 export type Line = {id: string; start: number; end: number; text: string};
@@ -50,8 +51,8 @@ export const Tarboosh: React.FC<{swing?: number; dark: string}> = ({swing = 0, d
 const WORDS_PER_CARD = 5;
 
 /** Spoken line, word by word. Times are spread by word length inside the line. */
-export const Captions: React.FC<{t: number; lines: Line[]; y: number; plate: string; ink: string}> = ({
-  t, lines, y, plate, ink,
+export const Captions: React.FC<{t: number; lines: Line[]; y: number; plate: string; ink: string; hot?: string; border?: string}> = ({
+  t, lines, y, plate, ink, hot = RED, border,
 }) => {
   const line = lines.find((l) => t >= l.start - 0.05 && t < l.end + 0.22);
   if (!line) return null;
@@ -77,16 +78,17 @@ export const Captions: React.FC<{t: number; lines: Line[]; y: number; plate: str
     <div style={{position: 'absolute', left: 90, right: 90, top: y, display: 'flex', justifyContent: 'center'}}>
       <div
         style={{
-          direction: 'rtl', background: plate, color: ink, padding: '10px 34px 14px',
-          fontFamily: SF.text, fontWeight: 600, fontSize: 54, lineHeight: 1.45, textAlign: 'center',
+          direction: 'rtl', background: plate, border, color: ink, padding: '10px 34px 14px',
+          fontFamily: SF.text, fontWeight: 600, whiteSpace: 'nowrap', lineHeight: 1.45,
+          fontSize: Math.min(54, 1800 / words.slice(from, until).join(' ').length), textAlign: 'center',
         }}
       >
         {words.slice(from, until).map((w, i) => (
           <span
             key={from + i}
             style={{
-              opacity: t >= at[from + i] - 0.02 ? 1 : 0.28,
-              color: from + i === now ? RED : ink,
+              opacity: t >= at[from + i] - 0.02 ? 1 : 0.42,
+              color: from + i === now ? hot : ink,
             }}
           >
             {w}{' '}
@@ -100,8 +102,8 @@ export const Captions: React.FC<{t: number; lines: Line[]; y: number; plate: str
 /** Fusha title with its English term. */
 export const Title: React.FC<{
   t: number; a: number; b: number; ar: string; en: string; y: number;
-  color: string; shade: string; enColor: string; size?: number;
-}> = ({t, a, b, ar, en, y, color, shade, enColor, size = 112}) => {
+  color: string; shade: string; enColor: string; size?: number; font?: string;
+}> = ({t, a, b, ar, en, y, color, shade, enColor, size = 112, font = SF.display}) => {
   if (t < a || t > b) return null;
   const k = prog(t, a, a + 0.7, easeOut);
   const k2 = prog(t, a + 0.18, a + 0.85, easeOut);
@@ -110,8 +112,8 @@ export const Title: React.FC<{
     <div style={{position: 'absolute', left: 70, right: 70, top: y, textAlign: 'center', opacity: 1 - out}}>
       <div
         style={{
-          direction: 'rtl', fontFamily: SF.display, fontSize: size, lineHeight: 1.16, color,
-          textShadow: `6px 7px 0 ${shade}`, clipPath: `inset(-20% 0 ${(1 - k) * 120 - 20}% 0)`,
+          direction: 'rtl', fontFamily: font, fontWeight: font === SF.display ? 400 : 700, fontSize: size, lineHeight: 1.16, color,
+          textShadow: shade === 'none' ? undefined : `6px 7px 0 ${shade}`, clipPath: `inset(-20% 0 ${(1 - k) * 120 - 20}% 0)`,
           transform: `translateY(${(1 - k) * 50 - out * 40}px)`,
         }}
       >
@@ -119,12 +121,34 @@ export const Title: React.FC<{
       </div>
       <div
         style={{
-          fontFamily: SF.display, fontSize: 48, letterSpacing: 2, color: enColor, marginTop: 20,
+          fontFamily: font, fontWeight: font === SF.display ? 400 : 700, fontSize: 48, letterSpacing: 2, color: enColor, marginTop: 20,
           opacity: clamp01(k2 * 1.4), transform: `translateY(${(1 - k2) * 24 - out * 40}px)`,
         }}
       >
         {en}
       </div>
     </div>
+  );
+};
+
+/** Season ident, 1.5 s, the same in every reel. It irises out of and back into the picture. */
+export const Ident: React.FC<{f: number; t: number; fps: number; ident: {start: number; end: number}}> = ({f, t, fps, ident}) => {
+  const {start, end} = ident;
+  const k = prog(t, start - 0.35, start + 0.1, easeInOut) - prog(t, end - 0.15, end + 0.3, easeInOut);
+  if (k <= 0) return null;
+  const pop = sp(f, start - 0.05, {damping: 10, stiffness: 190, mass: 0.7}, fps);
+  const txt = prog(t, start + 0.15, start + 0.6, easeOut), out = prog(t, end - 0.2, end, easeIn);
+  return (
+    <AbsoluteFill style={{clipPath: `circle(${k * 1180}px at 540px 880px)`, background: RED}}>
+      <svg viewBox={`0 0 1080 1920`}>
+        {Array.from({length: 20}, (_, i) => <path key={i} d="M0 0 L-90 -1500 L90 -1500Z" fill="#9C1B19" transform={`translate(540 880) rotate(${i * 18 + t * 10})`} />)}
+        <circle cx={540} cy={800} r={300 * pop} fill={GOLD} />
+        <g transform={`translate(540 800) rotate(${(1 - pop) * -20}) scale(${1.35 * pop * (1 - out)})`}><Tarboosh swing={Math.sin((t - start) * 7) * 16 * Math.exp(-(t - start) * 1.1)} dark={INK} /></g>
+      </svg>
+      <div style={{position: 'absolute', left: 0, right: 0, top: 1130, textAlign: 'center', fontFamily: SF.display, opacity: 1 - out, transform: `translateY(${(1 - txt) * 60}px)`, clipPath: `inset(-20% 0 ${(1 - txt) * 100 - 20}% 0)`}}>
+        <div style={{fontSize: 170, lineHeight: 1.1, color: CREAM, textShadow: `7px 8px 0 ${INK}`}}>زمن الطربوش</div>
+        <div style={{fontSize: 60, letterSpacing: 3, color: GOLD}}>The Tarboosh Era</div>
+      </div>
+    </AbsoluteFill>
   );
 };
