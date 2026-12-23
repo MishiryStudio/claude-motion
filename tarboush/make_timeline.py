@@ -13,6 +13,8 @@ IDS = {
     "3": "hook sarajevo bomb survived lost paper turn shot war whatif egypt",
     "4": "hook throne promise corps sinai corvee villages revolt women partial name",
     "5": "hook regs kit stop years abolished macready parliament free ask",
+    "7": "home fame producer silent retry directors premiere days early ask",
+    "8": "reject vienna hidden again poor copy buyer name victims names choice",
 }
 scripts = json.load(open("tarboush/scripts.json"))
 for reel in sys.argv[1:]:
@@ -23,7 +25,7 @@ for reel in sys.argv[1:]:
         dur = len(text.split()) / WPS
         lines.append({"id": name, "start": round(t, 2), "end": round(t + dur, 2), "text": text})
         t += dur + GAP
-        if name == "hook":
+        if name == ids[0]:
             ident = {"start": round(t, 2), "end": round(t + IDENT, 2)}
             t += IDENT + 0.1
     out = {"fps": FPS, "duration": round(t + TAIL, 2), "ident": ident, "lines": lines}

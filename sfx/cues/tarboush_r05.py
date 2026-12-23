@@ -15,7 +15,7 @@ def snap():
     """Kit part locking: a tick, then a lower clack 28 ms later."""
     out = np.zeros(int(SR * 0.2))
     for d, f, g in ((0, 2600, 0.6), (0.028, 950, 1.0)):
-        c = click(f, 0.08)
+        c = np.asarray(click(f, 0.08))
         i = int(d * SR)
         out[i:i + len(c)] += c * g
     return out
@@ -28,7 +28,7 @@ def score(mix, tl):
     def at(name, k):
         return line[name]["start"] + (line[name]["end"] - line[name]["start"]) * k
 
-    put(0, whoosh(1.0, 2600, 5200, peak=0.6, q=3), 0.3, -0.4)
+    put(0, whoosh(1.0, 2600, 5200, peak=0.6, q=0.3), 0.3, -0.4)
     put(at("hook", 0.46), blip(150, 0.3, 0.12), 0.9)
     put(at("hook", 0.46), impact(0.7), 0.45)
     s = tl["ident"]["start"]
@@ -48,7 +48,7 @@ def score(mix, tl):
     put(at("kit", 0.86) + 0.12, snap(), 1.0)
     put(at("kit", 0.88), chime([587.33, 880.0], dur=0.9, tau=0.25), 0.3)
     put(at("stop", 0.24), whoosh(0.5, 3000, 6000, peak=0.5), 0.18)
-    put(at("stop", 0.4), whoosh(1.2, 2600, 5200, peak=0.7, q=3), 0.25, -0.4)
+    put(at("stop", 0.4), whoosh(1.2, 2600, 5200, peak=0.7, q=0.3), 0.25, -0.4)
     for i in range(9):
         put(at("stop", 0.72) + i * 0.14, click(2100, 0.04), 0.35, 0.5 - i * 0.12)
     put(at("stop", 0.88), blip(150, 0.3, 0.12), 0.8, 0.3)
@@ -67,7 +67,7 @@ def score(mix, tl):
     put(at("macready", 0.06), scratch(1.15), 0.5)
     put(at("macready", 0.5), blip(150, 0.3, 0.12), 0.5, 0.4)
     put(at("macready", 0.62), whoosh(0.5, 500, 1500, peak=0.5), 0.3)
-    put(at("macready", 0.86) - 0.45, whoosh(0.5, 2600, 5600, peak=0.8, q=3), 0.35, -0.2)
+    put(at("macready", 0.86) - 0.45, whoosh(0.5, 2600, 5600, peak=0.8, q=0.3), 0.35, -0.2)
     put(at("macready", 0.86) + 0.03, pop(900, 300, 0.2), 0.6)
     for i in range(12):
         put(line["parliament"]["start"] + i * 0.05, pop(360 + (i * 97) % 300, 520 + (i * 97) % 300, 0.09), 0.18, -0.6 + (i * 0.43) % 1.2)

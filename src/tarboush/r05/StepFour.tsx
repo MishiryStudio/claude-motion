@@ -236,7 +236,7 @@ const TITLES: T[] = [
   ['years', '56 عامًا', '56 Years', 0.05, 1, 140],
   ['abolished', 'أُلغي عام 1916', 'Abolished', 0.04, 1, 120],
   ['macready', 'الجنرال ماكريدي', 'General Macready', 0.03, 1, 112],
-  ['parliament', 'البرلمان، مارس 1936', 'Parliament', 0.04, 1, 96],
+  ['parliament', 'البرلمان، مارس 1936', 'Parliament', 0.04, 1, 84],
   ['free', 'الجندي حر', 'His Choice', 0.03, 1, 132],
   ['ask', 'هل ستلتزم؟', 'Would You Obey?', 0.05, 3, 132],
 ];

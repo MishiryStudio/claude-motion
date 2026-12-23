@@ -7,6 +7,8 @@ import {FlightBeforeLicence, R02} from './tarboush/r02/FlightBeforeLicence';
 import {R03, WrongTurn} from './tarboush/r03/WrongTurn';
 import {NotTheirWar, R04} from './tarboush/r04/NotTheirWar';
 import {R05, StepFour} from './tarboush/r05/StepFour';
+import {HomeStudio, R07} from './tarboush/r07/HomeStudio';
+import {R08, Refused} from './tarboush/r08/Refused';
 
 export const Root: React.FC = () => (
   <>
@@ -47,6 +49,22 @@ export const Root: React.FC = () => (
       component={StepFour}
       durationInFrames={Math.round(R05.duration * R05.fps)}
       fps={R05.fps}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="TarboushR07"
+      component={HomeStudio}
+      durationInFrames={Math.round(R07.duration * R07.fps)}
+      fps={R07.fps}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="TarboushR08"
+      component={Refused}
+      durationInFrames={Math.round(R08.duration * R08.fps)}
+      fps={R08.fps}
       width={1080}
       height={1920}
     />
