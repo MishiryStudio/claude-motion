@@ -2,7 +2,7 @@ import React from 'react';
 import {AbsoluteFill, Img, staticFile, useCurrentFrame} from 'remotion';
 import tl from '../../../tarboush/r08.json';
 import {band, clamp01, easeInOut, easeOut, lerp, prog, rand} from '../../lib';
-import {Captions, Ident, SeasonGrain, SF, useSeasonFonts} from '../kit';
+import {Captions, Ident, SeasonGrain, SF, useSeasonFonts, lineAt} from '../kit';
 import '@fontsource/changa/arabic-800.css';
 import '@fontsource/changa/latin-800.css';
 
@@ -10,7 +10,7 @@ import '@fontsource/changa/latin-800.css';
 export const R08 = tl;
 const FPS = tl.fps, W = 1080, H = 1920, HAND = 'Changa, sans-serif';
 const L = Object.fromEntries(tl.lines.map((l) => [l.id, l])) as Record<string, (typeof tl.lines)[number]>;
-const at = (id: string, k: number) => lerp(L[id].start, L[id].end, k);
+const at = (id: string, k: number) => lineAt(L[id], k);
 const K = {film: '#0B0A09', white: '#F4F1E6', dim: '#ABA593', amber: '#C99A4B'};
 type Pt = [number, number];
 type P = React.FC<{t: number; j: number}>;

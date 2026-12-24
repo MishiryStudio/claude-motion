@@ -2,7 +2,7 @@ import React from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import tl from '../../../tarboush/r05.json';
 import {band, clamp01, easeIn, easeInOut, easeOut, lerp, prog, rand, sp} from '../../lib';
-import {Captions, Ident, SeasonGrain, SF, Title, useSeasonFonts} from '../kit';
+import {Captions, Ident, SeasonGrain, SF, Title, useSeasonFonts, lineAt} from '../kit';
 import {Ban, Boots, Cap, Check, Face, K, MiniHead, Razor, Tache, Tag, TECH, Trooper, Tunic, Txt} from './art';
 import '@fontsource/alexandria/arabic-800.css';
 import '@fontsource/alexandria/latin-800.css';
@@ -10,7 +10,7 @@ import '@fontsource/alexandria/latin-800.css';
 export const R05 = tl;
 const FPS = tl.fps, W = 1080, H = 1920;
 const L = Object.fromEntries(tl.lines.map((l) => [l.id, l])) as Record<string, (typeof tl.lines)[number]>;
-const at = (id: string, k: number) => lerp(L[id].start, L[id].end, k);
+const at = (id: string, k: number) => lineAt(L[id], k);
 const S = {stroke: K.line, strokeWidth: 7, strokeLinejoin: 'round', strokeLinecap: 'round'} as const;
 /** Part clicking home: quick, with a little overshoot. */
 const snap = (t: number, a: number) => sp(t * FPS, a, {damping: 13, stiffness: 260, mass: 0.6}, FPS);

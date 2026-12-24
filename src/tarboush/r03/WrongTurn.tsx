@@ -2,14 +2,14 @@ import React from 'react';
 import {AbsoluteFill, Img, staticFile, useCurrentFrame} from 'remotion';
 import tl from '../../../tarboush/r03.json';
 import {band, clamp01, easeIn, easeInOut, easeOut, lerp, prog, rand, sp} from '../../lib';
-import {Captions, Ident, SF, SeasonGrain, Title, useSeasonFonts} from '../kit';
+import {Captions, Ident, SF, SeasonGrain, Title, useSeasonFonts, lineAt} from '../kit';
 import '@fontsource/aref-ruqaa/arabic-700.css';
 import '@fontsource/aref-ruqaa/latin-700.css';
 
 export const R03 = tl;
 const FPS = tl.fps, W = 1080, H = 1920;
 const L = Object.fromEntries(tl.lines.map((l) => [l.id, l])) as Record<string, (typeof tl.lines)[number]>;
-const at = (id: string, k: number) => lerp(L[id].start, L[id].end, k);
+const at = (id: string, k: number) => lineAt(L[id], k);
 /** Chalk box for reel 3. */
 const K = {white: '#F1EFE6', yellow: '#F5D66B', blue: '#8FC1D6', red: '#E04A38', slate: '#262C32'};
 const HAND = '"Aref Ruqaa", serif';

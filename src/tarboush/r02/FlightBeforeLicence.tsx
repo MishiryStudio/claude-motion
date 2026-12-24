@@ -2,7 +2,7 @@ import React from 'react';
 import {AbsoluteFill, staticFile, useCurrentFrame} from 'remotion';
 import tl from '../../../tarboush/r02.json';
 import {band, clamp01, easeIn, easeInOut, easeOut, lerp, prog, rand, sp} from '../../lib';
-import {Captions, Ident, SF, SeasonGrain, Title, useSeasonFonts} from '../kit';
+import {Captions, Ident, SF, SeasonGrain, Title, useSeasonFonts, lineAt} from '../kit';
 import {Baron, Biplane, Metro, Monoplane, OldBlock, P, Raymonde, Spectator, Tower} from './art';
 
 export const R02 = tl;
@@ -11,7 +11,7 @@ const W = 1080, H = 1920, HOR = 1160;
 const L = Object.fromEntries(tl.lines.map((l) => [l.id, l])) as Record<string, (typeof tl.lines)[number]>;
 const ORDER = tl.lines.map((l) => l.id);
 /** Point inside a line, 0 at its first word and 1 at its last. */
-const at = (id: string, k: number) => lerp(L[id].start, L[id].end, k);
+const at = (id: string, k: number) => lineAt(L[id], k);
 
 /** Camera position in panels. The strip is one long poster read right to left. */
 const camAt = (t: number) =>

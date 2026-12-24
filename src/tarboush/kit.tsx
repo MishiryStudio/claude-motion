@@ -1,6 +1,6 @@
 import React, {useEffect, useState} from 'react';
 import {AbsoluteFill, Img, continueRender, delayRender, staticFile} from 'remotion';
-import {clamp01, easeIn, easeInOut, easeOut, prog, sp} from '../lib';
+import {clamp01, easeIn, easeInOut, easeOut, lerp, prog, sp} from '../lib';
 import '@fontsource/lalezar/arabic-400.css';
 import '@fontsource/lalezar/latin-400.css';
 import '@fontsource/el-messiri/arabic-600.css';
@@ -11,7 +11,24 @@ export const RED = '#B3231F';
 const GOLD = '#F2A541', CREAM = '#F8ECCF', INK = '#3B2420';
 export const SF = {display: 'Lalezar, sans-serif', text: '"El Messiri", sans-serif'};
 
-export type Line = {id: string; start: number; end: number; text: string};
+export type Part = {start: number; end: number; text: string};
+/** `parts` are the phrases measured on the recording; drafts without a voice don't have them. */
+export type Line = {id: string; start: number; end: number; text: string; parts?: Part[]};
+
+const weight = (text: string) => text.split(' ').reduce((a, w) => a + w.length + 2, 0);
+
+/** Time at fraction k of a line's text. Follows the recorded phrases, so a cue stays on its word. */
+export const lineAt = (l: Line, k: number) => {
+  if (!l.parts || k <= 0 || k >= 1) return lerp(l.start, l.end, k);
+  const total = weight(l.text);
+  let left = k * total;
+  for (const p of l.parts) {
+    const w = weight(p.text);
+    if (left <= w) return lerp(p.start, p.end, left / w);
+    left -= w;
+  }
+  return l.end;
+};
 
 export const useSeasonFonts = (extra?: string) => {
   const [handle] = useState(() => delayRender('season fonts'));
@@ -58,10 +75,10 @@ export const Captions: React.FC<{t: number; lines: Line[]; y: number; plate: str
   const line = lines.find((l) => t >= l.start - 0.05 && t < l.end + 0.22);
   if (!line) return null;
   const words = line.text.split(' ');
-  const total = words.reduce((a, w) => a + w.length + 2, 0);
+  const total = weight(line.text);
   let acc = 0;
   const at = words.map((w) => {
-    const s = line.start + ((line.end - line.start) * acc) / total;
+    const s = lineAt(line, acc / total);
     acc += w.length + 2;
     return s;
   });

@@ -2,7 +2,7 @@ import React from 'react';
 import {AbsoluteFill, Img, staticFile, useCurrentFrame} from 'remotion';
 import tl from '../../../tarboush/r04.json';
 import {band, clamp01, easeIn, easeInOut, easeOut, lerp, prog, rand, sp} from '../../lib';
-import {Captions, Ident, SeasonGrain, SF, Tarboosh, Title, useSeasonFonts} from '../kit';
+import {Captions, Ident, SeasonGrain, SF, Tarboosh, Title, useSeasonFonts, lineAt} from '../kit';
 import {box, chatter, Cut, cut, Emblem, I, K, Lady, Man, Porter, Protester, Pt, rays, rough, Soldier, WOOD, Word} from './art';
 import '@fontsource/rakkas/arabic-400.css';
 import '@fontsource/rakkas/latin-400.css';
@@ -10,7 +10,7 @@ import '@fontsource/rakkas/latin-400.css';
 export const R04 = tl;
 const FPS = tl.fps, W = 1080, H = 1920;
 const L = Object.fromEntries(tl.lines.map((l) => [l.id, l])) as Record<string, (typeof tl.lines)[number]>;
-const at = (id: string, k: number) => lerp(L[id].start, L[id].end, k);
+const at = (id: string, k: number) => lineAt(L[id], k);
 /** The block: every picture is printed inside this frame. */
 const X0 = 60, X1 = 1020, Y0 = 430, Y1 = 1405;
 /** Figures move on fours, like successive pulls from the block. */

@@ -4,6 +4,7 @@
 """
 import numpy as np
 
+from sfx.lines import line_at
 from sfx.synth import SR, blip, chime, click, impact, pop, scratch, whoosh
 
 TIMELINE = "tarboush/r05.json"
@@ -26,7 +27,7 @@ def score(mix, tl):
     line = {l["id"]: l for l in tl["lines"]}
 
     def at(name, k):
-        return line[name]["start"] + (line[name]["end"] - line[name]["start"]) * k
+        return line_at(line[name], k)
 
     put(0, whoosh(1.0, 2600, 5200, peak=0.6, q=0.3), 0.3, -0.4)
     put(at("hook", 0.46), blip(150, 0.3, 0.12), 0.9)

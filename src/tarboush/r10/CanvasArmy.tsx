@@ -2,7 +2,7 @@ import React from 'react';
 import {AbsoluteFill, Img, staticFile, useCurrentFrame} from 'remotion';
 import tl from '../../../tarboush/r10.json';
 import {band, clamp01, easeIn, easeInOut, easeOut, lerp, prog, rand, sp} from '../../lib';
-import {Captions, Ident, SeasonGrain, SF, Title, useSeasonFonts} from '../kit';
+import {Captions, Ident, SeasonGrain, SF, Title, useSeasonFonts, lineAt} from '../kit';
 import {Block, Can, Canvas, Cover, Flag, Groove, K, LorrySh, MIL, On, PlaneSh, Pt, Tank, TankSh, Txt} from './art';
 import '@fontsource/tajawal/arabic-900.css';
 import '@fontsource/tajawal/latin-900.css';
@@ -10,7 +10,7 @@ import '@fontsource/tajawal/latin-900.css';
 export const R10 = tl;
 const FPS = tl.fps, W = 1080, H = 1920;
 const L = Object.fromEntries(tl.lines.map((l) => [l.id, l])) as Record<string, (typeof tl.lines)[number]>;
-const at = (id: string, k: number) => lerp(L[id].start, L[id].end, k);
+const at = (id: string, k: number) => lineAt(L[id], k);
 const set = (t: number, a: number) => sp(t * FPS, a, {damping: 14, stiffness: 230, mass: 0.7}, FPS);
 type P = React.FC<{t: number}>;
 
