@@ -6,7 +6,8 @@ edited voice. Picture, captions and effects follow the timeline.
 
 Check the printed table: a phrase far from the usual pace (marked ?) usually means a retake or a
 changed line. Fix it in FIXES, in raw recording seconds, then run again:
-    cut   - spans to drop (retakes, coughs)
+    mute  - spans to cover with room tone (mouth clicks); other times don't move
+    cut   - spans to drop (retakes, coughs); applied first, so the other times count from the cut recording
     pause - {phrase index: raw time of the pause before it}, when a phrase was matched to the wrong one
     hold  - {phrase index: extra seconds of room tone before it}, a beat before a punchline
 """
@@ -22,7 +23,11 @@ from make_timeline import IDS, IDENT
 SR, HOP = 48000, 480
 LEAD, TAIL, FADE = 0.25, 2.4, int(0.02 * SR)
 MERGE, INNER, PACE = 0.9, 1.0, 6.0  # tuned on the two season-three recordings with hand-checked times
-FIXES = {}
+FIXES = {
+    # the sibilants of مصر and مصنع put the start of phrase 29 after the pause at 76.4
+    "1": {"mute": [(25.27, 25.45), (89.62, 89.9)], "pause": {29: 76.66}},
+}
+MAX_GAP = 0.7  # longer silences between phrases are closed to this
 
 
 def load(path):
@@ -102,28 +107,37 @@ def main(reel, path):
     x = load(path)
     for a, b in sorted(fix.get("cut", []), reverse=True):
         x = join([x[: int(a * SR) + FADE], x[int(b * SR):]])
-    segs = speech(x)
+    talk = speech(x)
+    segs = [s for s in talk if not any(a <= s[0] and s[1] <= b for a, b in fix.get("mute", []))]
     found, pace = match(segs, [p for _, p in phrases], fix.get("pause", {}))
 
-    quiet = max(zip([0] + [b for _, b in segs], [a for a, _ in segs] + [len(x) / SR]), key=lambda g: g[1] - g[0])
+    quiet = max(zip([0] + [b for _, b in talk], [a for a, _ in talk] + [len(x) / SR]), key=lambda g: g[1] - g[0])
     m = min(0.08, (quiet[1] - quiet[0]) / 4)
     room = x[int((quiet[0] + m) * SR): int((quiet[1] - m) * SR)]
     room = np.concatenate([room, room[::-1]])
+    for a, b in fix.get("mute", []):
+        i, j = int(a * SR), min(int(b * SR), len(x))
+        x = np.concatenate([join([x[: i + FADE], np.resize(room, j - i + FADE), x[j:]]) if j < len(x) else x[:i]])
 
     # the hook ends, the ident plays over room tone, then line 2 comes in
     first = next(i for i, (k, _) in enumerate(phrases) if k == 1)
-    was = found[first][0] - found[first - 1][1]
-    holds = {first: max(0, IDENT + 0.38 - was)}
+    want = {first: IDENT + 0.38}
     for i, h in fix.get("hold", {}).items():
-        holds[i] = holds.get(i, 0) + h
-    begin = max(0, found[0][0] - LEAD)
-    parts, last, moved = [], begin, []
+        want[i] = want.get(i, min(MAX_GAP, found[i][0] - found[i - 1][1])) + h
+    last = begin = max(0, found[0][0] - LEAD)
+    parts, moved, late = [], [], -begin
     for i, (a, b, _) in enumerate(found):
-        if holds.get(i):
-            cut = a - min(0.06, (a - found[i - 1][1]) / 2)
-            parts += [x[int(last * SR): int(cut * SR) + FADE], np.resize(room, int(holds[i] * SR) + FADE)]
-            last = cut
-        late = sum(h for q, h in holds.items() if q <= i) - begin
+        gap = a - found[i - 1][1] if i else 0
+        new = want.get(i, min(gap, MAX_GAP)) if i else 0
+        if new < gap:  # close the silence, keeping the breath before the phrase
+            mid = found[i - 1][1] + new * 0.4
+            parts.append(x[int(last * SR): int(mid * SR) + FADE])
+            last = mid + gap - new
+        elif new > gap:
+            mid = a - min(0.06, gap / 2)
+            parts += [x[int(last * SR): int(mid * SR) + FADE], np.resize(room, int((new - gap) * SR) + FADE)]
+            last = mid
+        late += new - gap
         moved.append((round(a + late, 2), round(b + late, 2)))
     stop = min(len(x), int((found[-1][1] + 0.3) * SR))
     y = join(parts + [x[int(last * SR): stop], np.resize(room, int(TAIL * SR))])
