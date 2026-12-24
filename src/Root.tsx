@@ -12,6 +12,7 @@ import {R08, Refused} from './tarboush/r08/Refused';
 import {R09, TwoMoustaches} from './tarboush/r09/TwoMoustaches';
 import {OneTarboosh, R01} from './tarboush/r01/OneTarboosh';
 import {E01, TramSeller} from './thinair/e01/TramSeller';
+import {E02, EiffelSale} from './thinair/e02/EiffelSale';
 import {CanvasArmy, R10} from './tarboush/r10/CanvasArmy';
 
 export const Root: React.FC = () => (
@@ -101,6 +102,14 @@ export const Root: React.FC = () => (
       component={TramSeller}
       durationInFrames={Math.round(E01.duration * E01.fps)}
       fps={E01.fps}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="ThinAirE02"
+      component={EiffelSale}
+      durationInFrames={Math.round(E02.duration * E02.fps)}
+      fps={E02.fps}
       width={1080}
       height={1920}
     />

@@ -1,0 +1,192 @@
+{
+ "fps": 30,
+ "duration": 73.18,
+ "ident": {
+  "start": 5.1,
+  "end": 6.5
+ },
+ "lines": [
+  {
+   "id": "hook0",
+   "scene": "hook",
+   "start": 0.19,
+   "end": 2.94,
+   "text": "برج إيفل اتباع خردة!"
+  },
+  {
+   "id": "hook1",
+   "scene": "hook",
+   "start": 3.38,
+   "end": 5.04,
+   "text": "والمشتري دفع فعلًا."
+  },
+  {
+   "id": "paris2",
+   "scene": "paris",
+   "start": 7.09,
+   "end": 10.21,
+   "text": "باريس، سنة ألف وتسعمية خمسة وعشرين."
+  },
+  {
+   "id": "paris3",
+   "scene": "paris",
+   "start": 10.54,
+   "end": 12.36,
+   "text": "راجل شيك نزل في فندق كريون،"
+  },
+  {
+   "id": "paris4",
+   "scene": "paris",
+   "start": 12.79,
+   "end": 15.66,
+   "text": "اسمه فيكتور لوستيج."
+  },
+  {
+   "id": "letter5",
+   "scene": "letter",
+   "start": 16.62,
+   "end": 18.66,
+   "text": "طبع ورق عليه ختم رسمي،"
+  },
+  {
+   "id": "letter6",
+   "scene": "letter",
+   "start": 18.8,
+   "end": 21.4,
+   "text": "وعمل نفسه موظف حكومة،"
+  },
+  {
+   "id": "letter7",
+   "scene": "letter",
+   "start": 21.78,
+   "end": 24.15,
+   "text": "وبعت لكبار تجار الخردة."
+  },
+  {
+   "id": "flaw8",
+   "scene": "flaw",
+   "start": 24.38,
+   "end": 25.06,
+   "text": "قال لهم:"
+  },
+  {
+   "id": "flaw9",
+   "scene": "flaw",
+   "start": 25.5,
+   "end": 28.49,
+   "text": "البرج فيه عيوب، والحكومة هتهده،"
+  },
+  {
+   "id": "flaw10",
+   "scene": "flaw",
+   "start": 28.76,
+   "end": 31.27,
+   "text": "وهيتباع للي يدفع أكتر."
+  },
+  {
+   "id": "bait11",
+   "scene": "bait",
+   "start": 32.42,
+   "end": 34.84,
+   "text": "سبع تلاف طن حديد وزيادة!"
+  },
+  {
+   "id": "bait12",
+   "scene": "bait",
+   "start": 35.0,
+   "end": 36.81,
+   "text": "التاجر أندريه بواسون"
+  },
+  {
+   "id": "bait13",
+   "scene": "bait",
+   "start": 37.1,
+   "end": 38.81,
+   "text": "بلع الطعم ودفع."
+  },
+  {
+   "id": "shame14",
+   "scene": "shame",
+   "start": 39.44,
+   "end": 41.5,
+   "text": "ولما فهم إنه اتنصب عليه؟"
+  },
+  {
+   "id": "shame15",
+   "scene": "shame",
+   "start": 41.69,
+   "end": 43.23,
+   "text": "اتكسف يبلغ!"
+  },
+  {
+   "id": "again16",
+   "scene": "again",
+   "start": 43.73,
+   "end": 46.92,
+   "text": "لوستيج جرب يبيع البرج مرة تانية،"
+  },
+  {
+   "id": "again17",
+   "scene": "again",
+   "start": 47.29,
+   "end": 49.73,
+   "text": "بس المرة دي اضطر يهرب."
+  },
+  {
+   "id": "caught18",
+   "scene": "caught",
+   "start": 50.31,
+   "end": 53.56,
+   "text": "اتمسك في نيويورك سنة خمسة وتلاتين،"
+  },
+  {
+   "id": "caught19",
+   "scene": "caught",
+   "start": 53.67,
+   "end": 56.29,
+   "text": "في قضية دولارات مزورة."
+  },
+  {
+   "id": "caught20",
+   "scene": "caught",
+   "start": 56.78,
+   "end": 59.05,
+   "text": "عشرين سنة في ألكتراز."
+  },
+  {
+   "id": "form21",
+   "scene": "form",
+   "start": 60.14,
+   "end": 62.29,
+   "text": "وفي شهادة وفاته،"
+  },
+  {
+   "id": "form22",
+   "scene": "form",
+   "start": 62.56,
+   "end": 64.47,
+   "text": "خانة الوظيفة مكتوب فيها:"
+  },
+  {
+   "id": "form23",
+   "scene": "form",
+   "start": 65.03,
+   "end": 67.33,
+   "text": "بياع تحت التمرين!"
+  },
+  {
+   "id": "ask24",
+   "scene": "ask",
+   "start": 68.0,
+   "end": 68.79,
+   "text": "تفتكر"
+  },
+  {
+   "id": "ask25",
+   "scene": "ask",
+   "start": 69.22,
+   "end": 70.45,
+   "text": "كان يستاهل يترقى؟"
+  }
+ ]
+}
