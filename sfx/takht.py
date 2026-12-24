@@ -278,6 +278,28 @@ class Takht:
             for k, d in enumerate((0, 4, 7, 4)):
                 self.oud(t + (k + .5) * beat, hz(d, maqam, -1), 0.26)
 
+    def lament(self, a, b, maqam="hijaz", oud=True):
+        """Grief: low strings and one slow nay line. No drums, no jokes."""
+        beat, bars = self.bars(a, b, 58, 4)
+        for d, o, g in ((0, -1, 0.16), (4, -1, 0.12), (0, 0, 0.1)):
+            self.put(a, bowed(hz(d, maqam, o), round(b - a + 0.6, 1)), g, 0.2 * d - 0.4, 0.6)
+        for i, t in bars:
+            bar = [[(4, 2), (3, 1), (2, 1)], [(1, 1.5), (2, .5), (0, 2)]][i % 2]
+            self.tune(t, bar, beat, maqam, lambda t, f, d: self.put(t, nay(f, round(d * 1.05, 2)), 0.15, 0.15, 0.8), 0)
+            if oud:
+                self.oud(t, hz(0, maqam, -1), 0.3)
+
+    def chase(self, a, b, maqam="hijaz", bpm=138):
+        """Running: a stuttering low string figure over fast hands."""
+        beat, bars = self.bars(a, b, bpm, 4)
+        for i, t in bars:
+            for k in range(8):
+                self.oud(t + k * beat / 2, hz((0, 0, 1, 0, 2, 1, 0, -1)[k], maqam), 0.36, 0.4)
+            self.put(t, bowed(hz((4, 5, 4, 3)[i % 4], maqam), round(beat * 4, 2)), 0.13, 0.25, 0.4)
+            self.drum(t, "DkkTkkTk", beat, 0.34)
+            for k in range(4):
+                self.bass(t + k * beat, hz(0, maqam, -1), 0.42)
+
     def cadence(self, t, maqam="rast"):
         """Three notes home."""
         for i, d in enumerate((2, 1, 0)):
@@ -323,6 +345,29 @@ class Takht:
         y = np.tanh(y / np.percentile(np.abs(y), 99.9) * 0.9)
         t = np.arange(self.n) / SR
         return y * np.clip((self.duration - t) / 0.6, 0, 1) * 0.7
+
+
+def play(m, tl, plan, ending="bayati"):
+    """The usual layout of a reel. plan maps each scene to a mood: "comic", ("theme", {...}), a list of
+    (mood, from fraction of the scene's text), or None for silence. The hook and the last scene count too.
+    Returns at(scene, k) for the stops and hits that are special to this reel."""
+    from sfx.lines import line_at
+    L, order = {l["id"]: l for l in tl["lines"]}, [l["id"] for l in tl["lines"]]
+    assert list(plan) == order, "every scene needs a mood, in order"
+    at = lambda name, k: line_at(L[name], k)
+    for i, name in enumerate(order):
+        a = 0.05 if i == 0 else L[name]["start"] - 0.1
+        b = tl["ident"]["start"] - 0.05 if i == 0 else L[order[i + 1]]["start"] - 0.1 if i + 1 < len(order) else L[name]["end"] - 0.1
+        steps = plan[name] if isinstance(plan[name], list) else [(plan[name], 0)]
+        cuts = [a if k == 0 else at(name, k) for _, k in steps] + [b]
+        for (mood, _), s, e in zip(steps, cuts, cuts[1:]):
+            mood, kw = mood if isinstance(mood, tuple) else (mood, {})
+            if mood:
+                getattr(m, mood)(s, e, **kw)
+    m.ident(tl["ident"]["start"], tl["ident"]["end"])
+    if ending:
+        m.cadence(L[order[-1]]["end"] + 0.25, ending)
+    return at
 
 
 def main(name):
