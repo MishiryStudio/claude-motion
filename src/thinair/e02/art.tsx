@@ -60,7 +60,7 @@ export const Tower: React.FC<{k?: number; c?: string; w?: number; off?: (i: numb
 );
 
 /** ---- People ---- */
-export type Who = 'lus' | 'poi' | 'cop' | 'guy';
+export type Who = 'lus' | 'poi' | 'cop' | 'fed' | 'guy';
 export type Mood = 'smile' | 'flat' | 'o' | 'sly' | 'mad' | 'sad';
 type Face = {who: Who; mood?: Mood; look?: number; talk?: number; blink?: number; blush?: number; hat?: number};
 export const Head: React.FC<Face> = ({who, mood = 'smile', look = 0, talk = 0, blink = 0, blush = 0, hat = 0}) => {
@@ -77,9 +77,10 @@ export const Head: React.FC<Face> = ({who, mood = 'smile', look = 0, talk = 0, b
       {who === 'lus' && <path d="M52 14 L74 48 M52 34 l14 -6 M60 46 l14 -6" fill="none" stroke={B.mid} strokeWidth={5} strokeLinecap="round" />}
       {open < 5 && !wide && <path d={mood === 'smile' ? 'M-30 62 Q0 86 30 62' : mood === 'sly' ? 'M-24 68 Q14 80 38 54' : mood === 'mad' || mood === 'sad' ? 'M-26 78 Q0 60 26 78' : 'M-22 70 H22'} fill="none" {...dk} />}
       {(open >= 5 || wide) && <ellipse cx={0} cy={72} rx={wide ? 20 : 25} ry={Math.max(open, wide ? 19 : 6)} fill={B.dark} />}
-      {who === 'lus' && <g><path d="M-44 48 Q-22 34 -4 44 M44 48 Q22 34 4 44" fill="none" stroke={B.dark} strokeWidth={7} strokeLinecap="round" /><path d="M-88 0 Q-104 -96 -40 -122 Q30 -140 78 -104 Q100 -80 88 0 L78 -44 Q40 -58 -24 -86 Q-60 -72 -76 -44Z" fill={B.dark} stroke={B.line} strokeWidth={5} strokeLinejoin="round" /><path d="M-24 -86 Q20 -118 66 -92" fill="none" stroke={B.pale} strokeWidth={4} /></g>}
+      {who === 'lus' && <g><path d="M-44 48 Q-22 34 -4 44 M44 48 Q22 34 4 44" fill="none" stroke={B.dark} strokeWidth={7} strokeLinecap="round" /><path d="M-88 0 Q-104 -96 -40 -122 Q30 -140 78 -104 Q100 -80 88 0 L78 -44 Q40 -58 -24 -86 Q-60 -72 -76 -44Z" fill={B.dark} stroke={B.mid} strokeWidth={5} strokeLinejoin="round" /><path d="M-24 -86 Q20 -118 72 -88 M-14 -98 Q24 -128 70 -104 M-34 -92 Q-66 -80 -82 -46 M-44 -106 Q-78 -92 -90 -56" fill="none" stroke={B.mid} strokeWidth={4} strokeLinecap="round" /></g>}
       {who === 'poi' && <g><path d="M-66 40 Q-40 22 0 38 Q40 22 66 40 Q52 66 0 52 Q-52 66 -66 40Z" fill={B.mid} {...dk} strokeWidth={5} /><G y={hat}><path d="M-84 -66 Q-92 -160 0 -162 Q92 -160 84 -66Z" fill={B.deep} {...ln} strokeWidth={5} /><path d="M-122 -58 Q0 -30 122 -58 Q126 -78 104 -76 Q0 -56 -104 -76 Q-126 -78 -122 -58Z" fill={B.deep} {...ln} strokeWidth={5} /><path d="M-86 -88 Q0 -70 86 -88" fill="none" stroke={B.red} strokeWidth={12} /></G></g>}
       {who === 'cop' && <g><path d="M-58 48 Q-30 30 0 42 Q30 30 58 48 Q30 58 0 52 Q-30 58 -58 48Z" fill={B.dark} /><path d="M-84 -62 L-78 -132 H78 L84 -62Z" fill={B.deep} {...ln} strokeWidth={5} /><path d="M-96 -60 Q0 -24 96 -60 L84 -74 H-84Z" fill={B.dark} {...ln} strokeWidth={5} /><path d="M-80 -92 H80" stroke={B.gold} strokeWidth={9} /></g>}
+      {who === 'fed' && <g><path d="M-78 -66 L-66 -146 Q-30 -170 0 -150 Q30 -170 66 -146 L78 -66Z" fill={B.mid} {...ln} strokeWidth={5} /><path d="M-76 -84 H76" stroke={B.dark} strokeWidth={20} /><path d="M-134 -52 Q0 -26 134 -52 Q120 -80 78 -70 H-78 Q-120 -80 -134 -52Z" fill={B.mid} {...ln} strokeWidth={5} /></g>}
       {who === 'guy' && <path d="M-88 -10 Q-96 -118 0 -120 Q96 -118 88 -10 Q70 -70 0 -72 Q-70 -70 -88 -10Z" fill={B.mid} {...dk} />}
     </g>
   );
@@ -90,7 +91,7 @@ const Arm: React.FC<{from: [number, number]; to: [number, number]; c: string; be
 };
 /** Feet at 0,0, about 640 high. */
 export const Man: React.FC<Face & {l?: [number, number]; r?: [number, number]; walk?: number; tilt?: number; back?: React.ReactNode; children?: React.ReactNode}> = ({who, l = [-120, -190], r = [120, -190], walk = 0, tilt = 0, back, children, ...face}) => {
-  const c = who === 'lus' ? B.dark : who === 'poi' ? '#2C5C9E' : who === 'cop' ? '#24508C' : B.mid, s = Math.sin(walk), fat = who === 'poi';
+  const c = who === 'lus' ? B.dark : who === 'poi' ? '#2C5C9E' : who === 'cop' ? '#24508C' : who === 'fed' ? '#4C79B4' : B.mid, s = Math.sin(walk), fat = who === 'poi';
   return (
     <g>
       <g fill="none" strokeLinecap="round">{[B.line, c].map((q, i) => <path key={q} d={`M-38 -70 L${-42 + s * 60} -6 M38 -70 L${42 - s * 60} -6`} stroke={q} strokeWidth={i ? 34 : 46} />)}<path d={`M${-70 + s * 60} 6 h54 M${16 - s * 60} 6 h54`} stroke={B.line} strokeWidth={26} /></g>
@@ -99,6 +100,7 @@ export const Man: React.FC<Face & {l?: [number, number]; r?: [number, number]; w
         <path d={fat ? 'M-86 -398 Q0 -428 86 -398 Q170 -210 104 -44 H-104 Q-170 -210 -86 -398Z' : 'M-84 -398 Q0 -430 84 -398 L88 -140 L104 -44 H-104 L-88 -140Z'} fill={c} {...ln} />
         {who === 'lus' && <g><path d="M-40 -414 L0 -230 L40 -414Z" fill={B.line} /><path d="M-46 -414 L-62 -330 L0 -200 L62 -330 L46 -414" fill="none" {...ln} strokeWidth={5} /><path d="M0 -384 L-38 -404 V-364Z M0 -384 L38 -404 V-364Z" fill={B.red} {...dk} strokeWidth={4} /><path d="M-64 -300 l26 -10 l10 26 l-26 8Z" fill={B.red} /></g>}
         {fat && <g><path d="M-34 -414 L0 -330 L34 -414Z" fill={B.line} /><path d="M0 -330 V-60" {...ln} strokeWidth={4} />{[-270, -200, -130].map((y) => <circle key={y} cx={16} cy={y} r={8} fill={B.gold} />)}<path d="M20 -236 Q80 -190 128 -240" fill="none" stroke={B.gold} strokeWidth={6} /></g>}
+        {who === 'fed' && <g><path d="M-30 -414 L0 -340 L30 -414Z" fill={B.line} /><path d="M-46 -414 L-70 -330 L0 -250 L70 -330 L46 -414 M0 -250 V-50 M-92 -190 H92" fill="none" {...ln} strokeWidth={5} /><rect x={-20} y={-206} width={40} height={32} fill={B.gold} /></g>}
         {who === 'cop' && <g>{[-360, -290, -220].map((y) => <g key={y}><circle cx={-28} cy={y} r={8} fill={B.gold} /><circle cx={28} cy={y} r={8} fill={B.gold} /></g>)}<path d="M-90 -150 H90" stroke={B.line} strokeWidth={16} /></g>}
         <G y={-506}><Head who={who} {...face} /></G>
         <Arm from={[fat ? -92 : -74, -366]} to={l} c={c} /><Arm from={[fat ? 92 : 74, -366]} to={r} c={c} />

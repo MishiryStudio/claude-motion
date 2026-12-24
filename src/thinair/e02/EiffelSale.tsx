@@ -38,16 +38,16 @@ const Hook: S = ({t}) => {
 const Paris: S = ({t}) => {
   const a = S0('paris') - 0.4, k = prog(t, a, a + 2.2, (x) => x), w = prog(t, L[3].start - 0.2, L[3].end - 0.2, (x) => x), n = L[4].start, z = prog(t, n - 0.35, n + 0.25, easeInOut), walking = w > 0 && w < 1;
   return (
-    <g transform={`translate(${lerp(0, -330, z)} ${lerp(0, -560, z)}) scale(${lerp(1, 1.42, z)})`}>
+    <g transform={`translate(${lerp(0, -220, z)} ${lerp(0, -271, z)}) scale(${lerp(1, 1.2, z)})`}>
       <Floor k={k * 2} />
       <D d="M130 1356 V700 H950 V1356 M110 700 H970 V660 H110Z M130 1130 H950 M130 1090 H950" k={k * 1.6} />
       <D d="M400 660 L540 560 L680 660" k={clamp01(k * 2 - 0.6)} />
       {Array.from({length: 10}, (_, i) => <D key={i} d={`M${170 + i * 82} 1090 V716 M${186 + i * 82} 1090 V716`} k={clamp01(k * 3 - 0.4 - i * 0.12)} c={B.pale} w={4} />)}
       {Array.from({length: 9}, (_, i) => <g key={i}>{[750, 920].map((y) => <D key={y} d={`M${200 + i * 82} ${y} h38 v110 h-38Z`} k={clamp01(k * 3 - 1 - i * 0.1)} c={B.pale} w={3} fill={(i * 7 + y) % 4 === 0 ? 'rgba(255,210,122,0.75)' : 'none'} />)}</g>)}
       {[0, 1, 2, 3, 4].map((i) => <D key={i} d={`M${165 + i * 160} 1356 V1220 q55 -60 110 0 V1356`} k={clamp01(k * 3 - 1.4 - i * 0.12)} fill={i === 2 ? B.dark : 'none'} />)}
-      <G x={540} y={1132} k={up(t, L[3].start + 1.2)}><rect x={-240} y={-50} width={480} height={84} fill={B.paper} stroke={B.dark} strokeWidth={6} /><T x={0} y={14} size={58} c={B.ink}>فندق كريون</T></G>
-      {w > 0 && <G x={lerp(1180, 560, w)} y={1356} s={0.86}><Man who="lus" mood={z > 0.5 ? 'sly' : 'flat'} look={walking ? -1 : 0} walk={walking ? t * 11 : 0} tilt={walking ? Math.sin(t * 11) * 2 : 0} l={z > 0 ? [lerp(-120, -60, z), lerp(-190, -330, z)] : [-120, -190]} r={[125, -180]} blink={blink(t)}><g transform="translate(125 -110) scale(0.8)"><Case /></g></Man></G>}
-      {z > 0 && <g><D d="M640 935 L760 850 H860" k={wipe(t, n, 0.5)} c={B.red} w={6} /><G x={795} y={800} k={up(t, n + 0.15)}><T x={0} y={-22} size={52}>فيكتور</T><T x={0} y={32} size={52}>لوستيج</T></G><Dim a={[470, 1356]} b={[470, 790]} k={wipe(t, n + 0.9)} c={B.gold} label="شيك أوي" size={36} off={[-78, 10]} /></g>}
+      <G x={395} y={1132} k={up(t, L[3].start + 1.2)}><rect x={-190} y={-50} width={380} height={84} fill={B.paper} stroke={B.dark} strokeWidth={6} /><T x={0} y={14} size={58} c={B.ink}>فندق كريون</T></G>
+      {w > 0 && <G x={lerp(1180, 700, w)} y={1356} s={0.92}><Man who="lus" mood={z > 0.5 ? 'sly' : 'flat'} look={walking ? -1 : 0} walk={walking ? t * 11 : 0} tilt={walking ? Math.sin(t * 11) * 2 : 0} l={z > 0 ? [lerp(-120, -60, z), lerp(-190, -330, z)] : [-120, -190]} r={[125, -180]} blink={blink(t)}><g transform="translate(125 -110) scale(0.8)"><Case /></g></Man></G>}
+      {z > 0 && <g><D d="M786 900 L830 800 H980" k={wipe(t, n, 0.5)} c={B.red} w={6} /><G x={900} y={740} k={up(t, n + 0.15)}><rect x={-108} y={-96} width={216} height={148} fill={B.deep} {...ln} strokeWidth={4} /><T x={0} y={-30} size={56}>فيكتور</T><T x={0} y={34} size={56}>لوستيج</T></G></g>}
     </g>
   );
 };
@@ -61,7 +61,7 @@ const Letter: S = ({t}) => {
         {Array.from({length: 7}, (_, i) => { const u = clamp01((t - a - i * 0.14) / 0.3); return <path key={i} d={`M240 ${-180 + i * 50} H${240 - (i === 6 ? 250 : 470) * u}`} stroke={B.ink} strokeWidth={9} opacity={0.55} strokeDasharray="70 16 110 14 40 18" />; })}
         <G x={-110} y={260} k={1}><Stamp x={0} y={0} k={st} w={320} size={74} r={-14} bg="none">ختم رسمي</Stamp></G></g>
       {side > 0 && <G x={lerp(1300, 760, side)} y={1356} s={1.12}><Man who="lus" mood={badge > 0.3 ? 'sly' : 'flat'} look={badge > 0.3 ? 0 : -1} l={[-130, badge > 0 ? -200 : -330]} r={badge > 0 ? [50, -290] : [120, -190]} blink={blink(t)} tilt={badge > 0 ? -2 : 0}>
-        <G x={0} y={-176} k={badge} r={-3}><rect x={-140} y={-52} width={280} height={104} rx={10} fill={B.paper} stroke={B.red} strokeWidth={8} /><T x={0} y={18} size={50} c={B.ink}>موظف حكومة</T></G></Man></G>}
+        <G x={0} y={-176} k={badge} r={-3}><rect x={-160} y={-52} width={320} height={104} rx={10} fill={B.paper} stroke={B.red} strokeWidth={8} /><T x={0} y={18} size={48} c={B.ink}>موظف حكومة</T></G></Man></G>}
       {t > e - 0.1 && Array.from({length: 9}, (_, i) => { const u = prog(t, e - 0.05 + i * 0.17, e + 1.35 + i * 0.17, easeInOut), an = -2.9 + i * 0.16; return u > 0 && u < 1 && <G key={i} x={640 + Math.cos(an) * 1000 * u} y={990 + Math.sin(an) * 700 * u + Math.sin(u * 9 + i) * 50} r={Math.sin(t * 6 + i) * 18} s={1.15} k={clamp01(u * 7)}><Envelope /></G>; })}
     </g>
   );
@@ -71,10 +71,10 @@ const Flaw: S = ({t}) => {
   const out = prog(t, b - 0.35, b, easeIn);
   return (
     <g><Floor />
-      <g transform={`rotate(${hit * 0.25} 380 1356)`}><G x={380} y={1356} s={0.86}><Tower w={5} off={(i) => (i < 2 && t > d + 0.08 ? {x: -(t - d) * 160, y: (t - d) * (t - d) * 620, r: -(t - d) * 90, o: clamp01(2.2 - (t - d) * 1.4)} : {x: 0, y: 0})} /></G></g>
-      <Ring x={380} y={930} rx={100} ry={84} k={wipe(t, c + 0.35, 0.4)} /><Ring x={530} y={1270} rx={100} ry={80} k={wipe(t, c + 0.7, 0.4)} />
-      <D d="M352 890 l24 30 l-20 22 l30 34 M510 1220 l26 34 l-22 24 l30 32" k={wipe(t, c + 0.3, 0.5)} c={B.red} w={8} />
-      <G x={620} y={860} k={up(t, c + 0.55) * (1 - out)}><T x={0} y={0} size={86} c={B.red} r={-6}>عيوب!</T></G>
+      <g transform={`rotate(${hit * 0.25} 380 1356)`} opacity={1 - out * 0.7}><G x={380} y={1356} s={0.86}><Tower w={5} off={(i) => (i < 2 && t > d + 0.08 ? {x: -(t - d) * 160, y: (t - d) * (t - d) * 620, r: -(t - d) * 90, o: clamp01(2.2 - (t - d) * 1.4)} : {x: 0, y: 0})} /></G></g>
+      <Ring x={380} y={930} rx={100} ry={84} k={bid ? 0 : wipe(t, c + 0.35, 0.4)} /><Ring x={530} y={1270} rx={100} ry={80} k={bid ? 0 : wipe(t, c + 0.7, 0.4)} />
+      <D d="M352 890 l24 30 l-20 22 l30 34 M510 1220 l26 34 l-22 24 l30 32" k={bid ? 0 : wipe(t, c + 0.3, 0.5)} c={B.red} w={8} />
+      <G x={620} y={860} k={up(t, c + 0.55) * (1 - prog(t, d - 0.6, d - 0.35))}><T x={0} y={0} size={86} c={B.red} r={-6}>عيوب!</T></G>
       {sw > 0 && !bid && <g transform={`rotate(${lerp(-74, 24, sw) - (t > d + 0.1 ? Math.sin((t - d) * 5) * 14 : 0)} 760 360)`} opacity={1 - out}><path d="M760 360 V900" {...ln} strokeWidth={8} /><circle cx={760} cy={940} r={82} fill={B.dark} {...ln} /><path d="M712 906 Q730 880 760 876" fill="none" stroke={B.pale} strokeWidth={8} strokeLinecap="round" /></g>}
       {!bid && <G x={860} y={1376} s={0.94}><Man who="lus" mood="sly" look={-1} l={[-190, -400 + Math.sin(t * 6) * 14]} r={[120, -190]} talk={say(t, 8) || say(t, 9)} blink={blink(t)} /></G>}
       {bid && <g>{[0, 1, 2].map((i) => { const k = up(t, b - 0.12 + i * 0.12), h = up(t, b + 0.55 + i * 0.34); return <G key={i} x={[230, 545, 850][i]} y={1376 + (1 - clamp01(k)) * 500} s={1.02}><Man who={i === 1 ? 'poi' : 'guy'} mood={h > 0.3 ? 'o' : 'flat'} look={h > 0.3 ? 0 : i - 1} l={[-120, -190]} r={h > 0 ? [lerp(120, 110, clamp01(h)), lerp(-190, -650, clamp01(h))] : [120, -190]} blink={blink(t, i)}>{h > 0 && <g transform={`translate(${lerp(120, 110, clamp01(h))} ${lerp(-190, -650, clamp01(h)) - 40}) scale(${clamp01(h)})`}><path d="M0 40 V-40" {...ln} strokeWidth={14} /><circle cy={-96} r={74} fill={B.paper} stroke={B.red} strokeWidth={9} /><T x={0} y={-78} size={52} c={B.red}>{['أدفع', 'أكتر', 'أكتر!'][i]}</T></g>}</Man></G>; })}</g>}
@@ -96,9 +96,9 @@ const Bait: S = ({t}) => {
   return (
     <g><Floor />
       <G x={440} y={1376} s={1.24}><Man who="poi" mood={bite > 0 ? 'smile' : drop > 0.3 ? 'o' : 'smile'} look={drop > 0.3 && bite <= 0 ? 0.8 : 0} l={[-130, -210]} r={pay > 0 ? [lerp(130, 290, pay), lerp(-190, -330, pay)] : [130, -190]} tilt={yank * 0.4 + (bite > 0 ? 3 : 0)} blink={blink(t)}>{pay > 0 && <g transform={`translate(${lerp(130, 290, pay)} ${lerp(-190, -330, pay) - 70}) scale(0.95)`}><Bag /></g>}</Man></G>
-      <g transform={`translate(${yank} 0)`}><path d={`M900 380 Q${lerp(760, 620, drop)} ${lerp(380, 460, drop)} ${lerp(760, 462, drop)} ${lerp(390, 760, drop)}`} fill="none" {...ln} strokeWidth={5} />
-        <g transform={`translate(${lerp(760, 462, drop)} ${lerp(390, 760, drop)})`}><path d="M0 0 V66 a26 26 0 1 1 -40 20" fill="none" stroke={B.red} strokeWidth={11} strokeLinecap="round" />{bite <= 0 && <G x={-6} y={118} s={0.17}><Tower w={18} c={B.gold} /></G>}</g></g>
-      <G x={330} y={530} k={up(t, p + 0.05) * (1 - drop * 0)}><T x={0} y={0} size={70}>أندريه بواسون</T><text y={56} textAnchor="middle" fontFamily={RQ} fontWeight={600} fontSize={40} fill={B.pale}>André Poisson</text></G>
+      <g transform={`translate(${yank} 0)`}><path d={`M900 380 Q${lerp(760, 620, drop)} ${lerp(380, 460, drop)} ${lerp(760, 462, drop)} ${lerp(390, 800, drop)}`} fill="none" {...ln} strokeWidth={5} />
+        <g transform={`translate(${lerp(760, 462, drop)} ${lerp(390, 800, drop)})`}><path d="M0 0 V66 a26 26 0 1 1 -40 20" fill="none" stroke={B.red} strokeWidth={11} strokeLinecap="round" />{bite <= 0 && <G x={-6} y={118} s={0.17}><Tower w={18} c={B.gold} /></G>}</g></g>
+      <G x={300} y={455} k={up(t, p + 0.05)}><T x={0} y={0} size={70}>أندريه بواسون</T><text y={56} textAnchor="middle" fontFamily={RQ} fontWeight={600} fontSize={40} fill={B.pale}>André Poisson</text></G>
       <G x={885} y={345} r={-20}><path d="M0 60 L150 -160" {...ln} strokeWidth={14} /></G>
       <Stamp x={800} y={1250} k={up(t, c + 1.4)} w={330} size={100} r={-10}>دفع!</Stamp></g>
   );
@@ -114,7 +114,7 @@ const Shame: S = ({t}) => {
         {h <= 0 && <g transform="translate(5 -300) rotate(-4)"><rect x={-130} y={-80} width={260} height={160} fill={B.paper} stroke={B.dark} strokeWidth={6} /><T x={0} y={-14} size={44} c={B.ink}>عقد البرج</T><path d="M-100 20 H100 M-100 48 H40" stroke={B.ink} strokeWidth={6} opacity={0.5} /></g>}</Man></G>
       {gone > 0 && h <= 0 && <G x={760} y={600} k={gone}><g opacity={0.9}><path d="M-190 20 Q-240 -80 -130 -120 Q-90 -210 30 -180 Q150 -210 180 -100 Q250 -20 170 60 Q100 140 -20 110 Q-160 130 -190 20Z" fill={B.line} stroke={B.dark} strokeWidth={6} /><circle cx={-190} cy={150} r={28} fill={B.line} stroke={B.dark} strokeWidth={6} /><circle cx={-250} cy={215} r={16} fill={B.line} stroke={B.dark} strokeWidth={6} /></g><T x={0} y={16} size={120} c={B.red}>نصب!</T></G>}
       {h > 0 && <Bubble x={740} y={610} w={470} h={190} k={up(t, b + 0.25)} tail={[-190, 200]} size={84}>هقولهم إيه؟</Bubble>}
-      {h > 0 && <Ring x={810} y={1062} rx={150} ry={110} k={0} />}{h > 0 && <D d="M690 960 L930 1170 M930 960 L690 1170" k={wipe(t, b + 0.7, 0.4)} c={B.red} w={16} />}
+      {h > 0 && <D d="M690 960 L930 1170 M930 960 L690 1170" k={wipe(t, b + 0.7, 0.4)} c={B.red} w={16} />}
     </g>
   );
 };
@@ -124,11 +124,11 @@ const Again: S = ({t}) => {
     <g><Floor />
       <G x={540} y={1356} s={0.92} o={lerp(1, 0.55, prog(t, b - 0.2, b + 0.2))}><Tower w={5} /></G>
       <g transform={`translate(540 760) rotate(${sw}) scale(${tag})`}><path d="M0 0 L-60 70 M0 0 L60 70" {...ln} strokeWidth={5} /><rect x={-210} y={70} width={420} height={170} rx={10} fill={B.paper} stroke={B.red} strokeWidth={11} /><T x={0} y={194} size={116} c={B.red}>للبيع</T></g>
-      <Stamp x={800} y={700} k={two} w={320} size={80} r={10} c={B.deep} bg={B.gold}>تاني!</Stamp>
+      <Stamp x={800} y={700} k={two * (1 - prog(t, b - 0.2, b + 0.1))} w={320} size={80} r={10} c={B.deep} bg={B.gold}>تاني!</Stamp>
       {run <= 0 && <G x={230} y={1376} s={0.94}><Man who="lus" mood="sly" look={0.6} l={[-120, -190]} r={[170, -430 + Math.sin(t * 5) * 14]} talk={0} blink={blink(t)} /></G>}
       {run > 0 && <g>
         {Array.from({length: 7}, (_, i) => <path key={i} d={`M${lerp(230, 1400, run) - 150 - i * 34} ${1010 + i * 46} h${-90 - (i % 3) * 50}`} stroke={B.pale} strokeWidth={6} strokeLinecap="round" opacity={0.7} />)}
-        <G x={lerp(230, 1500, run)} y={1376 - Math.abs(Math.sin(t * 15)) * 34} s={0.98}><Man who="lus" mood="o" look={-1} walk={t * 15} tilt={14} l={[-150, -300 + Math.sin(t * 15) * 60]} r={[150, -260]} back={undefined}><g transform={`translate(150 -190) rotate(${Math.sin(t * 15) * 16}) scale(0.85)`}><Case /></g></Man></G>
+        <G x={lerp(230, 1500, run)} y={1376 - Math.abs(Math.sin(t * 15)) * 34} s={0.98}><Man who="lus" mood="o" look={-1} walk={t * 15} tilt={14} l={[-150, -300 + Math.sin(t * 15) * 60]} r={[150, -260]}><g transform={`translate(150 -190) rotate(${Math.sin(t * 15) * 16}) scale(0.85)`}><Case /></g></Man></G>
         {run > 0.12 && <G x={lerp(-560, 1080, clamp01((run - 0.12) / 0.88))} y={1376 - Math.abs(Math.sin(t * 14 + 1)) * 30} s={0.98}><Man who="cop" mood="mad" look={1} walk={t * 14 + 1} tilt={12} l={[-140, -260]} r={[190, -410]} talk={Math.sin(t * 20)} /></G>}
         <Bubble x={lerp(40, 660, prog(t, b + 0.5, b + 2.5, (x) => x))} y={560} w={330} h={150} k={up(t, b + 0.75)} tail={[-60, 170]} size={84}>اقف!</Bubble></g>}
     </g>
@@ -150,7 +150,7 @@ const Caught: S = ({t}) => {
   return (
     <g><Floor k={k * 2} />{SKY.map((s, i) => <g key={i}><D d={`M${s.x} 1356 V${1356 - s.h} H${s.x + 72} V1356${i === 5 ? ` M${s.x + 36} ${1356 - s.h} v-110` : ''}`} k={clamp01(k * 2.2 - i * 0.1)} w={5} />{Array.from({length: Math.floor(s.h / 60)}, (_, r) => <D key={r} d={`M${s.x + 14} ${1356 - s.h + 30 + r * 56} h44`} k={clamp01(k * 3 - 1 - r * 0.1)} c={B.mid} w={6} />)}</g>)}
       <g opacity={1 - mag}><T x={540} y={520} size={84} o={clamp01(up(t, a + 0.4))}>نيويورك 1935</T></g>
-      <G x={350} y={1376} s={1.1}><Man who="cop" mood="flat" look={1} l={[-120, -190]} r={[150, -250]} blink={blink(t, 1)} /></G>
+      <G x={350} y={1376} s={1.1}><Man who="fed" mood="flat" look={1} l={[-120, -190]} r={[150, -250]} blink={blink(t, 1)} /></G>
       <G x={700} y={1376} s={1.1}><Man who="lus" mood="sad" look={-0.6} l={[-120, -240]} r={[-34, -240]} blink={blink(t)}><G x={-77} y={-240} k={cuff}><circle cx={-38} r={32} fill="none" stroke={B.gold} strokeWidth={13} /><circle cx={42} r={32} fill="none" stroke={B.gold} strokeWidth={13} /><path d="M-8 0 H12" stroke={B.gold} strokeWidth={12} /></G></Man></G>
       {mag > 0 && <g><g opacity={mag}><rect x={-20} y={350} width={1120} height={1070} fill={B.blue} /></g>
         {[[330, 640, -12], [760, 720, 9], [390, 1010, 6], [770, 1100, -8]].map(([x, y, r], i) => <G key={i} x={x} y={y} r={r} s={2} k={up(t, b - 0.15 + i * 0.09)}><Bill c={i % 2 ? '#DDEBD2' : B.paper} /></G>)}
@@ -176,7 +176,7 @@ const Form: S = ({t}) => {
   );
 };
 const Ask: S = ({t}) => {
-  const a = S0('ask'), k = up(t, a - 0.2), pr = up(t, L[25].start + 0.45), re = prog(t, a - 0.3, a + 2.6, (x) => x);
+  const a = S0('ask'), k = up(t, a - 0.5), pr = up(t, L[25].start + 0.45), re = prog(t, a - 0.7, a + 2.4, (x) => x);
   return (
     <g><Floor />
       <G x={540} y={1356} s={0.94} o={0.8}><Tower w={5} ghost off={(i) => { const u = easeOut(clamp01(re * 3.2 - (9 - i) * 0.22)); return u <= 0 ? null : {x: 0, y: -(1 - u) * 520, o: u}; }} /></G>
