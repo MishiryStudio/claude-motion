@@ -1,0 +1,227 @@
+{
+ "fps": 30,
+ "duration": 63.73,
+ "ident": {
+  "start": 5.26,
+  "end": 6.66
+ },
+ "lines": [
+  {
+   "id": "hook0",
+   "scene": "hook",
+   "start": 0.3,
+   "end": 2.53,
+   "text": "فيه راجل ركب الترماي في القاهرة،"
+  },
+  {
+   "id": "hook1",
+   "scene": "hook",
+   "start": 2.89,
+   "end": 4.92,
+   "text": "ونزل منه وهو شاريه!"
+  },
+  {
+   "id": "cairo2",
+   "scene": "cairo",
+   "start": 7.11,
+   "end": 7.84,
+   "text": "الأربعينات،"
+  },
+  {
+   "id": "cairo3",
+   "scene": "cairo",
+   "start": 8.34,
+   "end": 10.97,
+   "text": "ترماي خط تلاتين، شارع القصر العيني."
+  },
+  {
+   "id": "cairo4",
+   "scene": "cairo",
+   "start": 11.12,
+   "end": 13.46,
+   "text": "حفظ الله سليمان جاي من بلده،"
+  },
+  {
+   "id": "cairo5",
+   "scene": "cairo",
+   "start": 13.6,
+   "end": 15.34,
+   "text": "ومعاه فلوس عايز يشغلها."
+  },
+  {
+   "id": "approach6",
+   "scene": "approach",
+   "start": 15.84,
+   "end": 17.9,
+   "text": "قعد جنبه واحد اسمه رمضان العبد،"
+  },
+  {
+   "id": "approach7",
+   "scene": "approach",
+   "start": 18.21,
+   "end": 19.37,
+   "text": "عزم عليه بسيجارة،"
+  },
+  {
+   "id": "approach8",
+   "scene": "approach",
+   "start": 19.53,
+   "end": 20.92,
+   "text": "وفتح معاه كلام."
+  },
+  {
+   "id": "pitch9",
+   "scene": "pitch",
+   "start": 21.63,
+   "end": 22.59,
+   "text": "حفظ الله قال:"
+  },
+  {
+   "id": "pitch10",
+   "scene": "pitch",
+   "start": 22.86,
+   "end": 24.4,
+   "text": "الترماي ده زحمة أوي!"
+  },
+  {
+   "id": "pitch11",
+   "scene": "pitch",
+   "start": 24.84,
+   "end": 25.42,
+   "text": "رمضان رد:"
+  },
+  {
+   "id": "pitch12",
+   "scene": "pitch",
+   "start": 25.9,
+   "end": 26.97,
+   "text": "طب ما تشتريه!"
+  },
+  {
+   "id": "price13",
+   "scene": "price",
+   "start": 27.57,
+   "end": 29.27,
+   "text": "السعر ميتين جنيه."
+  },
+  {
+   "id": "price14",
+   "scene": "price",
+   "start": 29.86,
+   "end": 30.81,
+   "text": "تمانين كاش،"
+  },
+  {
+   "id": "price15",
+   "scene": "price",
+   "start": 30.93,
+   "end": 32.27,
+   "text": "ومية وعشرين كمبيالة،"
+  },
+  {
+   "id": "price16",
+   "scene": "price",
+   "start": 32.39,
+   "end": 34.29,
+   "text": "وعقد مكتوب كمان."
+  },
+  {
+   "id": "ataba17",
+   "scene": "ataba",
+   "start": 35.23,
+   "end": 35.95,
+   "text": "وفي العتبة،"
+  },
+  {
+   "id": "ataba18",
+   "scene": "ataba",
+   "start": 36.17,
+   "end": 38.49,
+   "text": "رمضان إدى الكمساري قرش صاغ،"
+  },
+  {
+   "id": "ataba19",
+   "scene": "ataba",
+   "start": 38.81,
+   "end": 39.36,
+   "text": "وقال له:"
+  },
+  {
+   "id": "ataba20",
+   "scene": "ataba",
+   "start": 39.59,
+   "end": 42.69,
+   "text": "خلي بالك من بلدياتي لحد آخر الخط."
+  },
+  {
+   "id": "terminus21",
+   "scene": "terminus",
+   "start": 43.19,
+   "end": 43.71,
+   "text": "آخر الخط،"
+  },
+  {
+   "id": "terminus22",
+   "scene": "terminus",
+   "start": 44.12,
+   "end": 46.11,
+   "text": "حفظ الله مد إيده للكمساري:"
+  },
+  {
+   "id": "terminus23",
+   "scene": "terminus",
+   "start": 46.84,
+   "end": 48.3,
+   "text": "فين إيراد النهارده؟"
+  },
+  {
+   "id": "jail24",
+   "scene": "jail",
+   "start": 48.59,
+   "end": 50.18,
+   "text": "الخناقة خلصت في القسم."
+  },
+  {
+   "id": "jail25",
+   "scene": "jail",
+   "start": 50.43,
+   "end": 52.49,
+   "text": "ورمضان، حسب الرواية،"
+  },
+  {
+   "id": "jail26",
+   "scene": "jail",
+   "start": 52.66,
+   "end": 54.05,
+   "text": "أخد سنتين ونص سجن."
+  },
+  {
+   "id": "film27",
+   "scene": "film",
+   "start": 54.46,
+   "end": 55.85,
+   "text": "والحكاية بقت فيلم:"
+  },
+  {
+   "id": "film28",
+   "scene": "film",
+   "start": 56.12,
+   "end": 58.51,
+   "text": "العتبة الخضرا، لإسماعيل ياسين."
+  },
+  {
+   "id": "ask29",
+   "scene": "ask",
+   "start": 58.86,
+   "end": 59.78,
+   "text": "لو كنت مكانه،"
+  },
+  {
+   "id": "ask30",
+   "scene": "ask",
+   "start": 59.98,
+   "end": 61.0,
+   "text": "كنت هتصدق؟"
+  }
+ ]
+}
