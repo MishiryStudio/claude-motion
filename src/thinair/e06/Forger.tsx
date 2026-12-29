@@ -28,10 +28,13 @@ const Palette: React.FC = () => <g><P d="M-90 10 Q-100 -60 0 -62 Q100 -56 96 6 Q
 
 const Hook: S = ({t}) => {
   const b = L[1].start, j = t > b ? Math.sin(t * 13) * 6 : 0;
-  return <g><BG c="umber" /><P d="M0 380 L640 420 L1080 1500 H200Z" c="brown" o={0.55} big />
-    <G x={170} y={1470} s={1.18}><Bust who="cop" mood="flat" look={0.8} blink={blink(t, 1)} l={[-150, 0]} r={[190, -110]} /></G><G x={930} y={1470} s={1.18}><Bust who="cop" mood="mad" look={-0.8} blink={blink(t, 2)} l={[-190, -110]} r={[150, 0]} /></G>
-    <G x={545 + j} y={1490} s={1.34}><Bust who="han" mood="plead" look={Math.sin(t * 3) * 0.8} talk={say(t, 0) || say(t, 1)} blink={blink(t)} l={[-60, -170]} bend={[1.3, -1]} r={[140, -470 + Math.sin(t * 6) * 10]} rh={<Brush x={0} y={-40} c="red" s={0.5} r={196} />} tilt={Math.sin(t * 5) * 4} /></G>
-    <Word id="wh" x={540} y={620} w={760} size={250} k={prog(t, b + 0.05, b + 0.75, easeInOut)} c="red">أنا مزوِّر!</Word>
+  return <g><BG c="brown" floor="umber" y={1420} /><P d="M0 380 L640 420 L1080 1500 H200Z" c="ochre" o={0.35} big />
+    <G x={215} y={1160} s={0.9}><Bust who="judge" mood={t > b ? 'o' : 'flat'} look={0.8} blink={blink(t, 1)} l={[-150, -20]} r={[150, -40]} /></G>
+    <P d="M-20 1120 H430 V1500 H-20Z" c="brown" /><P d="M-20 1100 H450 V1142 H-20Z" c="ochre" /><B d="M60 1190 V1440 M200 1190 V1440 M340 1190 V1440" c="umber" w={16} />
+    <G x={985} y={1440} s={1.08}><Bust who="cop" mood="flat" look={-0.8} blink={blink(t, 2)} l={[-150, 0]} r={[150, 0]} /></G>
+    <G x={645 + j} y={1490} s={1.28}><Bust who="han" mood="plead" look={-0.8 + Math.sin(t * 3) * 0.2} talk={say(t, 0) || say(t, 1)} blink={blink(t)} l={[-120, -190]} bend={[1.3, -1]} r={[140, -470 + Math.sin(t * 6) * 10]} rh={<Brush x={0} y={-40} c="red" s={0.5} r={196} />} tilt={Math.sin(t * 5) * 4} /></G>
+    <P d="M400 1370 H1100 V1414 H400Z" c="ochre" /><P d="M400 1410 H1100 V1500 H400Z" c="umber" /><B d="M480 1420 V1500 M620 1420 V1500 M760 1420 V1500 M900 1420 V1500 M1040 1420 V1500" c="brown" w={18} />
+    <Word id="wh" x={540} y={600} w={760} size={250} k={prog(t, b + 0.05, b + 0.75, easeInOut)} c="yellow">أنا مزوِّر!</Word>
   </g>;
 };
 const Mill: React.FC<{t: number}> = ({t}) => <g><P d="M-90 330 L-56 -120 H56 L90 330Z" c="brown" /><P d="M10 -120 H56 L90 330 H30Z" c="umber" /><P d="M-70 -110 Q0 -210 70 -110Z" c="red" /><P d="M-22 330 V230 Q0 200 22 230 V330Z" c="black" /><g transform={`translate(0 -110) rotate(${t * 40})`}>{[0, 90, 180, 270].map((a) => <g key={a} transform={`rotate(${a})`}><B d="M0 0 V-270" c="umber" w={14} /><P d="M8 -60 H62 V-262 H8Z" c="cream" /><B d="M8 -110 H62 M8 -160 H62 M8 -210 H62 M35 -60 V-262" c="ochre" w={6} /></g>)}</g></g>;
