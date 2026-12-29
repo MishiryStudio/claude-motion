@@ -32,18 +32,19 @@ def score(mix, tl):
     put(0, whoosh(1.0, 2600, 5200, peak=0.6, q=0.3), 0.3, -0.4)
     put(at("hook", 0.46), blip(150, 0.3, 0.12), 0.9)
     put(at("hook", 0.46), impact(0.7), 0.45)
-    s = tl["ident"]["start"]
-    put(s - 0.3, whoosh(0.5, 300, 2400, peak=0.7), 0.25)
-    put(s, impact(0.9), 0.4)
-    put(s + 0.12, chime([293.66, 440.0, 587.33], dur=1.2, tau=0.4), 0.16)
-    for name in ("kit", "stop", "years", "abolished", "macready", "parliament", "free", "ask"):
+    if tl["ident"].get("card", True):
+        s = tl["ident"]["start"]
+        put(s - 0.3, whoosh(0.5, 300, 2400, peak=0.7), 0.25)
+        put(s, impact(0.9), 0.4)
+        put(s + 0.12, chime([293.66, 440.0, 587.33], dur=1.2, tau=0.4), 0.16)
+    for name in ("regs", "kit", "stop", "years", "abolished", "macready", "parliament", "free", "ask"):
         put(line[name]["start"] - 0.18, whoosh(0.4, 900, 3200, peak=0.5), 0.3, -0.2)
-    put(at("regs", 0.2), snap(), 0.7, -0.4)
+    put(at("regs", 0.14), snap(), 0.7, -0.4)
     for k, pan in ((0.34, 0.4), (0.56, -0.4), (0.79, 0.4)):
         put(at("regs", k), pop(600, 980), 0.4, pan)
-    put(at("regs", 0.6), whoosh(0.7, 1200, 260, peak=0.3), 0.35)
-    put(at("regs", 0.72), scratch(0.25), 0.5, -0.4)
-    put(at("regs", 0.8), blip(150, 0.3, 0.12), 0.6, 0.3)
+    put(at("regs", 0.46), whoosh(0.7, 1200, 260, peak=0.3), 0.35)
+    put(at("regs", 0.62), scratch(0.25), 0.5, -0.4)
+    put(at("regs", 0.7), blip(150, 0.3, 0.12), 0.6, 0.3)
     for k in (0.4, 0.54, 0.68):
         put(at("kit", k) + 0.12, snap(), 1.0)
     put(at("kit", 0.86) + 0.12, snap(), 1.0)

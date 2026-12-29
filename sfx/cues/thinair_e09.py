@@ -15,7 +15,7 @@ def score(mix, tl):
     first = {s: next(l["start"] for l in L if l["scene"] == s) for s in order}
     last = {s: [l["end"] for l in L if l["scene"] == s][-1] for s in order}
     s, e = (lambda i: L[i]["start"]), (lambda i: L[i]["end"])
-    cut = {b: (first[b] + last[a]) / 2 - 0.05 for a, b in zip(order[1:], order[2:])}
+    cut = {b: (first[b] + last[a]) / 2 - 0.05 for a, b in zip(order, order[1:])}
 
     def card(t, g=0.4, pan=0.0, f=900):  # a card snapping upright
         put(t, whoosh(0.12, 900, 2400, peak=0.7), g * 0.7, pan)
@@ -41,10 +41,11 @@ def score(mix, tl):
     ribbon(s(1) + 0.3, 0.5)
     for i in range(3):
         put(s(1) + 0.7 + i * 0.2, click(330, 0.05), 0.4)  # the cobbler's hammer
-    i0 = tl["ident"]["start"]
-    put(i0 - 0.3, whoosh(0.5, 300, 2400, peak=0.7), 0.35)
-    put(i0 + 0.05, pop(180, 640, 0.25), 0.8)
-    put(i0 + 0.3, chime([392, 587.33, 784], dur=1.0, tau=0.35), 0.25)
+    if tl["ident"].get("card", True):
+        i0 = tl["ident"]["start"]
+        put(i0 - 0.3, whoosh(0.5, 300, 2400, peak=0.7), 0.35)
+        put(i0 + 0.05, pop(180, 640, 0.25), 0.8)
+        put(i0 + 0.3, chime([392, 587.33, 784], dur=1.0, tau=0.35), 0.25)
     for c in cut.values():  # fold down, turn the leaf, stand up
         for i in range(3):
             put(c - 0.4 + i * 0.06, click(700 - i * 90, 0.03), 0.35)

@@ -150,11 +150,11 @@ export const Title: React.FC<{
   );
 };
 
-/** Season ident, 1.5 s, the same in every reel. It irises out of and back into the picture. */
-export const Ident: React.FC<{f: number; t: number; fps: number; ident: {start: number; end: number}}> = ({f, t, fps, ident}) => {
+/** Season ident, 1.5 s; off when the timeline says card: false (every reel after the first). It irises out of and back into the picture. */
+export const Ident: React.FC<{f: number; t: number; fps: number; ident: {start: number; end: number; card?: boolean}}> = ({f, t, fps, ident}) => {
   const {start, end} = ident;
   const k = prog(t, start - 0.35, start + 0.1, easeInOut) - prog(t, end - 0.15, end + 0.3, easeInOut);
-  if (k <= 0) return null;
+  if (k <= 0 || ident.card === false) return null;
   const pop = sp(f, start - 0.05, {damping: 10, stiffness: 190, mass: 0.7}, fps);
   const txt = prog(t, start + 0.15, start + 0.6, easeOut), out = prog(t, end - 0.2, end, easeIn);
   return (

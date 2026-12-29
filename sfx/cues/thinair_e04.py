@@ -15,7 +15,7 @@ def score(mix, tl):
     first = {s: next(l["start"] for l in L if l["scene"] == s) for s in order}
     last = {s: [l["end"] for l in L if l["scene"] == s][-1] for s in order}
     s, e = (lambda i: L[i]["start"]), (lambda i: L[i]["end"])
-    cut = {b: (first[b] + last[a]) / 2 - 0.05 for a, b in zip(order[1:], order[2:])}
+    cut = {b: (first[b] + last[a]) / 2 - 0.05 for a, b in zip(order, order[1:])}
 
     def tock(t, g=0.5, pan=0.0, f=300):
         put(t, click(f, 0.09), g, pan)
@@ -44,10 +44,11 @@ def score(mix, tl):
     creak(s(1) - 0.1, 0.4)
     gears(s(1) + 0.35, tl["ident"]["start"] - 0.2, 0.26)
     screw(s(2) + 0.2)
-    i0 = tl["ident"]["start"]
-    put(i0 - 0.3, whoosh(0.5, 300, 2400, peak=0.7), 0.35)
-    put(i0 + 0.05, pop(180, 640, 0.25), 0.8)
-    put(i0 + 0.3, chime([392, 587.33, 784], dur=1.0, tau=0.35), 0.25)
+    if tl["ident"].get("card", True):
+        i0 = tl["ident"]["start"]
+        put(i0 - 0.3, whoosh(0.5, 300, 2400, peak=0.7), 0.35)
+        put(i0 + 0.05, pop(180, 640, 0.25), 0.8)
+        put(i0 + 0.3, chime([392, 587.33, 784], dur=1.0, tau=0.35), 0.25)
     for n in list(cut.values())[:-1]:  # the gear iris: ratchet, then a brass ring
         put(n - 0.3, whoosh(0.8, 240, 1300, peak=0.6), 0.32)
         for i in range(8):

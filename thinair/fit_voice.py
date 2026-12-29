@@ -1,5 +1,5 @@
 """Puts Sherif's recording under a season-three draft: matches its pauses to thinair/phrases.json,
-opens the pause for the ident after the hook, and writes the real times over the estimated ones in
+tightens the pauses, and writes the real times over the estimated ones in
 thinair/eNN.json plus the edited voice. Picture, captions, effects and music follow the timeline.
 
     python3 thinair/fit_voice.py e03 <recording>
@@ -9,6 +9,7 @@ Check the printed table: ? is a phrase far from the usual pace (a retake or a ch
 pause before it, so its time is estimated. Correct in FIXES, as described in tarboush/build_voice.py. Tried on the
 episode 2 recording against its hand-checked times: 22 of 26 phrases exact, the worst 0.8 s off.
 """
+import importlib.util
 import json
 import os
 import subprocess
@@ -19,7 +20,12 @@ import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tarboush"))
 from build_voice import FADE, LEAD, SR, TAIL, join, load, match, speech, weight  # noqa: E402
 
-IDENT, MAX_GAP = 1.4, 0.7
+spec = importlib.util.spec_from_file_location("thinair_timeline", os.path.join(os.path.dirname(os.path.abspath(__file__)), "make_timeline.py"))
+timeline = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(timeline)
+no_card = timeline.no_card
+
+MAX_GAP = 0.7
 SCENE_GAP = 0.45  # pages turn, curtains fall: a change of scene needs at least this much air
 FIXES = {}
 
@@ -47,7 +53,7 @@ def fit(ep, path, book, fix=None, write=True):
         gap = a - found[i - 1][1] if i else 0
         new = min(gap, MAX_GAP)
         if i == first:
-            new = IDENT + 0.6
+            new = SCENE_GAP + 0.05
         elif i and book[i][0] != book[i - 1][0] and not merged:
             new = max(new, SCENE_GAP)
         new += fix.get("hold", {}).get(i, 0)
@@ -65,8 +71,7 @@ def fit(ep, path, book, fix=None, write=True):
     y = join(parts + [x[int(last * SR): stop], np.resize(room, int(TAIL * SR))])
     y[-int(0.8 * SR):] *= np.linspace(1, 0, int(0.8 * SR))
     lines = [{"id": f"{s}{i}", "scene": s, "start": a, "end": b, "text": p} for i, ((s, p), (a, b)) in enumerate(zip(book, moved))]
-    i0 = round(lines[first - 1]["end"] + 0.15, 2)
-    tl = {"fps": 30, "duration": round(len(y) / SR, 2), "ident": {"start": i0, "end": round(i0 + IDENT, 2)}, "lines": lines}
+    tl = {"fps": 30, "duration": round(len(y) / SR, 2), "ident": no_card(lines[first - 1]["end"], lines[first]["start"]), "lines": lines}
     if write:
         json.dump(tl, open(f"thinair/{ep}.json", "w"), ensure_ascii=False, indent=1)
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-c:a", "pcm_s24le", f"public/thinair/{ep}-voice.wav"], input=y.astype("<f4").tobytes(), check=True)

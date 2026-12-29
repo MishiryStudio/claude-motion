@@ -38,15 +38,16 @@ def score(mix, tl):
     for i in range(16):
         k = i / 15
         put(0.9 + 1.9 * k ** 0.8, knock(170 + (i % 4) * 22), 0.3 + 0.25 * k, -0.5 + (i * 0.37) % 1)
-    s = tl["ident"]["start"]
-    put(s - 0.3, whoosh(0.5, 300, 2400, peak=0.7), 0.25)
-    put(s, impact(0.9), 0.4)
-    put(s + 0.12, chime([293.66, 440.0, 587.33], dur=1.2, tau=0.4), 0.16)
+    if tl["ident"].get("card", True):
+        s = tl["ident"]["start"]
+        put(s - 0.3, whoosh(0.5, 300, 2400, peak=0.7), 0.25)
+        put(s, impact(0.9), 0.4)
+        put(s + 0.12, chime([293.66, 440.0, 587.33], dur=1.2, tau=0.4), 0.16)
     for name in ("promise", "corps", "sinai", "corvee", "villages", "revolt", "women", "partial", "name"):
         put(line[name]["start"] - 0.12, knock(165), 0.7)
     put(tl["ident"]["end"] + 0.1, knock(165), 0.6)
-    put(at("throne", 0.38), knock(210), 0.8)
-    put(at("throne", 0.68), whoosh(0.9, 400, 1500, peak=0.6), 0.35, 0.4)
+    put(at("throne", 0.2), knock(210), 0.8)
+    put(at("throne", 0.5), whoosh(0.9, 400, 1500, peak=0.6), 0.35, 0.4)
     put(at("promise", 0.56), scratch(0.8), 0.6)
     put(at("promise", 0.76), knock(110, 0.4), 1.0)
     put(at("promise", 0.76), impact(0.9), 0.35)

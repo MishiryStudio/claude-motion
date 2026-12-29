@@ -26,17 +26,18 @@ def score(mix, tl):
     put(at("week", 0.4), click(900, 0.09), 0.8)
     put(at("week", 0.6), blip(98, 0.5, 0.18), 0.6, -0.3)
     haha(at("week", 0.82), pan=0.3)
-    s = tl["ident"]["start"]
-    put(s - 0.3, whoosh(0.5, 300, 2400, peak=0.7), 0.25)
-    put(s, impact(0.9), 0.4)
-    put(s + 0.12, chime([293.66, 440.0, 587.33], dur=1.2, tau=0.4), 0.16)
-    for name in ("banned", "satire", "dictator", "dual", "laugh"):
+    if tl["ident"].get("card", True):
+        s = tl["ident"]["start"]
+        put(s - 0.3, whoosh(0.5, 300, 2400, peak=0.7), 0.25)
+        put(s, impact(0.9), 0.4)
+        put(s + 0.12, chime([293.66, 440.0, 587.33], dur=1.2, tau=0.4), 0.16)
+    for name in ("cities", "banned", "satire", "dictator", "dual", "laugh"):
         put(line[name]["start"] - 0.12, whoosh(0.22, 700, 1800, peak=0.4), 0.3, -0.4)
         put(line[name]["start"] + 0.06, click(800, 0.08), 0.6)
     for i in range(2):
         put(line["cities"]["start"] + 0.6 + i * 0.7, chime([415.3, 830.6], dur=1.3, tau=0.4), 0.22, 0.2)
-    put(at("cities", 0.42), pop(420, 700), 0.45, 0.3)
-    put(at("cities", 0.6), whoosh(0.9, 240, 620, peak=0.6), 0.35, -0.3)
+    put(at("cities", 0.26), pop(420, 700), 0.45, 0.3)
+    put(at("cities", 0.42), whoosh(0.9, 240, 620, peak=0.6), 0.35, -0.3)
     put(at("cities", 0.88), pop(420, 700), 0.45, -0.3)
     for i in range(34):
         put(line["banned"]["start"] + i * 0.125, click(1500 + (i % 2) * 400, 0.03), 0.2)

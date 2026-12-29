@@ -63,12 +63,12 @@ const week: P = (t) => {
   };
 };
 const cities: P = (t) => {
-  const s = L.cities.start, r = prog(t, s - 0.1, s + 0.8, easeOut), o = prog(t, at('cities', 0.6), at('cities', 0.72), easeInOut), y = 1400 + (1 - r) * 500;
+  const s = L.cities.start, r = prog(t, s - 0.1, s + 0.8, easeOut), o = prog(t, at('cities', 0.42), at('cities', 0.54), easeInOut), y = 1400 + (1 - r) * 500;
   return {
     a: <g transform={`translate(0 ${y})`}><path d="M620 0 V-600 H600 V-640 H640 L690 -800 L740 -640 H780 V-600 H760 V0Z" fill={K.a} /><circle cx={690} cy={-540} r={48} fill={K.paper} /><path d="M690 -540 V-576 M690 -540 H714" stroke={K.a} strokeWidth={9} strokeLinecap="round" />{[-420, -300, -180].map((yy) => [650, 690, 730].map((x) => <rect key={`${x}${yy}`} x={x - 9} y={yy} width={18} height={70} fill={K.paper} />))}
       {[0, 1, 2, 3, 4].map((i) => <g key={i}><path d={`M${i * 118 + 10} 0 V-250 L${i * 118 + 64} -310 L${i * 118 + 118} -250 V0Z`} fill={K.a} /><rect x={i * 118 + 84} y={-330} width={22} height={60} fill={K.a} /><rect x={i * 118 + 40} y={-210} width={46} height={62} fill={K.paper} /><rect x={i * 118 + 40} y={-110} width={46} height={62} fill={K.paper} /></g>)}<path d="M770 0 V-210 H1080 V0Z" fill={K.a} />{[0, 1, 2].map((i) => <path key={i} d={`M${800 + i * 96} -20 V-120 Q${832 + i * 96} -170 ${864 + i * 96} -120 V-20Z`} fill={K.paper} />)}</g>,
     b: <g opacity={band(o, 0, 0.3)} transform={`translate(0 ${1400 + (1 - o) * 420})`}><path d="M0 0 V-330 L170 -620 L300 -430 L470 -760 L690 -380 L850 -560 L1080 -290 V0Z" fill={K.b} opacity={0.72} /><path d="M470 -760 L400 -624 L452 -650 L490 -610 L548 -626Z M170 -620 L118 -530 L170 -552 L222 -536Z" fill={K.paper} /><path d="M250 0 V-420 H236 V-450 Q240 -520 290 -540 L300 -640 L310 -540 Q360 -520 364 -450 V-420 H350 V0Z" fill={K.b} /><path d="M276 -300 h48 v90 h-48Z" fill={K.paper} />{[0, 1, 2].map((i) => <path key={i} d={`M${380 + i * 150} 0 V-160 L${450 + i * 150} -240 L${520 + i * 150} -160 V0Z`} fill={K.b} />)}</g>,
-    k: <g><Pill x={790} y={480} w={420} k={pop(t, at('cities', 0.42))} c={K.a}>لندن، 16 أبريل</Pill><Pill x={300} y={620} w={440} k={pop(t, at('cities', 0.88))} c={K.b}>النمسا، 20 أبريل</Pill></g>,
+    k: <g><Pill x={790} y={480} w={420} k={pop(t, at('cities', 0.26))} c={K.a}>لندن، 16 أبريل</Pill><Pill x={300} y={620} w={440} k={pop(t, at('cities', 0.88))} c={K.b}>النمسا، 20 أبريل</Pill></g>,
   };
 };
 const banned: P = (t) => {
@@ -141,7 +141,7 @@ export const TwoMoustaches: React.FC = () => {
   useSeasonFonts('800 80px "Baloo Bhaijaan 2"');
   const starts = SCENES.map(([id], i) => (i === 0 ? -1 : i === 1 ? tl.ident.start + 0.6 : L[id].start - 0.12)), cur = starts.reduce((k, s, i) => (t >= s ? i : k), 0), pl = SCENES[cur][1](t);
   // plates drift out of register for a moment when a new exposure starts
-  const since = cur > 1 ? t - starts[cur] : 9, slip = Math.exp(-since * 7) * 46, j = Math.floor(f / 6);
+  const since = cur > 0 ? t - starts[cur] : 9, slip = Math.exp(-since * 7) * 46, j = Math.floor(f / 6);
   const plate = (n: 'a' | 'b', dx: number) => {
     const m = `url(${staticFile(`tarboush/riso-${n}.png`)})`;
     return <AbsoluteFill style={{mixBlendMode: 'multiply', isolation: 'isolate', WebkitMaskImage: m, maskImage: m, maskSize: '1080px 1920px', transform: `translate(${dx + (rand(j + dx) - 0.5) * 2}px, ${(rand(j * 2 + dx) - 0.5) * 2}px)`}}><svg viewBox={`0 0 ${W} ${H}`}><defs><clipPath id={`gate${n}`}><rect x={-60} y={410} width={1200} height={1000} /></clipPath></defs><g clipPath={`url(#gate${n})`}>{pl[n]}</g></svg></AbsoluteFill>;

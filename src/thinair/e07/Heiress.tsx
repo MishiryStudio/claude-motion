@@ -30,7 +30,7 @@ const Hook: S = ({t}) => {
     <G x={540} y={660} k={dad}><Oval id="o0" x={0} y={0} rx={250} ry={270} t={t} bg="v1"><G x={0} y={290} s={0.98}><Bust who="carnegie" mood="o" look={0} blink={blink(t, 1)} l={null} r={null} /></G></Oval></G>
     <G x={540} y={FL + 70} s={lerp(1.62, 0.96, clamp01(dad))}><Bust who="cassie" mood={t > b ? 'smile' : 'sly'} look={Math.sin(t * 1.7)} talk={say(t, 1)} blink={blink(t)} l={[-150, -110]} r={[150, -150]} rh={<G r={Math.sin(t * 5) * 8}><I d="M0 10 L-86 -96 Q0 -156 86 -96Z" c="l1" /><path d="M0 10 L-52 -122 M0 10 L-16 -132 M0 10 L18 -132 M0 10 L54 -120" fill="none" {...ln} strokeWidth={3} /></G>} tilt={Math.sin(t * 2.2) * 3} /></G>
     {Array.from({length: 14}, (_, i) => { const s = i % 2 ? 1 : -1, u = ((t + 2) * 0.55 + i / 14) % 1; return <Coin key={i} x={540 + s * lerp(400, 120, u)} y={lerp(1000, 1330, u) - Math.sin(u * Math.PI) * 170} a={t * 9 + i} r={26} />; })}
-    <Ribbon x={540} y={1350} k={up(t, b + 0.1)} w={640} h={160} size={112} c="red">أبي كارنيجي!</Ribbon>
+    <Ribbon x={540} y={1350} k={up(t, b + 0.1)} w={640} h={160} size={112} c="red">أبي مليونير!</Ribbon>
   </g>;
 };
 const Who: S = ({t}) => {

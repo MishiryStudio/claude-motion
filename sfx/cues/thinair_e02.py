@@ -38,11 +38,12 @@ def score(mix, tl):
         clank(s(1) + 0.1 + i * 0.3, 0.24, 0.1)
     for i in range(8):
         put(s(1) + 0.55 + i * 0.09, whoosh(0.12, 1300, 2600, peak=0.4), 0.2, 0.5)
-    i0 = tl["ident"]["start"]
-    put(i0 - 0.3, whoosh(0.5, 300, 2400, peak=0.7), 0.35)
-    put(i0 + 0.05, pop(180, 640, 0.25), 0.8)
-    put(i0 + 0.3, chime([392, 587.33, 784], dur=1.0, tau=0.35), 0.25)
-    for a, b in zip(order[1:], order[2:]):
+    if tl["ident"].get("card", True):
+        i0 = tl["ident"]["start"]
+        put(i0 - 0.3, whoosh(0.5, 300, 2400, peak=0.7), 0.35)
+        put(i0 + 0.05, pop(180, 640, 0.25), 0.8)
+        put(i0 + 0.3, chime([392, 587.33, 784], dur=1.0, tau=0.35), 0.25)
+    for a, b in zip(order, order[1:]):
         n = (first[b] + last[a]) / 2 - 0.05
         put(n - 0.26, whoosh(0.6, 260, 1300, peak=0.6), 0.32)
         clank(n + 0.2, 0.14, -0.5)

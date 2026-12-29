@@ -15,7 +15,7 @@ def score(mix, tl):
     first = {s: next(l["start"] for l in L if l["scene"] == s) for s in order}
     last = {s: [l["end"] for l in L if l["scene"] == s][-1] for s in order}
     s, e = (lambda i: L[i]["start"]), (lambda i: L[i]["end"])
-    cut = {b: (first[b] + last[a]) / 2 - 0.05 for a, b in zip(order[1:], order[2:])}
+    cut = {b: (first[b] + last[a]) / 2 - 0.05 for a, b in zip(order, order[1:])}
 
     def brush(a, d, g=0.4, n=1):
         """n sweeps back and forth across the canvas."""
@@ -36,10 +36,11 @@ def score(mix, tl):
         put(0.1 + i * 0.4, click(230 - i * 10, 0.07), 0.3, 0.5 - i * 0.5)
     brush(s(1) + 0.05, 0.7, 0.55, 2)
     put(s(1) + 0.75, impact(0.35), 0.35)
-    i0 = tl["ident"]["start"]
-    put(i0 - 0.3, whoosh(0.5, 300, 2400, peak=0.7), 0.35)
-    put(i0 + 0.05, pop(180, 640, 0.25), 0.8)
-    put(i0 + 0.3, chime([392, 587.33, 784], dur=1.0, tau=0.35), 0.25)
+    if tl["ident"].get("card", True):
+        i0 = tl["ident"]["start"]
+        put(i0 - 0.3, whoosh(0.5, 300, 2400, peak=0.7), 0.35)
+        put(i0 + 0.05, pop(180, 640, 0.25), 0.8)
+        put(i0 + 0.3, chime([392, 587.33, 784], dur=1.0, tau=0.35), 0.25)
     for n in cut.values():
         brush(n - 0.42, 0.95, 0.42, 5)
     # Holland, doves, then the red room

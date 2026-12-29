@@ -166,7 +166,7 @@ const SC: [S, string, string, number, string][] = [
 const LET = ['ب', 'ا', 'ع', 'و', '3', '4', 'ه', '8', 'ل', 'A', 'B', 'C'], COL = [K.red, K.teal, K.yellow, K.navy, K.green, K.rose, K.cream];
 /** The change of scene: the page is walled up with alphabet blocks, then the wall drops away. */
 const Wall: React.FC<{t: number}> = ({t}) => {
-  const i = IN.findIndex((s, j) => j > 1 && t > s - 0.45 && t < s + 0.5); if (i < 0) return null;
+  const i = IN.findIndex((s, j) => j > 0 && t > s - 0.45 && t < s + 0.5); if (i < 0) return null;
   const Q = 216, u = t - IN[i];
   return <g>{Array.from({length: 45}, (_, n) => { const c = n % 5, r = Math.floor(n / 5), a = -0.42 + (8 - r) * 0.026 + rand(n + i * 50) * 0.04, b = 0.03 + (8 - r) * 0.024 + rand(n * 3 + i) * 0.04, down = prog(u, a, a + 0.16, easeIn), out = prog(u, b, b + 0.24, easeIn), y = r * Q - (1 - down) * 2100 + out * 2200, k = COL[Math.floor(rand(n * 7 + i * 13) * COL.length)], light = k === K.yellow || k === K.cream || k === K.rose;
     return y < -Q || y > H ? null : <g key={n} transform={`translate(${c * Q} ${y - 12})`}><rect width={Q} height={Q} rx={10} fill={shade(k, -0.35)} /><rect width={Q} height={Q - 16} rx={10} fill={k} /><rect x={20} y={18} width={Q - 40} height={Q - 54} rx={14} fill="none" stroke={light ? K.ink : '#fff'} strokeOpacity={0.55} strokeWidth={7} /><T x={Q / 2} y={142} size={120} c={light ? K.ink : '#fff'}>{LET[Math.floor(rand(n * 11 + i * 5) * LET.length)]}</T></g>; })}</g>;

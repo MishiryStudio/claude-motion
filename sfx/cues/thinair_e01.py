@@ -38,11 +38,12 @@ def score(mix, tl):
     rails(0.3, 1.8)
     put(s(1), pop(300, 520), 0.5, -0.3)
     stamp(s(1) + 1.08)
-    i0 = tl["ident"]["start"]
-    put(i0 - 0.3, whoosh(0.5, 300, 2400, peak=0.7), 0.35)
-    put(i0 + 0.05, pop(180, 640, 0.25), 0.8)
-    put(i0 + 0.3, chime([392, 587.33, 784], dur=1.0, tau=0.35), 0.25)
-    for a, b in zip(order[1:], order[2:]):
+    if tl["ident"].get("card", True):
+        i0 = tl["ident"]["start"]
+        put(i0 - 0.3, whoosh(0.5, 300, 2400, peak=0.7), 0.35)
+        put(i0 + 0.05, pop(180, 640, 0.25), 0.8)
+        put(i0 + 0.3, chime([392, 587.33, 784], dur=1.0, tau=0.35), 0.25)
+    for a, b in zip(order, order[1:]):
         n = (first[b] + last[a]) / 2 - 0.05
         put(n - 0.32, click(2600, 0.05), 0.8, 0.5)
         put(n - 0.28, click(900, 0.06), 0.7, 0.5)

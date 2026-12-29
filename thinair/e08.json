@@ -1,9 +1,10 @@
 {
  "fps": 30,
- "duration": 65.97,
+ "duration": 62.14,
  "ident": {
-  "start": 5.7,
-  "end": 7.1
+  "start": 5.09,
+  "end": 6.13,
+  "card": false
  },
  "lines": [
   {
@@ -23,148 +24,148 @@
   {
    "id": "texas2",
    "scene": "texas",
-   "start": 7.55,
-   "end": 10.51,
-   "text": "تكساس، سنة ألف وتسعمية وتسعتاشر."
+   "start": 6.13,
+   "end": 6.69,
+   "text": "تكساس."
   },
   {
    "id": "texas3",
    "scene": "texas",
-   "start": 10.81,
-   "end": 13.68,
+   "start": 6.99,
+   "end": 9.86,
    "text": "البترول ظهر، والفلوس في الشارع،"
   },
   {
    "id": "texas4",
    "scene": "texas",
-   "start": 13.98,
-   "end": 16.21,
+   "start": 10.16,
+   "end": 12.38,
    "text": "والمدينة مش لاقية مكاتب."
   },
   {
    "id": "plan5",
    "scene": "plan",
-   "start": 16.79,
-   "end": 18.92,
+   "start": 12.96,
+   "end": 15.09,
    "text": "جه مقاول اسمه ماكماهون،"
   },
   {
    "id": "plan6",
    "scene": "plan",
-   "start": 19.22,
-   "end": 21.07,
+   "start": 15.39,
+   "end": 17.24,
    "text": "ومعاه رسمة برج يجنن."
   },
   {
    "id": "plan7",
    "scene": "plan",
-   "start": 21.37,
-   "end": 23.03,
+   "start": 17.54,
+   "end": 19.21,
    "text": "والمستثمرين دفعوا."
   },
   {
    "id": "size8",
    "scene": "size",
-   "start": 23.61,
-   "end": 24.91,
+   "start": 19.79,
+   "end": 21.08,
    "text": "والمبنى خلص..."
   },
   {
    "id": "size9",
    "scene": "size",
-   "start": 25.21,
-   "end": 28.82,
+   "start": 21.38,
+   "end": 24.99,
    "text": "عرضه تلاتة متر، وطوله حوالي اتناشر متر!"
   },
   {
    "id": "stairs10",
    "scene": "stairs",
-   "start": 29.4,
-   "end": 30.98,
+   "start": 25.57,
+   "end": 27.15,
    "text": "ومن غير سلم كمان!"
   },
   {
    "id": "stairs11",
    "scene": "stairs",
-   "start": 31.28,
-   "end": 34.15,
+   "start": 27.45,
+   "end": 30.32,
    "text": "كانوا بيطلعوا الأدوار بسلم خشب."
   },
   {
    "id": "inches12",
    "scene": "inches",
-   "start": 34.73,
-   "end": 36.86,
+   "start": 30.9,
+   "end": 33.03,
    "text": "الحكاية المشهورة بتقول:"
   },
   {
    "id": "inches13",
    "scene": "inches",
-   "start": 37.16,
-   "end": 41.88,
+   "start": 33.33,
+   "end": 38.05,
    "text": "الرسمة كان مكتوب فيها أربعمية وتمانين بوصة، مش قدم!"
   },
   {
    "id": "inches14",
    "scene": "inches",
-   "start": 42.18,
-   "end": 43.47,
+   "start": 38.35,
+   "end": 39.65,
    "text": "ومحدش خد باله."
   },
   {
    "id": "court15",
    "scene": "court",
-   "start": 44.05,
-   "end": 47.39,
+   "start": 40.23,
+   "end": 43.56,
    "text": "ويتقال إنهم رفعوا قضية، والقاضي قال:"
   },
   {
    "id": "court16",
    "scene": "court",
-   "start": 47.69,
-   "end": 49.26,
+   "start": 43.86,
+   "end": 45.43,
    "text": "إنتو اللي مضيتوا!"
   },
   {
    "id": "history17",
    "scene": "history",
-   "start": 49.84,
-   "end": 51.51,
+   "start": 46.01,
+   "end": 47.68,
    "text": "بس المؤرخين دوروا،"
   },
   {
    "id": "history18",
    "scene": "history",
-   "start": 51.81,
-   "end": 54.77,
+   "start": 47.98,
+   "end": 50.94,
    "text": "وما لقوش ورقة واحدة تثبت القضية."
   },
   {
    "id": "today19",
    "scene": "today",
-   "start": 55.35,
-   "end": 57.76,
+   "start": 51.52,
+   "end": 53.93,
    "text": "المؤكد إن المبنى لسه واقف،"
   },
   {
    "id": "today20",
    "scene": "today",
-   "start": 58.06,
-   "end": 60.28,
+   "start": 54.23,
+   "end": 56.45,
    "text": "والناس بتروح تتصور جنبه."
   },
   {
    "id": "ask21",
    "scene": "ask",
-   "start": 60.86,
-   "end": 62.34,
+   "start": 57.03,
+   "end": 58.51,
    "text": "آخر عقد مضيته..."
   },
   {
    "id": "ask22",
    "scene": "ask",
-   "start": 62.64,
-   "end": 63.57,
+   "start": 58.81,
+   "end": 59.74,
    "text": "قريته كله؟"
   }
  ]

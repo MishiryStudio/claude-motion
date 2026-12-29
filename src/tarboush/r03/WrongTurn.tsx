@@ -153,7 +153,7 @@ const Hook: React.FC<{t: number}> = ({t}) => {
 
 const Sarajevo: React.FC<{t: number}> = ({t}) => {
   const k = prog(t, tl.ident.end - 0.5, L.sarajevo.start + 1.3, (x) => x);
-  const x = lerp(-420, 480, prog(t, at('sarajevo', 0.42), L.sarajevo.end + 0.2, easeOut));
+  const x = lerp(-420, 480, prog(t, at('sarajevo', 0.2), L.sarajevo.end + 0.2, easeOut));
   return (
     <Cam s={lerp(1, 1.08, prog(t, L.sarajevo.start, L.sarajevo.end))} x={540} y={960} o={band(t, L.bomb.start, L.bomb.start - 0.15)}>
       <StreetPlan k={k} t={t} />

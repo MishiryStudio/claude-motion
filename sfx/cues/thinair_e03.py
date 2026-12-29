@@ -40,11 +40,12 @@ def score(mix, tl):
     steps(0.05, s(2) - 0.1, 0.39)
     rub(s(2) - 0.1, e(2) + 0.15, 0.6)
     put(s(2) + 0.52, pop(200, 620, 0.25), 0.7)
-    i0 = tl["ident"]["start"]
-    put(i0 - 0.3, whoosh(0.5, 300, 2400, peak=0.7), 0.35)
-    put(i0 + 0.05, pop(180, 640, 0.25), 0.8)
-    put(i0 + 0.3, chime([392, 587.33, 784], dur=1.0, tau=0.35), 0.25)
-    for a, b in zip(order[1:], order[2:]):
+    if tl["ident"].get("card", True):
+        i0 = tl["ident"]["start"]
+        put(i0 - 0.3, whoosh(0.5, 300, 2400, peak=0.7), 0.35)
+        put(i0 + 0.05, pop(180, 640, 0.25), 0.8)
+        put(i0 + 0.3, chime([392, 587.33, 784], dur=1.0, tau=0.35), 0.25)
+    for a, b in zip(order, order[1:]):
         n = (first[b] + last[a]) / 2 - 0.05
         put(n - 0.34, whoosh(0.9, 240, 1100, peak=0.55), 0.34)
         put(n + 0.35, scratch(0.12), 0.2, 0.3)

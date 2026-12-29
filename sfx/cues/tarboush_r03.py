@@ -21,13 +21,14 @@ def score(mix, tl):
     put(at("hook", 0.48), scratch(0.14), 0.6, -0.3)
     put(at("hook", 0.52), scratch(0.14), 0.6, -0.3)
     put(at("hook", 0.62), impact(0.9), 0.55, -0.2)
-    s = tl["ident"]["start"]
-    put(s - 0.3, whoosh(0.5, 300, 2400, peak=0.7), 0.25)
-    put(s, impact(0.9), 0.4)
-    put(s + 0.12, chime([293.66, 440.0, 587.33], dur=1.2, tau=0.4), 0.16)
+    if tl["ident"].get("card", True):
+        s = tl["ident"]["start"]
+        put(s - 0.3, whoosh(0.5, 300, 2400, peak=0.7), 0.25)
+        put(s, impact(0.9), 0.4)
+        put(s + 0.12, chime([293.66, 440.0, 587.33], dur=1.2, tau=0.4), 0.16)
 
     put(line["sarajevo"]["start"], scratch(1.3), 0.4)
-    put(at("sarajevo", 0.42), whoosh(2.4, 160, 420, peak=0.6), 0.2, -0.3)
+    put(at("sarajevo", 0.2), whoosh(2.4, 160, 420, peak=0.6), 0.2, -0.3)
     put(at("bomb", 0.04), pop(700, 500), 0.2, 0.4)
     put(at("bomb", 0.12), whoosh(2.6, 500, 1500, peak=0.4), 0.16, 0.1)
     put(at("bomb", 0.66), impact(1.1), 0.7, -0.3)

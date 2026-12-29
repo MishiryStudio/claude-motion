@@ -22,24 +22,24 @@ const Sea: React.FC<{t: number}> = ({t}) => (
 const Tracks: React.FC<{x: number; y0: number; y1: number; s?: number}> = ({x, y0, y1, s = 1}) => <g opacity={0.65}>{[-1, 1].map((q) => <path key={q} d={`M${x + q * 79 * s} ${y0} V${y1}`} stroke={K.deep} strokeWidth={36 * s} strokeDasharray={`${8 * s} ${9 * s}`} />)}</g>;
 
 const Desk: P = ({t}) => {
-  const lift = prog(t, at('canvas', 0.76), at('canvas', 0.94), easeOut), gust = band(t, at('canvas', 0.66), at('canvas', 0.8)), z = lerp(2.05, 2.3, prog(t, 0, L.canvas.end, easeInOut)), k = set(t, at('canvas', 0.06));
+  const lift = prog(t, at('canvas', 0.08), at('canvas', 0.32), easeOut), gust = band(t, at('canvas', 0.02), at('canvas', 0.36)), z = lerp(2.05, 2.3, prog(t, 0, L.canvas.end, easeInOut)), k = set(t, at('canvas', 0.52));
   return (
     <g>
       <Tracks x={540} y0={1180} y1={2000} s={z} />
       <On x={540} y={985} s={z} r={-3} h={24 + lift * 26} sh={TankSh}><Canvas t={t} lift={lift * 0.92} /></On>
       {gust > 0 && Array.from({length: 16}, (_, i) => { const u = ((t * 1.5 + rand(i)) % 1); return <path key={i} d={`M${-100 + u * 1300} ${520 + i * 58} q60 ${-18 + rand(i) * 30} ${120 + rand(i + 5) * 120} 0`} stroke={K.lit} strokeWidth={5} fill="none" strokeLinecap="round" opacity={0.75 * gust * Math.sin(u * Math.PI)} />; })}
-      <g opacity={1 - band(t, at('canvas', 0.5), at('canvas', 0.56))}><Flag x={800} y={600} w={400} k={k}>130 كم</Flag></g>
+      <g><Flag x={800} y={600} w={400} k={k}>130 كم</Flag></g>
     </g>
   );
 };
 const Desert: P = ({t}) => {
-  const q = prog(t, at('desert', 0.7), at('desert', 0.88), easeInOut), s = set(t, at('desert', 0.72));
+  const q = prog(t, at('desert', 0.6), at('desert', 0.8), easeInOut), s = set(t, at('desert', 0.62));
   return (
     <g><Sea t={t} /><Groove d="M-40 730 Q300 760 560 730 T1120 660" w={12} k={prog(t, L.desert.start, at('desert', 0.2))} />
-      <path d="M-40 1290 Q200 1230 420 1300 Q560 1340 520 1500 H-40Z" fill={K.shade} opacity={0.42} /><Groove d="M-40 1290 Q200 1230 420 1300 Q560 1340 520 1500" w={14} k={prog(t, L.desert.start + 0.2, at('desert', 0.3))} />
-      <Flag x={430} y={800} w={260} k={set(t, at('desert', 0.22))} c={K.red}>العلمين</Flag><Flag x={850} y={735} w={320} k={set(t, at('desert', 0.1))} size={50}>الإسكندرية</Flag>
+      <path d="M-40 1290 Q200 1230 420 1300 Q560 1340 520 1500 H-40Z" fill={K.shade} opacity={0.42} /><Groove d="M-40 1290 Q200 1230 420 1300 Q560 1340 520 1500" w={14} k={prog(t, L.desert.start + 0.2, at('desert', 0.22))} />
+      <Flag x={430} y={800} w={260} k={set(t, at('desert', 0.12))} c={K.red}>العلمين</Flag><Flag x={850} y={735} w={320} k={set(t, at('desert', 0.03))} size={50}>الإسكندرية</Flag>
       <Groove d="M640 960 Q650 860 750 862 Q850 870 846 960 Q842 1030 770 1070 Q740 1092 742 1160" w={34} k={q} />{s > 0 && q > 0.95 && <Groove d="M742 1240 l1 1" w={44} />}
-      <g transform={`translate(${lerp(-200, 1300, prog(t, at('desert', 0.32), at('desert', 0.7), (x) => x))} 1080)`}><On x={0} y={0} s={0.9} r={90} h={70} sh={PlaneSh}><g fill="#77766A">{PlaneSh}</g><circle cy={-12} r={10} fill="#C9D6D2" /></On></g></g>
+      <g transform={`translate(${lerp(-200, 1300, prog(t, at('desert', 0.2), at('desert', 0.58), (x) => x))} 1080)`}><On x={0} y={0} s={0.9} r={90} h={70} sh={PlaneSh}><g fill="#77766A">{PlaneSh}</g><circle cy={-12} r={10} fill="#C9D6D2" /></On></g></g>
   );
 };
 const spots = (n: number, x0: number, cols: number, dx: number, y0: number, dy: number, seed: number) => Array.from({length: n}, (_, i): Pt => [x0 + (i % cols) * dx + (rand(seed + i) - 0.5) * 7, y0 + Math.floor(i / cols) * dy + (rand(seed + i * 3) - 0.5) * 6]);
@@ -123,7 +123,7 @@ export const CanvasArmy: React.FC = () => {
   useSeasonFonts('900 80px Tajawal');
   const starts = SCENES.map(([id], i) => (i === 0 ? -1 : i === 1 ? tl.ident.start + 0.6 : L[id].start - 0.14)), cur = starts.reduce((k, s, i) => (t >= s ? i : k), 0), Sc = SCENES[cur][1], quiet = SCENES[cur][0] === 'graves';
   // a levelling board sweeps the table clean between scenes
-  const nx = starts.slice(2).find((s) => Math.abs(t - s) < 0.3), sweep = nx === undefined || nx === starts[9] ? -1 : (t - nx + 0.3) / 0.6, by = lerp(-200, 2100, sweep), fade = Math.max(0, 1 - Math.abs(t - starts[9]) / 0.35);
+  const nx = starts.slice(1).find((s) => Math.abs(t - s) < 0.3), sweep = nx === undefined || nx === starts[9] ? -1 : (t - nx + 0.3) / 0.6, by = lerp(-200, 2100, sweep), fade = Math.max(0, 1 - Math.abs(t - starts[9]) / 0.35);
   return (
     <AbsoluteFill style={{background: K.sand}}>
       <Img src={staticFile('tarboush/sand.jpg')} style={{position: 'absolute', left: -160, top: -190, width: 1400, height: 2300, transform: `translate(${(cur * 53) % 140 - 70}px, ${(cur * 97) % 160 - 80}px)`}} />

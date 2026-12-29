@@ -62,7 +62,7 @@ const Hook: React.FC<{t: number}> = ({t}) => {
 // ---- 2. the empty throne ----
 const GLORY = rays(540, 900, 300, 760, 64, 8, 2);
 const Throne: React.FC<{t: number}> = ({t}) => {
-  const go = prog(t, at('throne', 0.68), at('throne', 0.86), easeIn), st = sp(t * FPS, at('throne', 0.38), {damping: 13, stiffness: 260, mass: 0.6}, FPS);
+  const go = prog(t, at('throne', 0.5), at('throne', 0.76), easeIn), st = sp(t * FPS, at('throne', 0.2), {damping: 13, stiffness: 260, mass: 0.6}, FPS);
   const sh = go > 0 && go < 1 ? Math.sin(t * 60) * 4 : 0;
   return (
     <g>

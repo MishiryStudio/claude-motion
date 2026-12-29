@@ -357,14 +357,15 @@ def play(m, tl, plan, ending="bayati"):
     at = lambda name, k: line_at(L[name], k)
     for i, name in enumerate(order):
         a = 0.05 if i == 0 else L[name]["start"] - 0.1
-        b = tl["ident"]["start"] - 0.05 if i == 0 else L[order[i + 1]]["start"] - 0.1 if i + 1 < len(order) else L[name]["end"] - 0.1
+        b = tl["ident"]["start"] - 0.05 if i == 0 and tl["ident"].get("card", True) else L[order[i + 1]]["start"] - 0.1 if i + 1 < len(order) else L[name]["end"] - 0.1
         steps = plan[name] if isinstance(plan[name], list) else [(plan[name], 0)]
         cuts = [a if k == 0 else at(name, k) for _, k in steps] + [b]
         for (mood, _), s, e in zip(steps, cuts, cuts[1:]):
             mood, kw = mood if isinstance(mood, tuple) else (mood, {})
             if mood:
                 getattr(m, mood)(s, e, **kw)
-    m.ident(tl["ident"]["start"], tl["ident"]["end"])
+    if tl["ident"].get("card", True):
+        m.ident(tl["ident"]["start"], tl["ident"]["end"])
     if ending:
         m.cadence(L[order[-1]]["end"] + 0.25, ending)
     return at

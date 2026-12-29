@@ -15,7 +15,7 @@ def score(mix, tl):
     first = {s: next(l["start"] for l in L if l["scene"] == s) for s in order}
     last = {s: [l["end"] for l in L if l["scene"] == s][-1] for s in order}
     s, e = (lambda i: L[i]["start"]), (lambda i: L[i]["end"])
-    cut = {b: (first[b] + last[a]) / 2 - 0.05 for a, b in zip(order[1:], order[2:])}
+    cut = {b: (first[b] + last[a]) / 2 - 0.05 for a, b in zip(order, order[1:])}
 
     def stamp(t, g=1.0):
         put(t, impact(0.45), 0.55 * g)
@@ -39,10 +39,11 @@ def score(mix, tl):
     put(s(0) + 1.05, pop(260, 560), 0.55, 0.1)
     for i in range(9):
         coin(s(1) + 0.35 + i * 0.13, 0.24, 0.3, i % 4)
-    i0 = tl["ident"]["start"]
-    put(i0 - 0.3, whoosh(0.5, 300, 2400, peak=0.7), 0.35)
-    put(i0 + 0.05, pop(180, 640, 0.25), 0.8)
-    put(i0 + 0.3, chime([392, 587.33, 784], dur=1.0, tau=0.35), 0.25)
+    if tl["ident"].get("card", True):
+        i0 = tl["ident"]["start"]
+        put(i0 - 0.3, whoosh(0.5, 300, 2400, peak=0.7), 0.35)
+        put(i0 + 0.05, pop(180, 640, 0.25), 0.8)
+        put(i0 + 0.3, chime([392, 587.33, 784], dur=1.0, tau=0.35), 0.25)
     roller(tl["ident"]["end"] - 0.55)
     for n in cut.values():  # the front page spins in and slaps down
         for i in range(4):

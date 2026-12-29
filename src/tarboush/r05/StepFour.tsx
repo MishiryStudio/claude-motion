@@ -28,17 +28,17 @@ const Hook: P = ({t}) => {
 };
 
 const Regs: P = ({t}) => {
-  const date = snap(t, at('regs', 0.2)), fall = prog(t, at('regs', 0.6), at('regs', 0.74), easeIn), lip = snap(t, at('regs', 0.8));
+  const date = snap(t, at('regs', 0.14)), fall = prog(t, at('regs', 0.46), at('regs', 0.62), easeIn), lip = snap(t, at('regs', 0.7));
   return (
     <g>
       <g transform="translate(540 850) scale(1.5)">
         <Face tache={1} beard={fall < 1 ? 1 - fall : 0} />
         <rect x={-172} y={26} width={344} height={104} rx={14} fill="none" stroke={K.red} strokeWidth={10} strokeDasharray="26 16" strokeDashoffset={-t * 40} opacity={lip} />
       </g>
-      <Tag n="1" from={[600, 700]} to={[900, 560]} k={prog(t, at('regs', 0.3), at('regs', 0.38))} />
-      <Tag n="2" from={[400, 1100]} to={[150, 1240]} k={prog(t, at('regs', 0.52), at('regs', 0.6))} />
-      <Tag n="3" from={[690, 970]} to={[930, 1080]} k={prog(t, at('regs', 0.76), at('regs', 0.82))} c={K.red} />
-      <g transform="translate(150 1350)"><Check k={prog(t, at('regs', 0.72), at('regs', 0.77))} /></g>
+      <Tag n="1" from={[600, 700]} to={[900, 560]} k={prog(t, at('regs', 0.18), at('regs', 0.26))} />
+      <Tag n="2" from={[400, 1100]} to={[150, 1240]} k={prog(t, at('regs', 0.38), at('regs', 0.46))} />
+      <Tag n="3" from={[690, 970]} to={[930, 1080]} k={prog(t, at('regs', 0.68), at('regs', 0.75))} c={K.red} />
+      <g transform="translate(150 1350)"><Check k={prog(t, at('regs', 0.62), at('regs', 0.67))} /></g>
       <g transform={`translate(930 1200) scale(${lip})`}><Ban r={52} /></g>
       <g transform={`translate(190 540) scale(${date})`}><rect x={-130} y={-66} width={260} height={122} rx={16} fill={K.line} /><Txt x={0} y={30} size={92} c={K.sheet}>1860</Txt></g>
     </g>
@@ -256,7 +256,7 @@ export const StepFour: React.FC = () => {
         <g clipPath="url(#sheet)">
           {SCENES.map(([id, Sc], i) => {
             // pages push rightwards, the way an Arabic catalogue turns
-            const inn = i < 2 ? 1 : prog(t, starts[i], starts[i] + 0.34, easeOut), out = i < SCENES.length - 1 && i > 0 ? prog(t, starts[i + 1], starts[i + 1] + 0.34, easeOut) : 0;
+            const inn = i < 1 ? 1 : prog(t, starts[i], starts[i] + 0.34, easeOut), out = i < SCENES.length - 1 ? prog(t, starts[i + 1], starts[i + 1] + 0.34, easeOut) : 0;
             if (i > cur || i < cur - 1 || out >= 1 || (i === 0 && cur > 0)) return null;
             return <g key={id} transform={`translate(${(inn - 1) * 1010 + out * 1010} 0)`}><rect x={40} y={412} width={1000} height={1010} fill={K.sheet} /><Sc t={t} /><path d="M40 412 V1422" stroke={K.line} strokeWidth={6} /></g>;
           })}

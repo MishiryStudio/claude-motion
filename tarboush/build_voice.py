@@ -1,5 +1,5 @@
 """Fits a season-two reel to Sherif's recording: finds the pauses, matches them to the script's
-phrases, opens the pause for the season ident after the hook, and writes the timeline plus the
+phrases, tightens the pauses, and writes the timeline plus the
 edited voice. Picture, captions and effects follow the timeline.
 
     python3 tarboush/build_voice.py 1 <recording>
@@ -18,7 +18,7 @@ import sys
 
 import numpy as np
 
-from make_timeline import IDS, IDENT
+from make_timeline import IDS, no_card
 
 SR, HOP = 48000, 480
 LEAD, TAIL, FADE = 0.25, 2.4, int(0.02 * SR)
@@ -119,9 +119,9 @@ def main(reel, path):
         i, j = int(a * SR), min(int(b * SR), len(x))
         x = np.concatenate([join([x[: i + FADE], np.resize(room, j - i + FADE), x[j:]]) if j < len(x) else x[:i]])
 
-    # the hook ends, the ident plays over room tone, then line 2 comes in
+    # no season card: line 2 follows the hook after a short breath
     first = next(i for i, (k, _) in enumerate(phrases) if k == 1)
-    want = {first: IDENT + 0.38}
+    want = {first: 0.4}
     for i, h in fix.get("hold", {}).items():
         want[i] = want.get(i, min(MAX_GAP, found[i][0] - found[i - 1][1])) + h
     last = begin = max(0, found[0][0] - LEAD)
@@ -147,8 +147,7 @@ def main(reel, path):
     for k, text in enumerate(script):
         ps = [{"start": a, "end": b, "text": p} for (q, p), (a, b) in zip(phrases, moved) if q == k]
         lines.append({"id": ids[k], "start": ps[0]["start"], "end": ps[-1]["end"], "text": text, "parts": ps})
-    i0 = round(lines[0]["end"] + 0.28, 2)
-    tl = {"fps": 30, "duration": round(len(y) / SR, 2), "ident": {"start": i0, "end": round(i0 + IDENT, 2)}, "lines": lines}
+    tl = {"fps": 30, "duration": round(len(y) / SR, 2), "ident": no_card(lines[1]["start"]), "lines": lines}
     nn = f"r{int(reel):02d}"
     json.dump(tl, open(f"tarboush/{nn}.json", "w"), ensure_ascii=False, indent=1)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-c:a", "pcm_s24le", f"public/tarboush/{nn}-voice.wav"], input=y.astype("<f4").tobytes(), check=True)

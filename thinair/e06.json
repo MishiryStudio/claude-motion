@@ -1,9 +1,10 @@
 {
  "fps": 30,
- "duration": 66.93,
+ "duration": 62.93,
  "ident": {
-  "start": 4.77,
-  "end": 6.17
+  "start": 4.16,
+  "end": 5.2,
+  "card": false
  },
  "lines": [
   {
@@ -23,162 +24,162 @@
   {
    "id": "goering2",
    "scene": "goering",
-   "start": 6.62,
-   "end": 10.05,
-   "text": "هولندا، سنة ألف وتسعمية خمسة وأربعين."
+   "start": 5.2,
+   "end": 6.13,
+   "text": "الحرب خلصت"
   },
   {
    "id": "goering3",
    "scene": "goering",
-   "start": 10.35,
-   "end": 11.36,
-   "text": "الحرب خلصت،"
+   "start": 6.43,
+   "end": 7.36,
+   "text": "في هولندا،"
   },
   {
    "id": "goering4",
    "scene": "goering",
-   "start": 11.66,
-   "end": 15.65,
+   "start": 7.66,
+   "end": 11.64,
    "text": "ولقوا عند جورينج، الراجل القوي في حكم هتلر،"
   },
   {
    "id": "goering5",
    "scene": "goering",
-   "start": 15.95,
-   "end": 17.71,
+   "start": 11.94,
+   "end": 13.7,
    "text": "لوحة للرسام فيرمير."
   },
   {
    "id": "charge6",
    "scene": "charge",
-   "start": 18.29,
-   "end": 19.67,
+   "start": 14.28,
+   "end": 15.67,
    "text": "مين اللي باعها؟"
   },
   {
    "id": "charge7",
    "scene": "charge",
-   "start": 19.97,
-   "end": 21.27,
+   "start": 15.97,
+   "end": 17.26,
    "text": "هان فان ميخرن."
   },
   {
    "id": "charge8",
    "scene": "charge",
-   "start": 21.57,
-   "end": 23.98,
+   "start": 17.56,
+   "end": 19.97,
    "text": "والتهمة: التعاون مع العدو."
   },
   {
    "id": "charge9",
    "scene": "charge",
-   "start": 24.28,
-   "end": 26.41,
+   "start": 20.27,
+   "end": 22.4,
    "text": "تهمة ممكن توصل للإعدام."
   },
   {
    "id": "price10",
    "scene": "price",
-   "start": 26.99,
-   "end": 28.47,
+   "start": 22.98,
+   "end": 24.46,
    "text": "التمن على الورق:"
   },
   {
    "id": "price11",
    "scene": "price",
-   "start": 28.77,
-   "end": 31.55,
+   "start": 24.76,
+   "end": 27.54,
    "text": "مليون وستمية وخمسين ألف جيلدر!"
   },
   {
    "id": "confess12",
    "scene": "confess",
-   "start": 32.13,
-   "end": 34.35,
+   "start": 28.12,
+   "end": 30.34,
    "text": "ساعتها اعترف بحاجة أغرب:"
   },
   {
    "id": "confess13",
    "scene": "confess",
-   "start": 34.65,
-   "end": 36.22,
+   "start": 30.64,
+   "end": 32.21,
    "text": "اللوحة مش فيرمير."
   },
   {
    "id": "confess14",
    "scene": "confess",
-   "start": 36.52,
-   "end": 38.0,
+   "start": 32.51,
+   "end": 34.0,
    "text": "أنا اللي راسمها!"
   },
   {
    "id": "prove15",
    "scene": "prove",
-   "start": 38.58,
-   "end": 39.97,
+   "start": 34.58,
+   "end": 35.96,
    "text": "قالوا له: اثبت."
   },
   {
    "id": "prove16",
    "scene": "prove",
-   "start": 40.27,
-   "end": 41.75,
+   "start": 36.26,
+   "end": 37.75,
    "text": "فرسم لوحة جديدة،"
   },
   {
    "id": "prove17",
    "scene": "prove",
-   "start": 42.05,
-   "end": 44.28,
+   "start": 38.05,
+   "end": 40.27,
    "text": "والشهود واقفين فوق راسه."
   },
   {
    "id": "verdict18",
    "scene": "verdict",
-   "start": 44.86,
-   "end": 47.63,
+   "start": 40.85,
+   "end": 43.63,
    "text": "التهمة اتغيرت من خيانة لتزوير."
   },
   {
    "id": "verdict19",
    "scene": "verdict",
-   "start": 47.93,
-   "end": 49.6,
+   "start": 43.93,
+   "end": 45.59,
    "text": "والحكم: سنة واحدة."
   },
   {
    "id": "death20",
    "scene": "death",
-   "start": 50.18,
-   "end": 54.07,
+   "start": 46.17,
+   "end": 50.06,
    "text": "بس مات بأزمة قلبية في ديسمبر سبعة وأربعين،"
   },
   {
    "id": "death21",
    "scene": "death",
-   "start": 54.37,
-   "end": 55.67,
+   "start": 50.36,
+   "end": 51.66,
    "text": "قبل ما يقضيها."
   },
   {
    "id": "moral22",
    "scene": "moral",
-   "start": 56.25,
-   "end": 58.65,
+   "start": 52.24,
+   "end": 54.65,
    "text": "يعني الكدبة كانت هتموته..."
   },
   {
    "id": "moral23",
    "scene": "moral",
-   "start": 58.95,
-   "end": 61.82,
+   "start": 54.95,
+   "end": 57.82,
    "text": "والحقيقة إنه كداب هي اللي نجته!"
   },
   {
    "id": "ask24",
    "scene": "ask",
-   "start": 62.4,
-   "end": 64.53,
+   "start": 58.4,
+   "end": 60.53,
    "text": "إنت شايفه مجرم ولا بطل؟"
   }
  ]

@@ -15,7 +15,7 @@ def score(mix, tl):
     first = {s: next(l["start"] for l in L if l["scene"] == s) for s in order}
     last = {s: [l["end"] for l in L if l["scene"] == s][-1] for s in order}
     s, e = (lambda i: L[i]["start"]), (lambda i: L[i]["end"])
-    cut = {b: (first[b] + last[a]) / 2 - 0.05 for a, b in zip(order[1:], order[2:])}
+    cut = {b: (first[b] + last[a]) / 2 - 0.05 for a, b in zip(order, order[1:])}
 
     def panel(t, g=0.6, pan=0.0):
         put(t, whoosh(0.16, 500, 1900, peak=0.85), g * 0.7, pan)
@@ -43,10 +43,11 @@ def score(mix, tl):
         put(d, chime([2637, 3520], dur=0.4, tau=0.08), 0.22)
     panel(s(1) - 0.12, 0.7)
     burst(s(1) + 0.12, 0.85, 0.3)
-    i0 = tl["ident"]["start"]
-    put(i0 - 0.3, whoosh(0.5, 300, 2400, peak=0.7), 0.35)
-    put(i0 + 0.05, pop(180, 640, 0.25), 0.8)
-    put(i0 + 0.3, chime([392, 587.33, 784], dur=1.0, tau=0.35), 0.25)
+    if tl["ident"].get("card", True):
+        i0 = tl["ident"]["start"]
+        put(i0 - 0.3, whoosh(0.5, 300, 2400, peak=0.7), 0.35)
+        put(i0 + 0.05, pop(180, 640, 0.25), 0.8)
+        put(i0 + 0.3, chime([392, 587.33, 784], dur=1.0, tau=0.35), 0.25)
     for c in cut.values():  # the page torn away
         put(c - 0.3, scratch(0.3), 0.5, 0.3)
         put(c - 0.28, whoosh(0.5, 700, 2600, peak=0.6), 0.8)

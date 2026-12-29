@@ -15,7 +15,7 @@ def score(mix, tl):
     first = {s: next(l["start"] for l in L if l["scene"] == s) for s in order}
     last = {s: [l["end"] for l in L if l["scene"] == s][-1] for s in order}
     s, e = (lambda i: L[i]["start"]), (lambda i: L[i]["end"])
-    cut = {b: (first[b] + last[a]) / 2 - 0.05 for a, b in zip(order[1:], order[2:])}
+    cut = {b: (first[b] + last[a]) / 2 - 0.05 for a, b in zip(order, order[1:])}
 
     def wood(t, f=420, g=0.4, pan=0.0):  # one block landing on another
         put(t, click(f, 0.05), g, pan)
@@ -37,10 +37,11 @@ def score(mix, tl):
     for i in range(5):
         wood(s(1) + 0.33 + i * 0.08, 240 + (i * 5 % 4) * 60, 0.5 - i * 0.06, (-1) ** i * 0.3)
     put(s(1) + 0.4, blip(233, 0.4, 0.14), 0.4)
-    i0 = tl["ident"]["start"]
-    put(i0 - 0.3, whoosh(0.5, 300, 2400, peak=0.7), 0.35)
-    put(i0 + 0.05, pop(180, 640, 0.25), 0.8)
-    put(i0 + 0.3, chime([392, 587.33, 784], dur=1.0, tau=0.35), 0.25)
+    if tl["ident"].get("card", True):
+        i0 = tl["ident"]["start"]
+        put(i0 - 0.3, whoosh(0.5, 300, 2400, peak=0.7), 0.35)
+        put(i0 + 0.05, pop(180, 640, 0.25), 0.8)
+        put(i0 + 0.3, chime([392, 587.33, 784], dur=1.0, tau=0.35), 0.25)
     for n, c in enumerate(cut.values()):  # the wall of blocks
         for r in range(9):
             wood(c - 0.26 + r * 0.026, 260 + r * 34 + n * 6, 0.42, (r * 5 % 4) * 0.2 - 0.3)

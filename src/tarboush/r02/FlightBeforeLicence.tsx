@@ -17,7 +17,6 @@ const at = (id: string, k: number) => lineAt(L[id], k);
 const camAt = (t: number) =>
   ORDER.reduce((acc, id, i) => {
     if (i === 0) return acc;
-    if (i === 1) return acc + (t >= tl.ident.start + 0.6 ? 1 : 0);
     return acc + prog(t, L[id].start - 0.5, L[id].start + 0.35, easeInOut);
   }, 0);
 
@@ -393,9 +392,9 @@ export const FlightBeforeLicence: React.FC = () => {
   const f = useCurrentFrame(), t = f / FPS;
   useSeasonFonts();
   const cam = camAt(t);
-  const inHook = t < tl.ident.start + 0.6;
+  const open = prog(t, L.cairo.start - 0.5, L.cairo.start + 0.35, easeInOut);
   // the poster starts with a wide printed margin that the plane breaks through
-  const m = inHook ? lerp(92, 78, prog(t, 0, 3, easeOut)) : 34;
+  const m = lerp(lerp(92, 78, prog(t, 0, 3, easeOut)), 34, open);
   const end = sp(f, L.now.end + 0.25, {damping: 13}, FPS);
   return (
     <AbsoluteFill style={{background: P.cream}}>
@@ -416,7 +415,7 @@ export const FlightBeforeLicence: React.FC = () => {
       </AbsoluteFill>
       <div style={{position: 'absolute', inset: m + 14, border: `5px solid ${P.cream}`}} />
       {t > at('km', 0.25) && t < L.km.end + 0.05 && <Km f={f} t={t} layer="text" />}
-      {inHook && <AbsoluteFill><svg viewBox={`0 0 ${W} ${H}`}><HookFront f={f} t={t} /></svg></AbsoluteFill>}
+      {cam < 1 && <AbsoluteFill style={{transform: `translateX(${cam * 100}%)`}}><svg viewBox={`0 0 ${W} ${H}`}><HookFront f={f} t={t} /></svg></AbsoluteFill>}
       {TITLES.map(([id, ar, en, a, b, size]) => (
         <Title key={id} t={t} a={at(id, a)} b={at(id, b)} ar={ar} en={en} y={170} size={size} color={P.cream} shade={P.ink} enColor={P.sun} />
       ))}

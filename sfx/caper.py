@@ -293,6 +293,8 @@ def main(name):
     mod = importlib.import_module(f"sfx.music.{name}")
     tl = json.load(open(mod.TIMELINE))
     m = Caper(tl["duration"])
+    if not tl["ident"].get("card", True):
+        m.ident = lambda a, b: None
     mod.score(m, tl["lines"], tl["ident"])
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-", "-c:a", "pcm_s24le", mod.OUT], input=m.render().T.astype("<f4").tobytes(), check=True)
     print(mod.OUT, tl["duration"])

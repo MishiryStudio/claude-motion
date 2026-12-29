@@ -1,9 +1,10 @@
 {
  "fps": 30,
- "duration": 65.59,
+ "duration": 61.95,
  "ident": {
-  "start": 5.44,
-  "end": 6.84
+  "start": 4.83,
+  "end": 5.87,
+  "card": false
  },
  "lines": [
   {
@@ -30,169 +31,169 @@
   {
    "id": "london3",
    "scene": "london",
-   "start": 7.29,
-   "end": 10.53,
-   "text": "لندن، سنة ألف وتمنمية اتنين وعشرين."
+   "start": 5.87,
+   "end": 7.36,
+   "text": "جريجور ماكجريجور"
   },
   {
    "id": "london4",
    "scene": "london",
-   "start": 10.83,
-   "end": 12.87,
-   "text": "جريجور ماكجريجور بيقول"
+   "start": 7.66,
+   "end": 9.23,
+   "text": "كان في لندن بيقول"
   },
   {
    "id": "london5",
    "scene": "london",
-   "start": 13.17,
-   "end": 15.58,
+   "start": 9.53,
+   "end": 11.94,
    "text": "إنه أمير بلد اسمها بويايس،"
   },
   {
    "id": "london6",
    "scene": "london",
-   "start": 15.88,
-   "end": 17.45,
+   "start": 12.24,
+   "end": 13.81,
    "text": "في أمريكا الوسطى."
   },
   {
    "id": "sell7",
    "scene": "sell",
-   "start": 18.03,
-   "end": 19.7,
+   "start": 14.39,
+   "end": 16.06,
    "text": "عمل لها كتاب دليل،"
   },
   {
    "id": "sell8",
    "scene": "sell",
-   "start": 20.0,
-   "end": 21.29,
+   "start": 16.36,
+   "end": 17.65,
    "text": "وطبع لها فلوس،"
   },
   {
    "id": "sell9",
    "scene": "sell",
-   "start": 21.59,
-   "end": 23.54,
+   "start": 17.95,
+   "end": 19.9,
    "text": "وباع أراضيها بالفدان."
   },
   {
    "id": "loan10",
    "scene": "loan",
-   "start": 24.12,
-   "end": 26.71,
+   "start": 20.48,
+   "end": 23.07,
    "text": "وكمان عمل باسمها قرض في لندن"
   },
   {
    "id": "loan11",
    "scene": "loan",
-   "start": 27.01,
-   "end": 29.32,
+   "start": 23.37,
+   "end": 25.69,
    "text": "بميتين ألف جنيه إسترليني!"
   },
   {
    "id": "ships12",
    "scene": "ships",
-   "start": 29.9,
-   "end": 33.33,
+   "start": 26.27,
+   "end": 29.69,
    "text": "حوالي ميتين وخمسين واحد ركبوا مركبين،"
   },
   {
    "id": "ships13",
    "scene": "ships",
-   "start": 33.63,
-   "end": 36.32,
+   "start": 29.99,
+   "end": 32.68,
    "text": "ومعاهم فلوس بويايس في جيوبهم."
   },
   {
    "id": "arrive14",
    "scene": "arrive",
-   "start": 36.9,
-   "end": 37.64,
+   "start": 33.26,
+   "end": 34.0,
    "text": "وصلوا..."
   },
   {
    "id": "arrive15",
    "scene": "arrive",
-   "start": 37.94,
-   "end": 40.44,
+   "start": 34.3,
+   "end": 36.8,
    "text": "لا مينا، ولا بيوت، ولا بلد."
   },
   {
    "id": "arrive16",
    "scene": "arrive",
-   "start": 40.74,
-   "end": 41.57,
+   "start": 37.1,
+   "end": 37.93,
    "text": "غابة وبس."
   },
   {
    "id": "deaths17",
    "scene": "deaths",
-   "start": 42.15,
-   "end": 44.28,
+   "start": 38.51,
+   "end": 40.64,
    "text": "جت مركب من بليز تنقذهم،"
   },
   {
    "id": "deaths18",
    "scene": "deaths",
-   "start": 44.58,
-   "end": 47.08,
+   "start": 40.94,
+   "end": 43.44,
    "text": "بس المرض موّت أكتر من نصهم."
   },
   {
    "id": "france19",
    "scene": "france",
-   "start": 47.66,
-   "end": 48.68,
+   "start": 44.02,
+   "end": 45.04,
    "text": "وماكجريجور؟"
   },
   {
    "id": "france20",
    "scene": "france",
-   "start": 48.98,
-   "end": 50.27,
+   "start": 45.34,
+   "end": 46.64,
    "text": "هرب على فرنسا،"
   },
   {
    "id": "france21",
    "scene": "france",
-   "start": 50.57,
-   "end": 51.96,
+   "start": 46.94,
+   "end": 48.32,
    "text": "واتحاكم هناك..."
   },
   {
    "id": "france22",
    "scene": "france",
-   "start": 52.26,
-   "end": 53.19,
+   "start": 48.62,
+   "end": 49.55,
    "text": "وخد براءة!"
   },
   {
    "id": "moral23",
    "scene": "moral",
-   "start": 53.77,
-   "end": 56.64,
+   "start": 50.13,
+   "end": 53.0,
    "text": "الكدبة الصغيرة الناس بتشك فيها."
   },
   {
    "id": "moral24",
    "scene": "moral",
-   "start": 56.94,
-   "end": 58.42,
+   "start": 53.3,
+   "end": 54.78,
    "text": "إنما بلد بحالها؟"
   },
   {
    "id": "ask25",
    "scene": "ask",
-   "start": 59.0,
-   "end": 61.96,
+   "start": 55.36,
+   "end": 58.33,
    "text": "لو معاك الدليل والفلوس والخريطة،"
   },
   {
    "id": "ask26",
    "scene": "ask",
-   "start": 62.26,
-   "end": 63.19,
+   "start": 58.63,
+   "end": 59.55,
    "text": "كنت هتصدق؟"
   }
  ]

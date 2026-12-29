@@ -41,7 +41,7 @@ const Mill: React.FC<{t: number}> = ({t}) => <g><P d="M-90 330 L-56 -120 H56 L90
 const Goering: S = ({t}) => {
   const b = L[3].start, c = L[4].start, d = L[5].start, w2 = prog(t, c - 0.3, c + 0.5, easeInOut), fr = up(t, d + 0.05), peace = prog(t, b, b + 0.7, easeOut);
   return <g>{w2 < 1 && <g><BG c="sky" floor="green" y={1160} />{[[250, 560], [720, 500], [930, 690]].map(([x, y], i) => <B key={i} d={`M${x - 130 + t * 6} ${y} q70 -60 130 -20 q60 -50 130 20`} c="white" w={74} o={0.9} />)}<path d="M-20 1160 H1100 V1420 H-20Z" fill="url(#o-green)" />{Array.from({length: 8}, (_, i) => <B key={i} d={`M-20 ${1240 + i * 36} H1100`} c={(['red', 'yellow', 'green', 'blueL'] as Pig[])[i % 4]} w={24} />)}<G x={330} y={930} s={1.12}><Mill t={t} /></G>
-      <Label x={815} y={570} k={up(t, L[2].start + 1.4)} w={400} h={170} size={150} r={-3}>1945</Label>
+      <Label x={815} y={570} k={up(t, L[2].start + 0.3)} w={400} h={170} size={150} r={-3}>1945</Label>
       {peace > 0 && [0, 1, 2, 3].map((i) => { const u = t - b - i * 0.12; return u > 0 ? <g key={i} transform={`translate(${560 + i * 100 + u * 130} ${1100 - u * 210 - i * 30}) scale(${0.9})`}><B d={`M-46 ${Math.sin(t * 16 + i) * 30} Q-10 -14 0 0 Q10 -14 46 ${Math.sin(t * 16 + i) * 30}`} c="white" w={20} /></g> : null; })}</g>}
     <Painted id="gg" k={w2} x={40} y={300} w={1000} h={1300} rows={6} c="red" tool={2}><BG c="red" floor="umber" y={1330} /><P d="M-20 380 H1100 V430 H-20Z" c="ochre" />
       {[[120, 1180, 210, 260], [70, 940, 170, 210], [960, 1200, 230, 250], [990, 930, 180, 220]].map(([x, y, a, h], i) => <G key={i} x={x} y={y} r={(i % 2) * 6 - 3}><Frame w={a} h={h} t={22} bg={(['blue', 'green', 'brown', 'sky'] as Pig[])[i]} /></G>)}

@@ -21,25 +21,26 @@ def score(mix, tl):
         put(t, click(1100, 0.06), 0.6, pan)
         put(t + 0.02, pop(300, 200, 0.08), 0.3, pan)
 
-    pin(at("canvas", 0.06), 0.3)
+    pin(at("canvas", 0.52), 0.3)
     for i in range(3):
-        put(at("canvas", 0.64) + i * 0.42, whoosh(0.75, 380 + i * 120, 900, peak=0.45), 0.4, -0.4 + i * 0.4)
+        put(at("canvas", 0.0) + i * 0.42, whoosh(0.75, 380 + i * 120, 900, peak=0.45), 0.4, -0.4 + i * 0.4)
     for i in range(9):
-        put(at("canvas", 0.76) + i * 0.09, click(300 + (i % 3) * 90, 0.05), 0.35, 0.3)
-    s = tl["ident"]["start"]
-    put(s - 0.3, whoosh(0.5, 300, 2400, peak=0.7), 0.25)
-    put(s, impact(0.9), 0.4)
-    put(s + 0.12, chime([293.66, 440.0, 587.33], dur=1.2, tau=0.4), 0.16)
-    for name in ("armies", "lorry", "dummy", "pipe", "trick", "zero", "bells"):
+        put(at("canvas", 0.08) + i * 0.09, click(300 + (i % 3) * 90, 0.05), 0.35, 0.3)
+    if tl["ident"].get("card", True):
+        s = tl["ident"]["start"]
+        put(s - 0.3, whoosh(0.5, 300, 2400, peak=0.7), 0.25)
+        put(s, impact(0.9), 0.4)
+        put(s + 0.12, chime([293.66, 440.0, 587.33], dur=1.2, tau=0.4), 0.16)
+    for name in ("desert", "armies", "lorry", "dummy", "pipe", "trick", "zero", "bells"):
         t = line[name]["start"] - 0.44
         put(t, scratch(0.55), 0.55)
         put(t + 0.05, whoosh(0.55, 500, 1500, peak=0.5), 0.3)
     put(line["desert"]["start"], scratch(0.8), 0.4, -0.2)
-    pin(at("desert", 0.1), 0.4)
-    pin(at("desert", 0.22), -0.1)
+    pin(at("desert", 0.03), 0.4)
+    pin(at("desert", 0.12), -0.1)
     for i in range(24):
-        put(at("desert", 0.32) + i * 0.09, blip(92 + i % 2 * 3, 0.13, 0.08), 0.22 * (1 - abs(i - 12) / 14), -0.6 + i * 0.05)
-    put(at("desert", 0.7), scratch(0.9), 0.6, 0.3)
+        put(at("desert", 0.2) + i * 0.09, blip(92 + i % 2 * 3, 0.13, 0.08), 0.22 * (1 - abs(i - 12) / 14), -0.6 + i * 0.05)
+    put(at("desert", 0.6), scratch(0.9), 0.6, 0.3)
     for i in range(22):
         put(line["armies"]["start"] + 0.2 + i * 0.1, click(700 + (i * 37) % 200, 0.04), 0.35, 0.4)
     for i in range(13):

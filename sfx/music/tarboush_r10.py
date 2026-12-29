@@ -7,7 +7,7 @@ OUT = "public/tarboush/r10-music.wav"
 
 def score(m, tl):
     at = play(m, tl, {
-        "canvas": [("suspense", 0), ("comic", 0.72)], "desert": [(("theme", {"maqam": "hijaz", "bpm": 88, "level": 0.8, "drums": "D...T..."}), 0), ("suspense", 0.62)],
+        "canvas": [("comic", 0), ("suspense", 0.4)], "desert": [(("theme", {"maqam": "hijaz", "bpm": 88, "level": 0.8, "drums": "D...T..."}), 0), ("suspense", 0.53)],
         "armies": ("march", {"maqam": "nahawand"}), "lorry": "comic", "dummy": "comic", "pipe": ("theme", {"maqam": "bayati", "bpm": 100, "level": 0.85}),
         "trick": "suspense", "zero": [("suspense", 0), (("chase", {}), 0.72)], "bells": ("march", {"maqam": "nahawand"}), "graves": ("lament", {}),
     }, None)

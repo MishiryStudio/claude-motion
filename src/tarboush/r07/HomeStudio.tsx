@@ -38,12 +38,12 @@ const Villa: React.FC<{lit?: boolean}> = ({lit = true}) => {
   );
 };
 const Home: P = ({t}) => {
-  const o = prog(t, at('home', 0.3), at('home', 0.55), easeInOut), c = prog(t, at('home', 0.42), at('home', 0.64), easeOut), beam = prog(t, at('home', 0.62), at('home', 0.74), easeOut);
+  const o = prog(t, at('home', 0.18), at('home', 0.4), easeInOut), c = prog(t, at('home', 0.26), at('home', 0.46), easeOut), beam = prog(t, at('home', 0.52), at('home', 0.62), easeOut);
   return (
     <g>
       <Palm x={90} y={GROUND} s={1.5} sway={wob(t, 1, 1.2)} /><Palm x={1000} y={GROUND} s={1.2} sway={wob(t, 3, 1.2)} />
       <g transform={`translate(540 ${GROUND - 420 + (1 - c) * 560})`} opacity={clamp01(c * 3)}>
-        {beam > 0 && <path d={`M-150 -8 L${-150 - 620 * beam} ${-8 - 330 * beam} V${-8 + 330 * beam}Z`} fill="#FFF3C8" opacity={0.6 + Math.sin(t * 40) * 0.08} />}
+        {beam > 0 && <path d={`M-150 -8 L${-150 - 620 * beam} ${-8 - 330 * beam} V${-8 + 330 * beam}Z`} fill="#FFF3C8" opacity={(0.6 + Math.sin(t * 40) * 0.08) * (t > at('home', 0.9) ? Math.max(0, Math.sin(t * 34)) * (1 - prog(t, at('home', 0.9), L.home.end)) : 1)} />}
         <CineCam t={t} />
       </g>
       {[-1, 1].map((s) => <g key={s} transform={`translate(${540 + s * o * 215} ${GROUND + wob(t, s, 3)}) rotate(${s * o * 7}) scale(${s * -1} 1)`}><Villa /></g>)}
@@ -97,8 +97,8 @@ const Silent: P = ({t}) => {
 };
 
 const Retry: P = ({t}) => {
-  const bad = at('retry', 0.13), shut = prog(t, at('retry', 0.3), at('retry', 0.42), easeInOut), open = prog(t, at('retry', 0.56), at('retry', 0.68), easeInOut), second = t > at('retry', 0.5);
-  const clap = at('retry', 0.8), op = t < clap ? lerp(0, 34, prog(t, clap - 0.7, clap - 0.12)) : 34 * (1 - prog(t, clap, clap + 0.07));
+  const bad = at('retry', 0.02), shut = prog(t, at('retry', 0.28), at('retry', 0.42), easeInOut), open = prog(t, at('retry', 0.54), at('retry', 0.66), easeInOut), second = t > at('retry', 0.48);
+  const clap = at('retry', 0.76), op = t < clap ? lerp(0, 34, prog(t, clap - 0.7, clap - 0.12)) : 34 * (1 - prog(t, clap, clap + 0.07));
   return (
     <g>
       {!second ? (
@@ -110,7 +110,7 @@ const Retry: P = ({t}) => {
         </g>
       ) : (
         <g>
-          <Enter t={t} a={at('retry', 0.5)} from={[0, 0]} x={330} y={740} s={1.24} flip r={wob(t, 1, 0.7)}><Puppet lady pose={pose(t, [[0, [120, 30, -40, -40]], [clap, [92, 10, -130, -30]]])} /></Enter>
+          <Enter t={t} a={at('retry', 0.48)} from={[0, 0]} x={330} y={740} s={1.24} flip r={wob(t, 1, 0.7)}><Puppet lady pose={pose(t, [[0, [120, 30, -40, -40]], [clap, [92, 10, -130, -30]]])} /></Enter>
           <g transform={`translate(775 ${800 + wob(t, 3, 5)}) scale(1.36)`}><Clapper n="2" open={op} /></g>
           {t > clap && [0, 1, 2, 3, 4, 5].map((i) => { const q = prog(t, clap, clap + 0.45, easeOut), g = -2.6 + i * 0.42; return <path key={i} d={`M${775 + Math.cos(g) * (240 + 60 * q)} ${700 + Math.sin(g) * (170 + 60 * q)}L${775 + Math.cos(g) * (270 + 130 * q)} ${700 + Math.sin(g) * (200 + 130 * q)}`} stroke={K.ruby} strokeWidth={12} strokeLinecap="round" opacity={1 - q * 0.9} />; })}
         </g>
@@ -212,7 +212,7 @@ const Ask: P = ({t}) => {
 type T = [string, string, string, number, number, number?];
 const TITLES: T[] = [
   ['home', 'بيتٌ صار استوديو', 'Home Studio', -1, 1.02, 124], ['fame', 'عزيزة أمير', 'Aziza Amir', 0.66, 1, 150], ['producer', 'المنتجة والبطلة', 'Producer and Star', 0.03, 1, 128],
-  ['silent', 'السينما الصامتة', 'Silent Film', 0.03, 1, 128], ['retry', 'المحاولة الثانية', 'Take Two', 0.62, 1, 132], ['directors', 'مخرجان لفيلم واحد', 'Orfi and Rosti', 0.56, 1, 108],
+  ['silent', 'السينما الصامتة', 'Silent Film', 0.03, 1, 128], ['retry', 'المحاولة الثانية', 'Take Two', 0.54, 1, 132], ['directors', 'مخرجان لفيلم واحد', 'Orfi and Rosti', 0.56, 1, 108],
   ['premiere', '«ليلى»، القاهرة 1927', 'Laila', 0.03, 0.62, 104], ['days', '41 يومًا فقط', '41 Days', 0.03, 1, 136], ['early', 'من أوائل الأفلام الروائية المصرية', 'Early Egyptian Feature Film', 0.03, 1, 70], ['ask', 'فيلمك الأول؟', 'Your First Film?', 0.05, 3, 136],
 ];
 const SCENES: [string, P][] = [['home', Home], ['fame', Fame], ['producer', Producer], ['silent', Silent], ['retry', Retry], ['directors', Directors], ['premiere', Premiere], ['days', Days], ['early', Early], ['ask', Ask]];
@@ -222,7 +222,7 @@ export const HomeStudio: React.FC = () => {
   useSeasonFonts('700 80px "Reem Kufi"');
   const starts = SCENES.map(([id], i) => (i === 0 ? -1 : i === 1 ? tl.ident.start + 0.6 : L[id].start - 0.1)), cur = starts.reduce((k, s, i) => (t >= s ? i : k), 0), Sc = SCENES[cur][1];
   // the lamp dips for a moment while the puppeteer changes figures
-  const dip = Math.max(...starts.slice(2).map((s) => 1 - Math.min(1, Math.abs(t - s) / 0.2)), 0), flick = 0.035 * (rand(Math.floor(f / 2)) - 0.5) + 0.02 * Math.sin(t * 9);
+  const dip = Math.max(...starts.slice(1).map((s) => 1 - Math.min(1, Math.abs(t - s) / 0.2)), 0), flick = 0.035 * (rand(Math.floor(f / 2)) - 0.5) + 0.02 * Math.sin(t * 9);
   return (
     <AbsoluteFill style={{background: '#1C0C07'}}>
       <Img src={staticFile('tarboush/cloth.png')} style={{position: 'absolute', width: W, height: H, transform: `scale(${1.02 + 0.004 * Math.sin(t * 1.4)})`}} />

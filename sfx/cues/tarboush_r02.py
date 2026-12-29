@@ -40,10 +40,11 @@ def score(mix, tl):
     put(at("hook", 0.52), whoosh(0.4, 2200, 500, peak=0.6), 0.16)
     put(at("hook", 0.69), pop(300, 120), 0.35)
 
-    s = tl["ident"]["start"]
-    put(s - 0.3, whoosh(0.5, 300, 2400, peak=0.7), 0.25)
-    put(s, impact(0.9), 0.4)
-    put(s + 0.12, chime([293.66, 440.0, 587.33], dur=1.2, tau=0.4), 0.16)
+    if tl["ident"].get("card", True):
+        s = tl["ident"]["start"]
+        put(s - 0.3, whoosh(0.5, 300, 2400, peak=0.7), 0.25)
+        put(s, impact(0.9), 0.4)
+        put(s + 0.12, chime([293.66, 440.0, 587.33], dur=1.2, tau=0.4), 0.16)
 
     ids = [l["id"] for l in tl["lines"]]
     for i, name in enumerate(ids[1:]):

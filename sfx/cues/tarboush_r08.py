@@ -27,15 +27,16 @@ def score(mix, tl):
     put(at("reject", 0.66), scratch(0.3), 1.0, -0.2)
     put(at("reject", 0.73), scratch(0.3), 1.0, 0.2)
     put(at("reject", 0.82), impact(0.8), 0.45)
-    s = tl["ident"]["start"]
-    put(s - 0.3, whoosh(0.5, 300, 2400, peak=0.7), 0.25)
-    put(s, impact(0.9), 0.35)
-    put(s + 0.12, chime([293.66, 440.0, 587.33], dur=1.2, tau=0.4), 0.12)
+    if tl["ident"].get("card", True):
+        s = tl["ident"]["start"]
+        put(s - 0.3, whoosh(0.5, 300, 2400, peak=0.7), 0.25)
+        put(s, impact(0.9), 0.35)
+        put(s + 0.12, chime([293.66, 440.0, 587.33], dur=1.2, tau=0.4), 0.12)
     for name in ("vienna", "hidden", "again", "poor", "copy", "buyer"):
         gate(line[name]["start"] - 0.1, 0.8)
     put(line["vienna"]["start"], scratch(1.6), 0.45)
-    put(at("vienna", 0.3), scratch(0.8), 0.35, -0.4)
-    put(at("vienna", 0.56), scratch(0.8), 0.45)
+    put(at("vienna", 0.2), scratch(0.8), 0.35, -0.4)
+    put(at("vienna", 0.38), scratch(0.8), 0.45)
     put(line["hidden"]["start"], scratch(1.4), 0.4)
     put(at("hidden", 0.24), scratch(0.4), 0.7, 0.4)
     put(at("hidden", 0.46), scratch(0.25), 0.9)

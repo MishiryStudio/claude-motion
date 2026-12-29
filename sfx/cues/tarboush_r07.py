@@ -46,14 +46,15 @@ def score(mix, tl):
             put(t0 + i / 14, click(1500 + (i % 2) * 500, 0.03), gain, pan)
 
     phrase(0.05)
-    put(at("home", 0.3), whoosh(1.2, 220, 520, peak=0.6), 0.4)
-    put(at("home", 0.55), tap(210), 0.8)
-    crank(at("home", 0.6), 1.6, 0.35)
-    s = tl["ident"]["start"]
-    put(s - 0.3, whoosh(0.5, 300, 2400, peak=0.7), 0.25)
-    put(s, impact(0.9), 0.4)
-    put(s + 0.12, chime([293.66, 440.0, 587.33], dur=1.2, tau=0.4), 0.16)
-    for name in ("producer", "silent", "retry", "directors", "premiere", "days", "early", "ask"):
+    put(at("home", 0.18), whoosh(1.2, 220, 520, peak=0.6), 0.4)
+    put(at("home", 0.4), tap(210), 0.8)
+    crank(at("home", 0.5), 1.6, 0.35)
+    if tl["ident"].get("card", True):
+        s = tl["ident"]["start"]
+        put(s - 0.3, whoosh(0.5, 300, 2400, peak=0.7), 0.25)
+        put(s, impact(0.9), 0.4)
+        put(s + 0.12, chime([293.66, 440.0, 587.33], dur=1.2, tau=0.4), 0.16)
+    for name in ("fame", "producer", "silent", "retry", "directors", "premiere", "days", "early", "ask"):
         put(line[name]["start"] - 0.1, tap(260), 0.7, -0.2)
         put(line[name]["start"] + 0.06, tap(330), 0.5, 0.2)
     put(line["fame"]["start"], tap(260), 0.7, -0.2)
@@ -67,13 +68,13 @@ def score(mix, tl):
     for i, k in enumerate((0.3, 0.46, 0.62, 0.78)):
         put(at("silent", k), dum(), 0.7)
         put(at("silent", k) + 0.12, tek(), 0.4, 0.3 - i * 0.15)
-    put(at("retry", 0.13), dum(70, 0.6), 0.9)
-    crank(at("retry", 0.15), 0.9, 0.25, 0.3)
-    put(at("retry", 0.3), whoosh(0.95, 260, 900, peak=0.7), 0.5)
+    put(at("retry", 0.02), dum(70, 0.6), 0.9)
+    crank(at("retry", 0.04), 0.9, 0.25, 0.3)
+    put(at("retry", 0.28), whoosh(0.95, 260, 900, peak=0.7), 0.5)
     put(at("retry", 0.42), tap(150), 0.8)
-    put(at("retry", 0.56), whoosh(0.95, 900, 260, peak=0.4), 0.45)
-    put(at("retry", 0.8), click(700, 0.1), 1.0, 0.3)
-    put(at("retry", 0.8), tap(520), 1.0, 0.3)
+    put(at("retry", 0.54), whoosh(0.95, 900, 260, peak=0.4), 0.45)
+    put(at("retry", 0.76), click(700, 0.1), 1.0, 0.3)
+    put(at("retry", 0.76), tap(520), 1.0, 0.3)
     for i, k in enumerate((0.05, 0.18, 0.3)):
         put(at("directors", k), dum(96 + i * 14), 0.7)
         put(at("directors", k) + 0.14, tek(), 0.4)

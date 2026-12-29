@@ -149,7 +149,7 @@ const Scene: React.FC<{n: number; t: number}> = ({n, t}) => {
 };
 /** The leaf that carries one spread away: it swings over the fold, left to right as an Arabic book opens. */
 const Leaf: React.FC<{t: number}> = ({t}) => {
-  const i = IN.findIndex((s, j) => j > 1 && t > s - 0.24 && t < s + 0.3); if (i < 0) return null;
+  const i = IN.findIndex((s, j) => j > 0 && t > s - 0.24 && t < s + 0.3); if (i < 0) return null;
   const u = prog(t, IN[i] - 0.24, IN[i] + 0.3, easeInOut), a = Math.PI * (1 - u), c = Math.cos(a), h = Math.sin(a) * 300, X = (r: number) => 540 + c * r;
   return <path d={`M540 1000 Q${(540 + X(424)) / 2} ${985 - h * 0.7} ${X(424)} ${994 - h} L${X(510)} ${1398 - h * 1.35} Q${(540 + X(510)) / 2} ${1375 - h * 0.6} 540 1402Z`} fill={c < 0 ? K.page : K.edge} stroke={K.stone} strokeWidth={4} />;
 };

@@ -70,7 +70,7 @@ const Reject: P = ({t, j}) => {
   );
 };
 const Vienna: P = ({t, j}) => {
-  const m = at('vienna', 0.56), a = (k0: number, k1: number) => prog(t, lerp(L.vienna.start - 0.1, m, k0), lerp(L.vienna.start - 0.1, m, k1), easeInOut);
+  const m = at('vienna', 0.38), a = (k0: number, k1: number) => prog(t, lerp(L.vienna.start - 0.1, m, k0), lerp(L.vienna.start - 0.1, m, k1), easeInOut);
   if (t < m) {
     return (
       <g>

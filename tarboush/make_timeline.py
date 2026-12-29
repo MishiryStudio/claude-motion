@@ -7,7 +7,15 @@ picture, captions and effects follow.
 import json
 import sys
 
-FPS, WPS, IDENT, GAP, TAIL = 30, 2.12, 1.5, 0.28, 2.2
+FPS, WPS, GAP, TAIL = 30, 2.12, 0.28, 2.2
+
+
+def no_card(t):
+    """The season card is off since 29 Dec 2026: viewers left on it. The scenes still read ident as their first cut,
+    0.6 s after its start, so it is set to cut just before line 2, at t."""
+    return {"start": round(t - 0.74, 2), "end": round(t, 2), "card": False}
+
+
 IDS = {
     "1": "hook ankara law accounts honor piastre money factory contrast ask",
     "2": "hook cairo baron week raymonde crowd km days licence now",
@@ -31,8 +39,8 @@ if __name__ == "__main__":
             lines.append({"id": name, "start": round(t, 2), "end": round(t + dur, 2), "text": text})
             t += dur + GAP
             if name == ids[0]:
-                ident = {"start": round(t, 2), "end": round(t + IDENT, 2)}
-                t += IDENT + 0.1
+                t += 0.12
+                ident = no_card(t)
         out = {"fps": FPS, "duration": round(t + TAIL, 2), "ident": ident, "lines": lines}
         json.dump(out, open(f"tarboush/r{int(reel):02d}.json", "w"), ensure_ascii=False, indent=1)
         print(reel, out["duration"], [(l["id"], l["start"], l["end"]) for l in lines], ident)
