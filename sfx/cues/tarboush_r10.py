@@ -2,6 +2,7 @@
 
     python3 -m sfx sfx/cues/tarboush_r10.py
 """
+from sfx.lines import line_at
 from sfx.synth import blip, chime, click, impact, pop, scratch, whoosh
 
 TIMELINE = "tarboush/r10.json"
@@ -14,7 +15,7 @@ def score(mix, tl):
     line = {l["id"]: l for l in tl["lines"]}
 
     def at(name, k):
-        return line[name]["start"] + (line[name]["end"] - line[name]["start"]) * k
+        return line_at(line[name], k)
 
     def pin(t, pan=0.0):
         put(t, click(1100, 0.06), 0.6, pan)

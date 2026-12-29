@@ -19,18 +19,20 @@ IDS = {
     "9": "week cities banned satire dictator dual laugh regret limits",
     "10": "canvas desert armies lorry dummy pipe trick zero bells graves",
 }
-scripts = json.load(open("tarboush/scripts.json"))
-for reel in sys.argv[1:]:
-    t, lines, ident = 0.15, [], None
-    ids = IDS[reel].split()
-    assert len(ids) == len(scripts[reel])
-    for name, text in zip(ids, scripts[reel]):
-        dur = len(text.split()) / WPS
-        lines.append({"id": name, "start": round(t, 2), "end": round(t + dur, 2), "text": text})
-        t += dur + GAP
-        if name == ids[0]:
-            ident = {"start": round(t, 2), "end": round(t + IDENT, 2)}
-            t += IDENT + 0.1
-    out = {"fps": FPS, "duration": round(t + TAIL, 2), "ident": ident, "lines": lines}
-    json.dump(out, open(f"tarboush/r{int(reel):02d}.json", "w"), ensure_ascii=False, indent=1)
-    print(reel, out["duration"], [(l["id"], l["start"], l["end"]) for l in lines], ident)
+
+if __name__ == "__main__":
+    scripts = json.load(open("tarboush/scripts.json"))
+    for reel in sys.argv[1:]:
+        t, lines, ident = 0.15, [], None
+        ids = IDS[reel].split()
+        assert len(ids) == len(scripts[reel])
+        for name, text in zip(ids, scripts[reel]):
+            dur = len(text.split()) / WPS
+            lines.append({"id": name, "start": round(t, 2), "end": round(t + dur, 2), "text": text})
+            t += dur + GAP
+            if name == ids[0]:
+                ident = {"start": round(t, 2), "end": round(t + IDENT, 2)}
+                t += IDENT + 0.1
+        out = {"fps": FPS, "duration": round(t + TAIL, 2), "ident": ident, "lines": lines}
+        json.dump(out, open(f"tarboush/r{int(reel):02d}.json", "w"), ensure_ascii=False, indent=1)
+        print(reel, out["duration"], [(l["id"], l["start"], l["end"]) for l in lines], ident)

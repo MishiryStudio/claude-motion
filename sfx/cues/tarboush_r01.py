@@ -2,6 +2,7 @@
 
     python3 -m sfx sfx/cues/tarboush_r01.py
 """
+from sfx.lines import line_at
 from sfx.synth import blip, chime, click, impact, pop, scratch, whoosh
 
 TIMELINE = "tarboush/r01.json"
@@ -15,7 +16,7 @@ def score(mix, tl):
     line = {l["id"]: l for l in tl["lines"]}
 
     def at(name, k):
-        return line[name]["start"] + (line[name]["end"] - line[name]["start"]) * k
+        return line_at(line[name], k)
 
     def snip(t, pan=0.0, g=0.7):
         put(t, whoosh(0.12, 3200, 5200, peak=0.7), 0.25 * g, pan)

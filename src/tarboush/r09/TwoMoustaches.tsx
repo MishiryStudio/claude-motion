@@ -2,7 +2,7 @@ import React from 'react';
 import {AbsoluteFill, Img, staticFile, useCurrentFrame} from 'remotion';
 import tl from '../../../tarboush/r09.json';
 import {band, clamp01, easeInOut, easeOut, lerp, prog, rand, sp} from '../../lib';
-import {Captions, Ident, SeasonGrain, SF, Title, useSeasonFonts} from '../kit';
+import {Captions, Ident, SeasonGrain, SF, Title, useSeasonFonts, lineAt} from '../kit';
 import '@fontsource/baloo-bhaijaan-2/arabic-800.css';
 import '@fontsource/baloo-bhaijaan-2/latin-800.css';
 
@@ -11,7 +11,7 @@ import '@fontsource/baloo-bhaijaan-2/latin-800.css';
 export const R09 = tl;
 const FPS = tl.fps, W = 1080, H = 1920, FONT = '"Baloo Bhaijaan 2", sans-serif';
 const L = Object.fromEntries(tl.lines.map((l) => [l.id, l])) as Record<string, (typeof tl.lines)[number]>;
-const at = (id: string, k: number) => lerp(L[id].start, L[id].end, k);
+const at = (id: string, k: number) => lineAt(L[id], k);
 const K = {paper: '#F0EADE', a: '#1596A6', b: '#F0683C', dark: '#2A2340'};
 const pop = (t: number, a: number) => sp(t * FPS, a, {damping: 11, stiffness: 210, mass: 0.7}, FPS);
 /** Each scene hands back three plates: teal, orange, and the dark key plate. */

@@ -2,6 +2,7 @@
 
     python3 -m sfx sfx/cues/tarboush_r08.py
 """
+from sfx.lines import line_at
 from sfx.synth import chime, click, impact, scratch, whoosh
 
 TIMELINE = "tarboush/r08.json"
@@ -14,7 +15,7 @@ def score(mix, tl):
     line = {l["id"]: l for l in tl["lines"]}
 
     def at(name, k):
-        return line[name]["start"] + (line[name]["end"] - line[name]["start"]) * k
+        return line_at(line[name], k)
 
     def gate(t0, dur, gain=0.16):
         """Projector claw, for a second or so at the head of a section."""

@@ -2,6 +2,7 @@
 
     python3 -m sfx sfx/cues/tarboush_r03.py
 """
+from sfx.lines import line_at
 from sfx.synth import blip, chime, click, impact, pop, scratch, whoosh
 
 TIMELINE = "tarboush/r03.json"
@@ -14,7 +15,7 @@ def score(mix, tl):
     line = {l["id"]: l for l in tl["lines"]}
 
     def at(name, k):
-        return line[name]["start"] + (line[name]["end"] - line[name]["start"]) * k
+        return line_at(line[name], k)
 
     put(0, scratch(1.9), 0.5, 0.1)
     put(at("hook", 0.48), scratch(0.14), 0.6, -0.3)

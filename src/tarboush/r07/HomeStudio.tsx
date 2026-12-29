@@ -2,7 +2,7 @@ import React from 'react';
 import {AbsoluteFill, Img, staticFile, useCurrentFrame} from 'remotion';
 import tl from '../../../tarboush/r07.json';
 import {band, clamp01, easeIn, easeInOut, easeOut, lerp, prog, rand, sp} from '../../lib';
-import {Captions, Ident, SeasonGrain, SF, Title, useSeasonFonts} from '../kit';
+import {Captions, Ident, SeasonGrain, SF, Title, useSeasonFonts, lineAt} from '../kit';
 import {CineCam, Clapper, Curtain, Holes, K, KUFI, Mega, Minaret, Palm, Pose, Puppet, Rod, Stars, Word} from './art';
 import '@fontsource/reem-kufi/arabic-700.css';
 import '@fontsource/reem-kufi/latin-700.css';
@@ -10,7 +10,7 @@ import '@fontsource/reem-kufi/latin-700.css';
 export const R07 = tl;
 const FPS = tl.fps, W = 1080, H = 1920, GROUND = 1392;
 const L = Object.fromEntries(tl.lines.map((l) => [l.id, l])) as Record<string, (typeof tl.lines)[number]>;
-const at = (id: string, k: number) => lerp(L[id].start, L[id].end, k);
+const at = (id: string, k: number) => lineAt(L[id], k);
 const pop = (t: number, a: number) => sp(t * FPS, a, {damping: 12, stiffness: 190, mass: 0.7}, FPS);
 /** Hand-held wobble: nothing on a rod is ever quite still. */
 const wob = (t: number, s: number, a = 1) => Math.sin(t * 2.1 + s * 2) * a + Math.sin(t * 3.7 + s) * a * 0.4;

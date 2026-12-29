@@ -4,6 +4,7 @@
 """
 import numpy as np
 
+from sfx.lines import line_at
 from sfx.synth import SR, chime, click, impact, pop, whoosh
 
 TIMELINE = "tarboush/r07.json"
@@ -34,7 +35,7 @@ def score(mix, tl):
     line = {l["id"]: l for l in tl["lines"]}
 
     def at(name, k):
-        return line[name]["start"] + (line[name]["end"] - line[name]["start"]) * k
+        return line_at(line[name], k)
 
     def phrase(t0, gain=0.6):
         for d, hit in ((0, "d"), (0.18, "t"), (0.36, "t"), (0.54, "d"), (0.72, "t")):
