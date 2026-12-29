@@ -1,0 +1,199 @@
+{
+ "fps": 30,
+ "duration": 65.4,
+ "ident": {
+  "start": 5.81,
+  "end": 7.21
+ },
+ "lines": [
+  {
+   "id": "hook0",
+   "scene": "hook",
+   "start": 0.25,
+   "end": 2.1,
+   "text": "نابليون خسر شطرنج..."
+  },
+  {
+   "id": "hook1",
+   "scene": "hook",
+   "start": 2.4,
+   "end": 3.33,
+   "text": "قدام مكنة!"
+  },
+  {
+   "id": "hook2",
+   "scene": "hook",
+   "start": 3.63,
+   "end": 5.66,
+   "text": "سنة ألف وتمنمية وتسعة!"
+  },
+  {
+   "id": "inventor3",
+   "scene": "inventor",
+   "start": 7.66,
+   "end": 9.51,
+   "text": "المكنة عملها المخترع"
+  },
+  {
+   "id": "inventor4",
+   "scene": "inventor",
+   "start": 9.81,
+   "end": 11.66,
+   "text": "فولفجانج فون كمبلين،"
+  },
+  {
+   "id": "inventor5",
+   "scene": "inventor",
+   "start": 11.96,
+   "end": 15.48,
+   "text": "وظهرت في فيينا سنة ألف وسبعمية وسبعين."
+  },
+  {
+   "id": "turk6",
+   "scene": "turk",
+   "start": 16.06,
+   "end": 17.45,
+   "text": "تمثال لابس عمة،"
+  },
+  {
+   "id": "turk7",
+   "scene": "turk",
+   "start": 17.75,
+   "end": 19.14,
+   "text": "قاعد ورا صندوق،"
+  },
+  {
+   "id": "turk8",
+   "scene": "turk",
+   "start": 19.44,
+   "end": 21.2,
+   "text": "وبيحرك القطع بإيده."
+  },
+  {
+   "id": "doors9",
+   "scene": "doors",
+   "start": 21.78,
+   "end": 22.98,
+   "text": "وقبل كل لعبة،"
+  },
+  {
+   "id": "doors10",
+   "scene": "doors",
+   "start": 23.28,
+   "end": 25.23,
+   "text": "يفتحوا الصندوق للناس:"
+  },
+  {
+   "id": "doors11",
+   "scene": "doors",
+   "start": 25.53,
+   "end": 26.82,
+   "text": "تروس وعجل وبس."
+  },
+  {
+   "id": "cheat12",
+   "scene": "cheat",
+   "start": 27.4,
+   "end": 29.9,
+   "text": "نابليون حاول يغش بحركة غلط."
+  },
+  {
+   "id": "cheat13",
+   "scene": "cheat",
+   "start": 30.2,
+   "end": 32.52,
+   "text": "ويتقال إن المكنة في الآخر"
+  },
+  {
+   "id": "cheat14",
+   "scene": "cheat",
+   "start": 32.82,
+   "end": 35.04,
+   "text": "طيرت القطع كلها بدراعها!"
+  },
+  {
+   "id": "secret15",
+   "scene": "secret",
+   "start": 35.62,
+   "end": 36.17,
+   "text": "السر؟"
+  },
+  {
+   "id": "secret16",
+   "scene": "secret",
+   "start": 36.47,
+   "end": 37.67,
+   "text": "التروس ديكور."
+  },
+  {
+   "id": "secret17",
+   "scene": "secret",
+   "start": 37.97,
+   "end": 39.36,
+   "text": "وجوه الصندوق..."
+  },
+  {
+   "id": "secret18",
+   "scene": "secret",
+   "start": 39.66,
+   "end": 41.33,
+   "text": "لاعيب شطرنج محترف!"
+  },
+  {
+   "id": "how19",
+   "scene": "how",
+   "start": 41.91,
+   "end": 43.95,
+   "text": "قاعد على كرسي بيتزحلق،"
+  },
+  {
+   "id": "how20",
+   "scene": "how",
+   "start": 44.25,
+   "end": 45.45,
+   "text": "على نور شمعة،"
+  },
+  {
+   "id": "how21",
+   "scene": "how",
+   "start": 45.75,
+   "end": 48.07,
+   "text": "وبيتابع اللعب بالمغناطيس."
+  },
+  {
+   "id": "tour22",
+   "scene": "tour",
+   "start": 48.65,
+   "end": 52.07,
+   "text": "الخدعة لفت العالم أكتر من تمانين سنة،"
+  },
+  {
+   "id": "tour23",
+   "scene": "tour",
+   "start": 52.37,
+   "end": 54.22,
+   "text": "لحد ما المكنة اتحرقت"
+  },
+  {
+   "id": "tour24",
+   "scene": "tour",
+   "start": 54.52,
+   "end": 57.21,
+   "text": "سنة ألف وتمنمية أربعة وخمسين."
+  },
+  {
+   "id": "today25",
+   "scene": "today",
+   "start": 57.79,
+   "end": 60.2,
+   "text": "النهارده بنكلم مكن كل يوم."
+  },
+  {
+   "id": "ask26",
+   "scene": "ask",
+   "start": 60.78,
+   "end": 63.0,
+   "text": "عمرك شكيت إن فيه حد جوه؟"
+  }
+ ]
+}
