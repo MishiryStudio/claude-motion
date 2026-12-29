@@ -1,0 +1,164 @@
+{
+ "fps": 30,
+ "duration": 63.72,
+ "ident": {
+  "start": 4.4,
+  "end": 5.8
+ },
+ "lines": [
+  {
+   "id": "hook0",
+   "scene": "hook",
+   "start": 0.25,
+   "end": 2.66,
+   "text": "بلد كاملة عاملتها أميرة..."
+  },
+  {
+   "id": "hook1",
+   "scene": "hook",
+   "start": 2.96,
+   "end": 4.25,
+   "text": "وهي بنت جزمجي!"
+  },
+  {
+   "id": "arrive2",
+   "scene": "arrive",
+   "start": 6.25,
+   "end": 10.51,
+   "text": "إنجلترا، تلاتة أبريل سنة ألف وتمنمية وسبعتاشر."
+  },
+  {
+   "id": "arrive3",
+   "scene": "arrive",
+   "start": 10.81,
+   "end": 14.05,
+   "text": "بنت غريبة ظهرت في قرية جنب بريستول،"
+  },
+  {
+   "id": "arrive4",
+   "scene": "arrive",
+   "start": 14.35,
+   "end": 16.48,
+   "text": "بتتكلم لغة محدش فاهمها."
+  },
+  {
+   "id": "sailor5",
+   "scene": "sailor",
+   "start": 17.06,
+   "end": 20.12,
+   "text": "جه بحار برتغالي وقال: أنا فاهمها!"
+  },
+  {
+   "id": "sailor6",
+   "scene": "sailor",
+   "start": 20.42,
+   "end": 23.66,
+   "text": "دي الأميرة كارابو، من جزيرة جافاسو!"
+  },
+  {
+   "id": "pirates7",
+   "scene": "pirates",
+   "start": 24.24,
+   "end": 26.37,
+   "text": "قال إن القراصنة خطفوها،"
+  },
+  {
+   "id": "pirates8",
+   "scene": "pirates",
+   "start": 26.67,
+   "end": 29.17,
+   "text": "ونطت من المركب، وعامت للشط."
+  },
+  {
+   "id": "fake9",
+   "scene": "fake",
+   "start": 29.75,
+   "end": 31.41,
+   "text": "الجزيرة مش موجودة."
+  },
+  {
+   "id": "fake10",
+   "scene": "fake",
+   "start": 31.71,
+   "end": 32.36,
+   "text": "واللغة؟"
+  },
+  {
+   "id": "fake11",
+   "scene": "fake",
+   "start": 32.66,
+   "end": 34.14,
+   "text": "هي اللي مألفاها!"
+  },
+  {
+   "id": "fame12",
+   "scene": "fame",
+   "start": 34.72,
+   "end": 38.33,
+   "text": "بس الأكابر صدقوا، والجرايد كتبت عنها..."
+  },
+  {
+   "id": "fame13",
+   "scene": "fame",
+   "start": 38.63,
+   "end": 40.21,
+   "text": "وهنا كانت الغلطة."
+  },
+  {
+   "id": "caught14",
+   "scene": "caught",
+   "start": 40.79,
+   "end": 43.66,
+   "text": "صاحبة بنسيون قرت الجرنال وقالت:"
+  },
+  {
+   "id": "caught15",
+   "scene": "caught",
+   "start": 43.96,
+   "end": 45.72,
+   "text": "دي ماري! كانت عندي!"
+  },
+  {
+   "id": "forgive16",
+   "scene": "forgive",
+   "start": 46.3,
+   "end": 47.41,
+   "text": "ماري اعترفت."
+  },
+  {
+   "id": "forgive17",
+   "scene": "forgive",
+   "start": 47.71,
+   "end": 49.93,
+   "text": "والست اللي كانت مضيفاها؟"
+  },
+  {
+   "id": "forgive18",
+   "scene": "forgive",
+   "start": 50.23,
+   "end": 52.45,
+   "text": "سامحتها، وسفرتها أمريكا!"
+  },
+  {
+   "id": "leech19",
+   "scene": "leech",
+   "start": 53.03,
+   "end": 54.42,
+   "text": "وبعد سنين رجعت،"
+  },
+  {
+   "id": "leech20",
+   "scene": "leech",
+   "start": 54.72,
+   "end": 57.59,
+   "text": "واشتغلت بتبيع علق طبي للمستشفى."
+  },
+  {
+   "id": "ask21",
+   "scene": "ask",
+   "start": 58.17,
+   "end": 61.32,
+   "text": "لو هتألف بلد من خيالك، تسميها إيه؟"
+  }
+ ]
+}
