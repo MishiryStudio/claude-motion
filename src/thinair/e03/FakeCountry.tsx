@@ -42,7 +42,7 @@ const Hook: S = ({t}) => {
   );
 };
 const London: S = ({t}) => {
-  const a = IN[1], k = prog(t, a, a + 1.6, lin), m = up(t, L[4].start - 0.5), cr = L[5].start + 0.25, c = up(t, cr), out = prog(t, L[6].start - 0.2, L[6].start + 0.3, easeIn);
+  const a = IN[1], k = prog(t, a, a + 1.6, lin), m = up(t, L[3].start + 0.1), cr = L[5].start + 0.25, c = up(t, cr), out = prog(t, L[6].start - 0.2, L[6].start + 0.3, easeIn);
   return (
     <g opacity={1 - out}>
       <g transform="translate(0 60)"><D d="M60 1080 V900 H150 V840 L176 790 L202 840 V1080 M830 1080 V880 H900 V820 H960 V1080 M900 820 L930 720 L960 820" k={k * 1.6} fill={V.land} />
@@ -51,7 +51,7 @@ const London: S = ({t}) => {
         <g opacity={k}><Waves y={1120} t={t} n={7} sp={0.6} /></g></g>
       <G x={540} y={1400 + (1 - clamp01(m)) * 700} s={1.12}><Man who="mac" mood={c > 0.2 ? 'sly' : 'smile'} look={c > 0.2 ? 0 : 0.6} talk={say(t, 4) || say(t, 5)} blink={blink(t)} l={[-150, -250]} r={c > 0.2 ? [64, -300] : [160, -330 + Math.sin(t * 7) * 16]} tilt={Math.sin(t * 2) * 1.4} />
         {t > cr - 0.45 && <g transform={`translate(0 ${lerp(-1000, -668, prog(t, cr - 0.45, cr, easeIn))}) rotate(${Math.sin((t - cr) * 16) * 9 * Math.exp(-Math.max(0, t - cr) * 4)}) scale(0.92)`}><Crown /></g>}</G>
-      <Ribbon x={540} y={1310} k={m > 0.5 && c <= 0 ? up(t, L[4].start + 0.3) : 0} w={620} ar="جريجور ماكجريجور" en="Gregor MacGregor" size={64} />
+      <Ribbon x={540} y={1310} k={m > 0.5 && c <= 0 ? up(t, L[3].start + 0.6) : 0} w={620} ar="جريجور ماكجريجور" en="Gregor MacGregor" size={64} />
       <Ribbon x={540} y={1310} k={c} w={560} ar="أمير بويايس" en="Cazique of Poyais" size={70} c="#F3D9A0" />
     </g>
   );

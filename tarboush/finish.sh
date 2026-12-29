@@ -10,8 +10,15 @@ nn=$(printf 'r%02d' "$1"); id="Tarboush${nn^^}"; scale=${2:-1}; out=out/tarboush
 mkdir -p "$out"
 if [ "${RENDER:-1}" = 1 ]; then
   python3 -m sfx "sfx/cues/tarboush_$nn.py" > "$out/$nn-sfx.log" & sfx=$!
-  npx remotion render "$id" "$out/$nn-silent.mp4" --scale="$scale" --crf=18 --log=error
-  wait $sfx
+  # four browsers side by side, each on its own quarter: about twice as fast as one with more tabs
+  b=$(mktemp -d "/tmp/$nn-XXXX"); n=$(python3 -c "import json; d=json.load(open('tarboush/$nn.json')); print(round(d['duration'] * d['fps']))"); pids=()
+  npx remotion bundle src/index.ts --out-dir "$b/site" --log=error > /dev/null
+  for i in 0 1 2 3; do
+    npx remotion render "$b/site" "$id" "$b/$i.mp4" --frames="$((n * i / 4))-$((n * (i + 1) / 4 - 1))" --concurrency=1 --scale="$scale" --crf=18 --muted --log=error & pids+=($!)
+    echo "file '$b/$i.mp4'" >> "$b/list"
+  done
+  for p in "${pids[@]}" $sfx; do wait "$p"; done
+  ffmpeg -v error -y -f concat -safe 0 -i "$b/list" -c copy "$out/$nn-silent.mp4"; rm -r "$b"
 fi
 # effects sit 9 dB down and duck under the voice; then two-pass loudness to -14 LUFS
 voice="[1:a]acompressor=threshold=-24dB:ratio=2.5:attack=8:release=140:makeup=2,loudnorm=I=-16:TP=-2:LRA=9,aresample=48000"

@@ -52,8 +52,8 @@ def score(mix, tl):
     # London: the engraving draws itself, he pops up, the crown lands
     for i in range(5):
         put(tl["ident"]["end"] + 0.35 + i * 0.28, scratch(0.24), 0.26, i * 0.2 - 0.4)
-    put(s(4) - 0.45, whoosh(0.35, 250, 900), 0.35)
-    put(s(4) + 0.32, pop(260, 480), 0.35)
+    put(s(3) + 0.15, whoosh(0.35, 250, 900), 0.35)
+    put(s(3) + 0.62, pop(260, 480), 0.35)
     c = s(5) + 0.25
     put(c, chime([1046.5, 1568, 2093], dur=0.9, tau=0.28), 0.35)
     put(c, click(700, 0.06), 0.5)
