@@ -19,6 +19,7 @@ import {BridgeForSale, E05} from './thinair/e05/BridgeForSale';
 import {Forger, E06} from './thinair/e06/Forger';
 import {Heiress, E07} from './thinair/e07/Heiress';
 import {Skyscraper, E08} from './thinair/e08/Skyscraper';
+import {Princess, E09} from './thinair/e09/Princess';
 import {CanvasArmy, R10} from './tarboush/r10/CanvasArmy';
 
 export const Root: React.FC = () => (
@@ -164,6 +165,14 @@ export const Root: React.FC = () => (
       component={Skyscraper}
       durationInFrames={Math.round(E08.duration * E08.fps)}
       fps={E08.fps}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="ThinAirE09"
+      component={Princess}
+      durationInFrames={Math.round(E09.duration * E09.fps)}
+      fps={E09.fps}
       width={1080}
       height={1920}
     />
