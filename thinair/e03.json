@@ -1,0 +1,199 @@
+{
+ "fps": 30,
+ "duration": 65.59,
+ "ident": {
+  "start": 5.44,
+  "end": 6.84
+ },
+ "lines": [
+  {
+   "id": "hook0",
+   "scene": "hook",
+   "start": 0.25,
+   "end": 2.47,
+   "text": "ناس باعت كل اللي حيلتها،"
+  },
+  {
+   "id": "hook1",
+   "scene": "hook",
+   "start": 2.77,
+   "end": 4.07,
+   "text": "وسافرت لبلد..."
+  },
+  {
+   "id": "hook2",
+   "scene": "hook",
+   "start": 4.37,
+   "end": 5.29,
+   "text": "مش موجودة!"
+  },
+  {
+   "id": "london3",
+   "scene": "london",
+   "start": 7.29,
+   "end": 10.53,
+   "text": "لندن، سنة ألف وتمنمية اتنين وعشرين."
+  },
+  {
+   "id": "london4",
+   "scene": "london",
+   "start": 10.83,
+   "end": 12.87,
+   "text": "جريجور ماكجريجور بيقول"
+  },
+  {
+   "id": "london5",
+   "scene": "london",
+   "start": 13.17,
+   "end": 15.58,
+   "text": "إنه أمير بلد اسمها بويايس،"
+  },
+  {
+   "id": "london6",
+   "scene": "london",
+   "start": 15.88,
+   "end": 17.45,
+   "text": "في أمريكا الوسطى."
+  },
+  {
+   "id": "sell7",
+   "scene": "sell",
+   "start": 18.03,
+   "end": 19.7,
+   "text": "عمل لها كتاب دليل،"
+  },
+  {
+   "id": "sell8",
+   "scene": "sell",
+   "start": 20.0,
+   "end": 21.29,
+   "text": "وطبع لها فلوس،"
+  },
+  {
+   "id": "sell9",
+   "scene": "sell",
+   "start": 21.59,
+   "end": 23.54,
+   "text": "وباع أراضيها بالفدان."
+  },
+  {
+   "id": "loan10",
+   "scene": "loan",
+   "start": 24.12,
+   "end": 26.71,
+   "text": "وكمان عمل باسمها قرض في لندن"
+  },
+  {
+   "id": "loan11",
+   "scene": "loan",
+   "start": 27.01,
+   "end": 29.32,
+   "text": "بميتين ألف جنيه إسترليني!"
+  },
+  {
+   "id": "ships12",
+   "scene": "ships",
+   "start": 29.9,
+   "end": 33.33,
+   "text": "حوالي ميتين وخمسين واحد ركبوا مركبين،"
+  },
+  {
+   "id": "ships13",
+   "scene": "ships",
+   "start": 33.63,
+   "end": 36.32,
+   "text": "ومعاهم فلوس بويايس في جيوبهم."
+  },
+  {
+   "id": "arrive14",
+   "scene": "arrive",
+   "start": 36.9,
+   "end": 37.64,
+   "text": "وصلوا..."
+  },
+  {
+   "id": "arrive15",
+   "scene": "arrive",
+   "start": 37.94,
+   "end": 40.44,
+   "text": "لا مينا، ولا بيوت، ولا بلد."
+  },
+  {
+   "id": "arrive16",
+   "scene": "arrive",
+   "start": 40.74,
+   "end": 41.57,
+   "text": "غابة وبس."
+  },
+  {
+   "id": "deaths17",
+   "scene": "deaths",
+   "start": 42.15,
+   "end": 44.28,
+   "text": "جت مركب من بليز تنقذهم،"
+  },
+  {
+   "id": "deaths18",
+   "scene": "deaths",
+   "start": 44.58,
+   "end": 47.08,
+   "text": "بس المرض موّت أكتر من نصهم."
+  },
+  {
+   "id": "france19",
+   "scene": "france",
+   "start": 47.66,
+   "end": 48.68,
+   "text": "وماكجريجور؟"
+  },
+  {
+   "id": "france20",
+   "scene": "france",
+   "start": 48.98,
+   "end": 50.27,
+   "text": "هرب على فرنسا،"
+  },
+  {
+   "id": "france21",
+   "scene": "france",
+   "start": 50.57,
+   "end": 51.96,
+   "text": "واتحاكم هناك..."
+  },
+  {
+   "id": "france22",
+   "scene": "france",
+   "start": 52.26,
+   "end": 53.19,
+   "text": "وخد براءة!"
+  },
+  {
+   "id": "moral23",
+   "scene": "moral",
+   "start": 53.77,
+   "end": 56.64,
+   "text": "الكدبة الصغيرة الناس بتشك فيها."
+  },
+  {
+   "id": "moral24",
+   "scene": "moral",
+   "start": 56.94,
+   "end": 58.42,
+   "text": "إنما بلد بحالها؟"
+  },
+  {
+   "id": "ask25",
+   "scene": "ask",
+   "start": 59.0,
+   "end": 61.96,
+   "text": "لو معاك الدليل والفلوس والخريطة،"
+  },
+  {
+   "id": "ask26",
+   "scene": "ask",
+   "start": 62.26,
+   "end": 63.19,
+   "text": "كنت هتصدق؟"
+  }
+ ]
+}
