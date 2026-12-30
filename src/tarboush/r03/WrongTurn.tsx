@@ -2,7 +2,7 @@ import React from 'react';
 import {AbsoluteFill, Img, staticFile, useCurrentFrame} from 'remotion';
 import tl from '../../../tarboush/r03.json';
 import {band, clamp01, easeIn, easeInOut, easeOut, lerp, prog, rand, sp} from '../../lib';
-import {Captions, Ident, SF, SeasonGrain, Title, useSeasonFonts, lineAt} from '../kit';
+import {Captions, Ident, SF, SeasonGrain, Title, useSeasonFonts, toothMask, lineAt} from '../kit';
 import '@fontsource/aref-ruqaa/arabic-700.css';
 import '@fontsource/aref-ruqaa/latin-700.css';
 
@@ -371,12 +371,11 @@ const TITLES: T[] = [
 export const WrongTurn: React.FC = () => {
   const f = useCurrentFrame(), t = f / FPS;
   useSeasonFonts();
-  const mask = `url(${staticFile(`tarboush/chalk${Math.floor(f / 6) % 3}.png`)})`;
   return (
     <AbsoluteFill style={{background: K.slate}}>
       <Img src={staticFile('tarboush/slate.png')} style={{position: 'absolute', width: W, height: H}} />
-      {[0, 1, 2].map((i) => <Img key={i} src={staticFile(`tarboush/chalk${i}.png`)} style={{position: 'absolute', width: 1, height: 1, opacity: 0.01}} />)}
-      <AbsoluteFill style={{WebkitMaskImage: mask, maskImage: mask, maskSize: '1080px 1920px'}}>
+      <Img src={staticFile('tarboush/chalk-strip.png')} style={{position: 'absolute', width: 1, height: 1, opacity: 0.01}} />
+      <AbsoluteFill style={toothMask('chalk', Math.floor(f / 6))}>
         <svg viewBox={`0 0 ${W} ${H}`}>
           {t < tl.ident.start + 0.6 && <Hook t={t} />}
           {t > tl.ident.start + 0.6 && t < L.bomb.start && <Sarajevo t={t} />}

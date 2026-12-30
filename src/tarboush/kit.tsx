@@ -171,3 +171,10 @@ export const Ident: React.FC<{f: number; t: number; fps: number; ident: {start: 
     </AbsoluteFill>
   );
 };
+
+/** One of three tooth textures as a mask. All three sit in one strip that slides, because swapping
+ *  the mask's url leaves the layer blank for a frame whenever the new image isn't decoded yet. */
+export const toothMask = (name: 'chalk' | 'lino', i: number): React.CSSProperties => {
+  const url = `url(${staticFile(`tarboush/${name}-strip.png`)})`, position = `0px ${-1920 * (i % 3)}px`;
+  return {WebkitMaskImage: url, maskImage: url, maskSize: '1080px 5760px', WebkitMaskSize: '1080px 5760px', maskPosition: position, WebkitMaskPosition: position};
+};

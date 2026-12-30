@@ -2,7 +2,7 @@ import React from 'react';
 import {AbsoluteFill, Img, staticFile, useCurrentFrame} from 'remotion';
 import tl from '../../../tarboush/r08.json';
 import {band, clamp01, easeInOut, easeOut, lerp, prog, rand} from '../../lib';
-import {Captions, Ident, SeasonGrain, SF, useSeasonFonts, lineAt} from '../kit';
+import {Captions, Ident, SeasonGrain, SF, useSeasonFonts, toothMask, lineAt} from '../kit';
 import '@fontsource/changa/arabic-800.css';
 import '@fontsource/changa/latin-800.css';
 
@@ -219,11 +219,11 @@ export const Refused: React.FC = () => {
   useSeasonFonts('800 80px Changa');
   const starts = SCENES.map(([id], i) => (i === 0 ? -1 : i === 1 ? tl.ident.start + 0.6 : L[id].start - 0.12)), cur = starts.reduce((k, s, i) => (t >= s ? i : k), 0), id = SCENES[cur][0], S = SCENES[cur][1];
   const still = id === 'victims' || id === 'names' || (id === 'name' && t > at('name', 0.28)), j = still ? 3 : Math.floor(f / 3), calm = id === 'choice' ? 1 - band(t, at('choice', 0.3), at('choice', 0.7)) : 1;
-  const run = still ? 0 : (f * 21) % 120, weave = still ? 0 : (rand(j) - 0.5) * 5 * calm, mask = `url(${staticFile(`tarboush/chalk${j % 3}.png`)})`;
+  const run = still ? 0 : (f * 21) % 120, weave = still ? 0 : (rand(j) - 0.5) * 5 * calm;
   return (
     <AbsoluteFill style={{background: K.film}}>
-      {[0, 1, 2].map((i) => <Img key={i} src={staticFile(`tarboush/chalk${i}.png`)} style={{position: 'absolute', width: 1, height: 1, opacity: 0.01}} />)}
-      <AbsoluteFill style={still && id !== 'name' ? undefined : {WebkitMaskImage: mask, maskImage: mask, maskSize: '1080px 1920px'}}>
+      <Img src={staticFile('tarboush/chalk-strip.png')} style={{position: 'absolute', width: 1, height: 1, opacity: 0.01}} />
+      <AbsoluteFill style={still && id !== 'name' ? undefined : toothMask('chalk', j)}>
         <svg viewBox={`0 0 ${W} ${H}`}>
           <defs><pattern id="hatch" width={13} height={13} patternUnits="userSpaceOnUse" patternTransform={`rotate(${38 + (j % 3) * 5}) translate(${j * 3} 0)`}><path d="M3 0V13 M8 0V13" stroke={K.white} strokeWidth={5} /></pattern></defs>
           {id !== 'victims' && id !== 'names' && Array.from({length: 17}, (_, i) => [8, W - 40].map((x) => <rect key={`${i}${x}`} x={x} y={i * 120 - 120 + run} width={32} height={58} rx={9} fill="#D9D4C4" opacity={0.85} />))}

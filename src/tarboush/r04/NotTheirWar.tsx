@@ -2,7 +2,7 @@ import React from 'react';
 import {AbsoluteFill, Img, staticFile, useCurrentFrame} from 'remotion';
 import tl from '../../../tarboush/r04.json';
 import {band, clamp01, easeIn, easeInOut, easeOut, lerp, prog, rand, sp} from '../../lib';
-import {Captions, Ident, SeasonGrain, SF, Tarboosh, Title, useSeasonFonts, lineAt} from '../kit';
+import {Captions, Ident, SeasonGrain, SF, Tarboosh, Title, useSeasonFonts, toothMask, lineAt} from '../kit';
 import {box, chatter, Cut, cut, Emblem, I, K, Lady, Man, Porter, Protester, Pt, rays, rough, Soldier, WOOD, Word} from './art';
 import '@fontsource/rakkas/arabic-400.css';
 import '@fontsource/rakkas/latin-400.css';
@@ -367,12 +367,11 @@ const SCENES: Record<string, [React.FC<{t: number}>, boolean?]> = {
 export const NotTheirWar: React.FC = () => {
   const f = useCurrentFrame(), t = f / FPS;
   useSeasonFonts('400 80px Rakkas');
-  const mask = `url(${staticFile(`tarboush/lino${Math.floor(f / 5) % 3}.png`)})`;
   return (
     <AbsoluteFill style={{background: K.paper}}>
       <Img src={staticFile('tarboush/washi.png')} style={{position: 'absolute', width: W, height: H}} />
-      {[0, 1, 2].map((i) => <Img key={i} src={staticFile(`tarboush/lino${i}.png`)} style={{position: 'absolute', width: 1, height: 1, opacity: 0.01}} />)}
-      <AbsoluteFill style={{WebkitMaskImage: mask, maskImage: mask, maskSize: '1080px 1920px'}}>
+      <Img src={staticFile('tarboush/lino-strip.png')} style={{position: 'absolute', width: 1, height: 1, opacity: 0.01}} />
+      <AbsoluteFill style={toothMask('lino', Math.floor(f / 5))}>
         <svg viewBox={`0 0 ${W} ${H}`}>
           <Print t={t} a={-1} b={tl.ident.start + 0.6}><Hook t={t} /></Print>
           {ORDER.map((id, i) => {
