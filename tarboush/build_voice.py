@@ -9,6 +9,8 @@ changed line. Fix it in FIXES, in raw recording seconds, then run again:
     mute  - spans to cover with room tone (mouth clicks); other times don't move
     cut   - spans to drop (retakes, coughs); applied first, so the other times count from the cut recording
     pause - {phrase index: raw time of the pause before it}, when a phrase was matched to the wrong one
+    times - [(start, end) of every phrase], when breaths, laughs or sighs in the voice hide the pauses
+    lead  - seconds kept before the first word, for a gasp there
     hold  - {phrase index: extra seconds of room tone before it}, a beat before a punchline
 """
 import json
@@ -26,6 +28,13 @@ MERGE, INNER, PACE = 0.9, 1.0, 6.0  # tuned on the two season-three recordings w
 FIXES = {
     # the sibilants of مصر and مصنع put the start of phrase 29 after the pause at 76.4
     "1": {"mute": [(25.27, 25.45), (89.62, 89.9)], "pause": {29: 76.66}},
+    # read off the sibilants; ends stretched over the chuckles, the whistle and the sigh so they stay in
+    "2": {"lead": 0.6, "times": [
+        (0.85, 3.24), (3.44, 5.7), (6.45, 7.25), (7.3, 9.92), (10.36, 11.21), (11.32, 12.12), (12.38, 13.99), (14.32, 14.8),
+        (15.34, 17.27), (17.61, 18.86), (19.08, 20.66), (21.2, 22.36), (22.66, 24.6), (25.24, 26.19), (26.46, 28.29),
+        (28.63, 30.77), (30.94, 32.46), (32.72, 33.59), (33.69, 34.7), (34.74, 35.62), (36.06, 38.0), (38.67, 40.01),
+        (40.23, 43.0), (43.26, 44.62), (45.04, 46.86), (47.44, 49.24), (49.48, 52.18), (52.73, 53.59), (53.78, 54.79),
+        (55.03, 57.21), (57.72, 59.0), (59.65, 61.99)]},
 }
 MAX_GAP = 0.7  # longer silences between phrases are closed to this
 
@@ -109,7 +118,12 @@ def main(reel, path):
         x = join([x[: int(a * SR) + FADE], x[int(b * SR):]])
     talk = speech(x)
     segs = [s for s in talk if not any(a <= s[0] and s[1] <= b for a, b in fix.get("mute", []))]
-    found, pace = match(segs, [p for _, p in phrases], fix.get("pause", {}))
+    if "times" in fix:
+        assert len(fix["times"]) == len(phrases)
+        found = [(a, b, False) for a, b in fix["times"]]
+        pace = sum(b - a for a, b, _ in found) / sum(weight(p) for _, p in phrases)
+    else:
+        found, pace = match(segs, [p for _, p in phrases], fix.get("pause", {}))
 
     quiet = max(zip([0] + [b for _, b in talk], [a for a, _ in talk] + [len(x) / SR]), key=lambda g: g[1] - g[0])
     m = min(0.08, (quiet[1] - quiet[0]) / 4)
@@ -124,7 +138,7 @@ def main(reel, path):
     want = {first: 0.4}
     for i, h in fix.get("hold", {}).items():
         want[i] = want.get(i, min(MAX_GAP, found[i][0] - found[i - 1][1])) + h
-    last = begin = max(0, found[0][0] - LEAD)
+    last = begin = max(0, found[0][0] - fix.get("lead", LEAD))
     parts, moved, late = [], [], -begin
     for i, (a, b, _) in enumerate(found):
         gap = a - found[i - 1][1] if i else 0
