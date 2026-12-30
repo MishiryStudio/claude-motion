@@ -37,6 +37,10 @@ FIXES = {
         (55.03, 57.21), (57.72, 59.0), (59.65, 61.99)]},
     # a sigh sits between "مخيبة" and "اسمها"
     "7": {"pause": {1: 3.23, 2: 6.26, 3: 9.03}},
+    # the silence before the name is the turn of the story
+    "8": {"hold": {23: 0.5}},
+    # the irony stops here, before "after the war"
+    "9": {"hold": {25: 0.5}},
 }
 MAX_GAP = 0.7  # longer silences between phrases are closed to this
 
